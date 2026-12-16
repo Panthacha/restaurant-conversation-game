@@ -1,4 +1,6 @@
 // A plain Node (CommonJS) tool script, run with `node remove_bg.js`, so it loads modules with require.
+// Its background-removal package isn't a project dependency (it pulls in old, vulnerable libraries and
+// the game never loads it). Install it just for a run: npm install --no-save @imgly/background-removal-node
 /* eslint-disable @typescript-eslint/no-require-imports */
 const { removeBackground } = require('@imgly/background-removal-node');
 const fs = require('fs');
