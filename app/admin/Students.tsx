@@ -2,28 +2,45 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, X, ShieldCheck, Mic, Keyboard, MousePointerClick, Lightbulb, RotateCcw } from "lucide-react";
+import { Search, X, Mic, Keyboard, MousePointerClick, Lightbulb } from "lucide-react";
 import { Card } from "@/components/AppShell";
 import ProgressView, { summarize } from "@/components/ProgressView";
-import { recordsOf, setRole, deleteTestResult, type ClassData } from "@/lib/admin";
+import { recordsOf, type ClassData } from "@/lib/admin";
 import { recipeName } from "@/lib/dialogueCheck";
 import restaurantsData from "@/data/restaurants.json";
 import type { DbProfile, Records } from "@/lib/types";
 
 const date = (iso?: string) => (iso ? new Date(iso).toLocaleDateString("th-TH", { day: "numeric", month: "short", year: "2-digit" }) : "-");
 
-export default function Students({ data, people, onChanged }: { data: ClassData; people: DbProfile[]; onChanged: () => void }) {
+export default function Students({ data, people }: { data: ClassData; people: DbProfile[] }) {
   const [query, setQuery] = useState("");
+  const [testStatus, setTestStatus] = useState("all");
   const [openId, setOpenId] = useState<string | null>(null);
   const q = query.trim().toLowerCase();
-  const shown = people.filter((p) => !q || `${p.display_name} ${p.email} ${p.classroom}`.toLowerCase().includes(q));
+  const shown = people.filter((p) => !q || `${p.display_name} ${p.email ?? ""} ${p.managed_classroom}`.toLowerCase().includes(q))
+    .map(person => ({ person, records: recordsOf(data, person.id) }))
+    .filter(({ person, records }) => {
+      if (testStatus === "all") return true;
+      if (person.role !== "student") return false;
+      const pre = records.tests.some(t => t.form === "pre");
+      const post = records.tests.some(t => t.form === "post");
+      return testStatus === "complete" ? pre && post : testStatus === "pre" ? !pre : !post;
+    });
   const open = people.find((p) => p.id === openId) ?? null;
 
   return (
     <Card>
-      <div className="flex items-center gap-2 mb-4 bg-stone-50 border-2 border-stone-100 rounded-2xl px-3">
-        <Search size={18} className="text-stone-400" />
-        <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="ค้นหาชื่อ อีเมล หรือห้อง" className="flex-1 bg-transparent py-2.5 focus:outline-none" />
+      <div className="mb-4 flex flex-wrap items-center gap-3">
+        <label className="flex min-w-0 flex-[1_1_12rem] items-center gap-2 rounded-xl border border-stone-200 bg-stone-50 px-3 focus-within:ring-2 focus-within:ring-rose-400">
+          <Search size={18} className="shrink-0 text-stone-500" aria-hidden="true" />
+          <input value={query} onChange={(e) => setQuery(e.target.value)} aria-label="ค้นหานักเรียน" placeholder="ค้นหาชื่อ อีเมล หรือห้อง" className="min-w-0 flex-1 bg-transparent py-2.5 outline-none" />
+        </label>
+        <select aria-label="สถานะแบบทดสอบ" value={testStatus} onChange={e => setTestStatus(e.target.value)} className="min-h-11 rounded-xl border border-stone-200 bg-white px-3 text-sm">
+          <option value="all">ทุกสถานะการสอบ</option>
+          <option value="pre">ยังไม่ทำ Pre-test</option>
+          <option value="post">ยังไม่ทำ Post-test</option>
+          <option value="complete">ทำครบทั้งสองแบบ</option>
+        </select>
       </div>
       <div className="overflow-x-auto custom-scrollbar">
         <table className="w-full min-w-[820px] text-left text-sm">
@@ -41,19 +58,18 @@ export default function Students({ data, people, onChanged }: { data: ClassData;
             </tr>
           </thead>
           <tbody>
-            {shown.map((p) => {
-              const records = recordsOf(data, p.id);
+            {shown.map(({ person: p, records }) => {
               const s = summarize(records);
               const last = [...records.attempts, ...records.practice, ...records.tests].map((r) => r.created_at).sort().at(-1);
               return (
-                <tr key={p.id} onClick={() => setOpenId(p.id)} className="border-b border-stone-100 hover:bg-orange-50 cursor-pointer">
+                <tr key={p.id} className="border-b border-stone-100 hover:bg-orange-50">
                   <td className="py-2.5 pl-2">
-                    <p className="font-semibold text-stone-800 flex items-center gap-1.5">
-                      {p.display_name || "ไม่มีชื่อ"} {p.role === "admin" && <ShieldCheck size={14} className="text-amber-600" />}
-                    </p>
+                    <button type="button" onClick={() => setOpenId(p.id)} className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-sm text-left font-semibold text-[#65354e] underline decoration-rose-200 underline-offset-2">
+                      {p.display_name || "ไม่มีชื่อ"}
+                    </button>
                     <p className="text-xs text-stone-400">{p.email}</p>
                   </td>
-                  <td className="py-2.5 font-mitr text-stone-600">{p.classroom || "-"}</td>
+                  <td className="py-2.5 font-mitr text-stone-600">{p.managed_classroom || "-"}</td>
                   <td className="py-2.5 text-right tabular-nums">{s.levelsDone}/{restaurantsData.length}</td>
                   <td className="py-2.5 text-right tabular-nums">{s.stars}</td>
                   <td className="py-2.5 text-right tabular-nums font-semibold">{s.points.toLocaleString()}</td>
@@ -70,24 +86,13 @@ export default function Students({ data, people, onChanged }: { data: ClassData;
       </div>
 
       <AnimatePresence>
-        {open && <StudentDrawer person={open} records={recordsOf(data, open.id)} onClose={() => setOpenId(null)} onChanged={onChanged} />}
+        {open && <StudentDrawer person={open} records={recordsOf(data, open.id)} onClose={() => setOpenId(null)} />}
       </AnimatePresence>
     </Card>
   );
 }
 
-function StudentDrawer({ person, records, onClose, onChanged }: { person: DbProfile; records: Records; onClose: () => void; onChanged: () => void }) {
-  const [busy, setBusy] = useState("");
-  const [error, setError] = useState("");
-
-  const run = async (label: string, job: () => Promise<string | null>) => {
-    setBusy(label);
-    const problem = await job();
-    setBusy("");
-    if (problem) setError(problem);
-    else onChanged();
-  };
-
+function StudentDrawer({ person, records, onClose }: { person: DbProfile; records: Records; onClose: () => void }) {
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex justify-end" onClick={onClose}>
       <motion.div
@@ -101,34 +106,9 @@ function StudentDrawer({ person, records, onClose, onChanged }: { person: DbProf
         <div className="flex items-start justify-between gap-3 mb-5">
           <div>
             <p className="font-luckiest-guy text-3xl text-stone-800 tracking-wide">{person.display_name || "ไม่มีชื่อ"}</p>
-            <p className="font-mitr text-stone-500">{person.email} · ห้อง {person.classroom || "-"} · {person.role === "admin" ? "ครู/ผู้ดูแล" : "นักเรียน"}</p>
+            <p className="font-mitr text-stone-500">{person.email} · ห้อง {person.managed_classroom || "-"} · นักเรียน</p>
           </div>
-          <button onClick={onClose} className="p-2 rounded-full hover:bg-orange-100 text-stone-500"><X size={24} /></button>
-        </div>
-
-        <div className="flex flex-wrap gap-2 mb-6">
-          <button
-            disabled={!!busy}
-            onClick={() => run("role", () => setRole(person.id, person.role === "admin" ? "student" : "admin"))}
-            className="flex items-center gap-1.5 font-mitr text-sm px-3 py-2 rounded-xl bg-white border-2 border-stone-200 hover:border-amber-400 disabled:opacity-50"
-          >
-            <ShieldCheck size={16} /> {person.role === "admin" ? "เปลี่ยนเป็นนักเรียน" : "ให้สิทธิ์ครู/ผู้ดูแล"}
-          </button>
-          {(["pre", "post"] as const).map((form) =>
-            records.tests.some((t) => t.form === form) ? (
-              <button
-                key={form}
-                disabled={!!busy}
-                onClick={() => {
-                  if (confirm(`ลบผล ${form === "pre" ? "Pre-test" : "Post-test"} ของ ${person.display_name} เพื่อให้ทำใหม่?`)) void run(form, () => deleteTestResult(person.id, form));
-                }}
-                className="flex items-center gap-1.5 font-mitr text-sm px-3 py-2 rounded-xl bg-white border-2 border-stone-200 hover:border-red-300 disabled:opacity-50"
-              >
-                <RotateCcw size={16} /> ให้ทำ {form === "pre" ? "Pre-test" : "Post-test"} ใหม่
-              </button>
-            ) : null
-          )}
-          {error && <p className="font-mitr text-sm text-red-600 self-center">{error}</p>}
+          <button type="button" aria-label="ปิดผลรายผู้เรียน" onClick={onClose} className="p-2 rounded-full hover:bg-orange-100 text-stone-500"><X size={24} aria-hidden="true" /></button>
         </div>
 
         <ProgressView records={records} />
@@ -173,7 +153,6 @@ function StudentDrawer({ person, records, onClose, onChanged }: { person: DbProf
             ))}
           </div>
         </Card>
-        {busy && <p className="fixed bottom-4 right-4 font-mitr bg-stone-800 text-white px-4 py-2 rounded-xl">กำลังบันทึก…</p>}
       </motion.div>
     </motion.div>
   );

@@ -4,7 +4,7 @@
 --
 -- Who can see what (row-level security):
 --   * a learner reads and adds only their own results, and edits only their own name/class/avatar;
---   * a teacher (profiles.role = 'admin') reads everyone's results and edits conversations and questions;
+--   * a teacher reads results only for the assigned roster; an admin manages accounts and content;
 --   * the leaderboard function shares only names, classes and totals, never emails or answers.
 
 -- Profiles ---------------------------------------------------------------------------------------
@@ -15,9 +15,33 @@ create table if not exists public.profiles (
   display_name text not null default '',
   avatar text,
   classroom text not null default '',
-  role text not null default 'student' check (role in ('student', 'admin')),
+  role text not null default 'student' check (role in ('student', 'teacher', 'admin')),
   created_at timestamptz not null default now()
 );
+
+alter table public.profiles add column if not exists managed_classroom text not null default '';
+alter table public.profiles drop constraint if exists profiles_role_check;
+alter table public.profiles add constraint profiles_role_check check (role in ('student', 'teacher', 'admin'));
+create index if not exists profiles_managed_classroom_idx on public.profiles (managed_classroom, id) where role = 'student';
+
+create schema if not exists private;
+
+-- Only the authenticated teacher's roster is returned. The player's editable classroom is not used.
+create or replace function private.teaching_roster()
+returns setof uuid
+language sql stable security definer set search_path = ''
+as $$
+  select pupil.id
+  from public.profiles as teacher
+  join public.profiles as pupil on pupil.managed_classroom = teacher.managed_classroom
+  where teacher.id = (select auth.uid())
+    and teacher.role = 'teacher'
+    and teacher.managed_classroom <> ''
+    and pupil.role = 'student';
+$$;
+revoke execute on function private.teaching_roster() from public, anon;
+grant usage on schema private to authenticated;
+grant execute on function private.teaching_roster() to authenticated;
 
 create or replace function public.is_admin()
 returns boolean
@@ -26,7 +50,7 @@ as $$
   select exists (select 1 from public.profiles where id = (select auth.uid()) and role = 'admin');
 $$;
 
--- Every new Google sign-in gets a profile, named after the Google account to start with.
+-- Every new auth account gets a student profile, using its name metadata when available.
 create or replace function public.handle_new_user()
 returns trigger
 language plpgsql security definer set search_path = ''
@@ -44,15 +68,22 @@ create trigger on_auth_user_created
   after insert on auth.users
   for each row execute function public.handle_new_user();
 
--- Only a teacher can change anyone's role. (The SQL editor runs with no signed-in user, so it can
--- make the first teacher.)
 create or replace function public.protect_role()
 returns trigger
 language plpgsql security definer set search_path = ''
 as $$
+declare
+  actor uuid := auth.uid();
 begin
-  if new.role is distinct from old.role and (select auth.uid()) is not null and not public.is_admin() then
-    raise exception 'only a teacher can change roles';
+  if actor is not null then
+    if new.id is distinct from old.id or new.email is distinct from old.email then
+      raise exception 'account identity cannot be edited here' using errcode = '42501';
+    end if;
+    if new.role is distinct from old.role or new.managed_classroom is distinct from old.managed_classroom then
+      if not public.is_admin() or (old.id = actor and new.role is distinct from old.role) then
+        raise exception 'account access cannot be edited by this user' using errcode = '42501';
+      end if;
+    end if;
   end if;
   return new;
 end;
@@ -90,7 +121,7 @@ create table if not exists public.practice_results (
 );
 create index if not exists practice_results_user_idx on public.practice_results (user_id, created_at);
 
--- The pre-test and post-test: one result each per learner (a teacher deletes it to allow a retake).
+-- The pre-test and post-test: one result each per learner.
 create table if not exists public.test_results (
   id bigint generated always as identity primary key,
   user_id uuid not null default auth.uid() references public.profiles (id) on delete cascade,
@@ -116,6 +147,28 @@ create table if not exists public.content (
   primary key (kind, id)
 );
 
+-- Pet World account saves (also available as the standalone pet_progress.sql migration).
+create table if not exists public.pet_progress (
+  user_id uuid primary key references public.profiles(id) on delete cascade,
+  snapshot jsonb not null check (jsonb_typeof(snapshot) = 'object' and octet_length(snapshot::text) <= 65536),
+  revision bigint not null default 1 check (revision > 0)
+);
+
+alter table public.pet_progress enable row level security;
+revoke all on public.pet_progress from public, anon, authenticated;
+grant select, insert, update on public.pet_progress to authenticated;
+
+drop policy if exists "pet progress: read own" on public.pet_progress;
+create policy "pet progress: read own" on public.pet_progress
+  for select to authenticated using (user_id = (select auth.uid()));
+drop policy if exists "pet progress: add own" on public.pet_progress;
+create policy "pet progress: add own" on public.pet_progress
+  for insert to authenticated with check (user_id = (select auth.uid()));
+drop policy if exists "pet progress: edit own" on public.pet_progress;
+create policy "pet progress: edit own" on public.pet_progress
+  for update to authenticated using (user_id = (select auth.uid()))
+  with check (user_id = (select auth.uid()));
+
 -- Row-level security -----------------------------------------------------------------------------
 
 alter table public.profiles enable row level security;
@@ -126,7 +179,9 @@ alter table public.content enable row level security;
 
 drop policy if exists "profiles: read own, teachers read all" on public.profiles;
 create policy "profiles: read own, teachers read all" on public.profiles
-  for select to authenticated using (id = (select auth.uid()) or public.is_admin());
+  for select to authenticated using (
+    id = (select auth.uid()) or (select public.is_admin()) or id in (select private.teaching_roster())
+  );
 
 drop policy if exists "profiles: edit own, teachers edit all" on public.profiles;
 create policy "profiles: edit own, teachers edit all" on public.profiles
@@ -136,33 +191,33 @@ create policy "profiles: edit own, teachers edit all" on public.profiles
 
 drop policy if exists "attempts: read own, teachers read all" on public.level_attempts;
 create policy "attempts: read own, teachers read all" on public.level_attempts
-  for select to authenticated using (user_id = (select auth.uid()) or public.is_admin());
+  for select to authenticated using (
+    user_id = (select auth.uid()) or user_id in (select private.teaching_roster())
+  );
 drop policy if exists "attempts: add own" on public.level_attempts;
 create policy "attempts: add own" on public.level_attempts
   for insert to authenticated with check (user_id = (select auth.uid()));
 drop policy if exists "attempts: teachers delete" on public.level_attempts;
-create policy "attempts: teachers delete" on public.level_attempts
-  for delete to authenticated using (public.is_admin());
 
 drop policy if exists "practice: read own, teachers read all" on public.practice_results;
 create policy "practice: read own, teachers read all" on public.practice_results
-  for select to authenticated using (user_id = (select auth.uid()) or public.is_admin());
+  for select to authenticated using (
+    user_id = (select auth.uid()) or user_id in (select private.teaching_roster())
+  );
 drop policy if exists "practice: add own" on public.practice_results;
 create policy "practice: add own" on public.practice_results
   for insert to authenticated with check (user_id = (select auth.uid()));
 drop policy if exists "practice: teachers delete" on public.practice_results;
-create policy "practice: teachers delete" on public.practice_results
-  for delete to authenticated using (public.is_admin());
 
 drop policy if exists "tests: read own, teachers read all" on public.test_results;
 create policy "tests: read own, teachers read all" on public.test_results
-  for select to authenticated using (user_id = (select auth.uid()) or public.is_admin());
+  for select to authenticated using (
+    user_id = (select auth.uid()) or user_id in (select private.teaching_roster())
+  );
 drop policy if exists "tests: add own" on public.test_results;
 create policy "tests: add own" on public.test_results
   for insert to authenticated with check (user_id = (select auth.uid()));
 drop policy if exists "tests: teachers delete" on public.test_results;
-create policy "tests: teachers delete" on public.test_results
-  for delete to authenticated using (public.is_admin());
 
 drop policy if exists "content: everyone reads" on public.content;
 create policy "content: everyone reads" on public.content
@@ -179,7 +234,8 @@ create policy "content: teachers delete" on public.content
 
 grant usage on schema public to anon, authenticated;
 grant select, update on public.profiles to authenticated;
-grant select, insert, delete on public.level_attempts, public.practice_results, public.test_results to authenticated;
+grant select, insert on public.level_attempts, public.practice_results, public.test_results to authenticated;
+revoke delete on public.level_attempts, public.practice_results, public.test_results from authenticated;
 grant select on public.content to anon, authenticated;
 grant insert, update, delete on public.content to authenticated;
 grant execute on function public.is_admin() to anon, authenticated;

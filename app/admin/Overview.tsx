@@ -1,6 +1,6 @@
 "use client";
 
-import { Users, ClipboardCheck, UtensilsCrossed, Dumbbell } from "lucide-react";
+import { Users, ClipboardCheck, UtensilsCrossed, Dumbbell, ArrowRight, BookOpenCheck } from "lucide-react";
 import { Card } from "@/components/AppShell";
 import Bars from "@/components/Bars";
 import { recordsOf, type ClassData } from "@/lib/admin";
@@ -16,12 +16,16 @@ const ORANGE = "#eb6834";
 const SKILLS: Skill[] = ["vocab", "listening", "conversation", "grammar"];
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 
-export default function Overview({ data, students }: { data: ClassData; students: DbProfile[] }) {
+export default function Overview({ data, students, onViewStudents }: { data: ClassData; students: DbProfile[]; onViewStudents: () => void }) {
   const { questions } = useContent();
   const ids = new Set(students.map((s) => s.id));
   const latest = (form: TestResult["form"]) => {
     const m = new Map<string, TestResult>();
-    for (const t of data.tests) if (t.form === form && ids.has(t.user_id)) m.set(t.user_id, t);
+    for (const t of data.tests) {
+      if (t.form !== form || !ids.has(t.user_id) || t.total <= 0) continue;
+      const previous = m.get(t.user_id);
+      if (!previous || Date.parse(t.created_at ?? "") >= Date.parse(previous.created_at ?? "")) m.set(t.user_id, t);
+    }
     return m;
   };
   const pre = latest("pre");
@@ -30,6 +34,7 @@ export default function Overview({ data, students }: { data: ClassData; students
   const progress = students.map((s) => progressFromAttempts(recordsOf(data, s.id).attempts));
   const attempts = data.attempts.filter((a) => ids.has(a.user_id));
   const practice = data.practice.filter((p) => ids.has(p.user_id));
+  const practiceTotal = practice.reduce((sum, p) => sum + p.total, 0);
 
   // Average share right per skill, over the students who took both tests.
   const skillShare = (tests: Map<string, TestResult>, skill: Skill) => {
@@ -45,6 +50,12 @@ export default function Overview({ data, students }: { data: ClassData; students
     return t ? c / t : null;
   };
   const avg = (tests: Map<string, TestResult>, idsIn: string[]) => (idsIn.length ? idsIn.reduce((s, id) => s + tests.get(id)!.score / tests.get(id)!.total, 0) / idsIn.length : 0);
+  const gain = Math.round((avg(post, paired) - avg(pre, paired)) * 100);
+  const missing = students.length - paired.length;
+  const postSkills = SKILLS.map(skill => ({ skill, share: skillShare(post, skill) }))
+    .filter((row): row is { skill: Skill; share: number } => row.share !== null);
+  const review = postSkills.length > 1 && postSkills.some(row => row.share !== postSkills[0].share)
+    ? [...postSkills].sort((a, b) => a.share - b.share)[0] : null;
 
   // Questions most students got wrong.
   const misses = new Map<string, { wrong: number; total: number }>();
@@ -64,11 +75,14 @@ export default function Overview({ data, students }: { data: ClassData; students
         <Tile icon={Users} label="นักเรียน" value={String(students.length)} note={`เข้าเล่นแล้ว ${new Set(attempts.map((a) => a.user_id)).size} คน`} />
         <Tile icon={ClipboardCheck} label="ทำ Pre / Post-test" value={`${pre.size} / ${post.size}`} note={`ทำครบทั้งสองแบบ ${paired.length} คน`} />
         <Tile icon={UtensilsCrossed} label="รอบที่เล่นเกม" value={String(attempts.length)} note={`ตอบไป ${attempts.reduce((s, a) => s + a.guests.reduce((g, x) => g + x.replies.length, 0), 0)} ครั้ง`} />
-        <Tile icon={Dumbbell} label="รอบที่ฝึก" value={String(practice.length)} note={`ตอบถูก ${pct(practice.reduce((s, p) => s + p.correct, 0) / Math.max(1, practice.reduce((s, p) => s + p.total, 0)))}`} />
+        <Tile icon={Dumbbell} label="รอบที่ฝึก" value={String(practice.length)} note={practiceTotal ? `ตอบถูก ${pct(practice.reduce((s, p) => s + p.correct, 0) / practiceTotal)}` : "ยังไม่มีผลแบบฝึก"} />
       </div>
 
       <Card>
-        <p className="font-mitr text-lg text-stone-800">พัฒนาการ: ก่อนเรียน vs หลังเรียน</p>
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-mitr text-lg font-semibold text-stone-800">พัฒนาการ: ก่อนเรียน → หลังเรียน</h2>
+          {paired.length > 0 && <span className={`rounded-full px-3 py-1 font-mitr text-xs font-semibold ${gain < 0 ? "bg-amber-100 text-amber-900" : "bg-emerald-100 text-emerald-900"}`}>ผลต่าง {gain > 0 ? "+" : ""}{gain} จุดเปอร์เซ็นต์</span>}
+        </div>
         <p className="font-mitr text-sm text-stone-400 mb-4">
           {paired.length
             ? `เฉลี่ยจากนักเรียน ${paired.length} คนที่ทำครบทั้งสองแบบ · ก่อนเรียน ${pct(avg(pre, paired))} → หลังเรียน ${pct(avg(post, paired))}`
@@ -85,6 +99,15 @@ export default function Overview({ data, students }: { data: ClassData; students
             })}
           />
         )}
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#f7eaf0] px-4 py-3 text-sm text-[#592b43]">
+          <div className="flex items-start gap-2">
+            <BookOpenCheck size={18} aria-hidden="true" className="mt-0.5 shrink-0" />
+            <p>{review && review.share < 1
+              ? <><strong>จุดที่น่าทบทวน: {SKILL_LABEL[review.skill]}</strong> · ตอบถูก {pct(review.share)} ใน Post-test ของกลุ่มที่สอบครบ</>
+              : missing ? <strong>ยังสอบไม่ครบทั้งสองแบบ {missing} คน</strong> : students.length ? "ยังไม่พบจุดที่อ่อนเด่นชัดจากผลสอบชุดนี้" : "ยังไม่มีนักเรียนในห้องที่เลือก"}</p>
+          </div>
+          {students.length > 0 && <button type="button" onClick={onViewStudents} className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl bg-white px-3 font-semibold hover:bg-rose-50">ดูผลรายคน <ArrowRight size={16} aria-hidden="true" /></button>}
+        </div>
       </Card>
 
       <div className="grid lg:grid-cols-2 gap-6">

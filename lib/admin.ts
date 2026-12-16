@@ -2,8 +2,7 @@ import { getSupabase } from "./supabase";
 import { reloadContent } from "./content";
 import type { DbProfile, LevelAttempt, PracticeResult, Records, TestResult } from "./types";
 
-// Data for the teacher's pages. Row-level security (supabase/schema.sql) only returns everyone's
-// rows to accounts whose profile has role = 'admin'; anyone else just sees their own.
+// Database policies scope teachers to their assigned classroom.
 
 type WithUser<T> = T & { user_id: string };
 
@@ -31,14 +30,20 @@ async function readAll<T>(table: string, columns: string, order: string): Promis
 export async function fetchClassData(): Promise<{ data: ClassData | null; error: string | null }> {
   if (!getSupabase()) return { data: null, error: "ยังไม่ได้ตั้งค่า Supabase" };
   const [profiles, attempts, practice, tests] = await Promise.all([
-    readAll<DbProfile>("profiles", "*", "display_name"),
+    readAll<DbProfile>("profiles", "id, display_name, email, avatar, classroom, managed_classroom, role, created_at", "display_name"),
     readAll<WithUser<LevelAttempt>>("level_attempts", "user_id, level_id, stars, score, guests, created_at", "created_at"),
     readAll<WithUser<PracticeResult>>("practice_results", "user_id, kind, correct, total, points, created_at", "created_at"),
     readAll<WithUser<TestResult>>("test_results", "user_id, form, score, total, by_skill, answers, created_at", "created_at"),
   ]);
   const error = profiles.error ?? attempts.error ?? practice.error ?? tests.error;
   if (error) return { data: null, error };
-  return { data: { profiles: profiles.rows, attempts: attempts.rows, practice: practice.rows, tests: tests.rows }, error: null };
+  const students = profiles.rows.filter((p) => p.role === "student" && p.managed_classroom);
+  const ids = new Set(students.map(p => p.id));
+  return { data: { profiles: students, attempts: attempts.rows.filter(r => ids.has(r.user_id)), practice: practice.rows.filter(r => ids.has(r.user_id)), tests: tests.rows.filter(r => ids.has(r.user_id)) }, error: null };
+}
+
+export function fetchAccounts() {
+  return readAll<DbProfile>("profiles", "id, display_name, email, avatar, classroom, managed_classroom, role, created_at", "display_name");
 }
 
 // One student's records out of the class data.
@@ -50,19 +55,13 @@ export function recordsOf(data: ClassData, userId: string): Records {
   };
 }
 
-export async function setRole(userId: string, role: DbProfile["role"]) {
+export async function saveAccountAccess(userId: string, role: DbProfile["role"], classroom: string) {
   const sb = getSupabase();
   if (!sb) return "ยังไม่ได้ตั้งค่า Supabase";
-  const { error } = await sb.from("profiles").update({ role }).eq("id", userId);
-  return error?.message ?? null;
-}
-
-// Lets a student take a test again by removing their result (for example after a technical problem).
-export async function deleteTestResult(userId: string, form: TestResult["form"]) {
-  const sb = getSupabase();
-  if (!sb) return "ยังไม่ได้ตั้งค่า Supabase";
-  const { error } = await sb.from("test_results").delete().eq("user_id", userId).eq("form", form);
-  return error?.message ?? null;
+  const { data, error } = await sb.from("profiles")
+    .update({ role, managed_classroom: role === "admin" ? "" : classroom.trim() })
+    .eq("id", userId).select("id").maybeSingle();
+  return error?.message ?? (data ? null : "ไม่พบสิทธิ์แก้ไขบัญชีนี้");
 }
 
 // --- editing conversations and questions -------------------------------------------------------
