@@ -108,7 +108,7 @@ function components(alpha, w, h) {
 async function mockupBox(kitchen, name) {
   const file = path.join(REFS, kitchen, name);
   if (!fs.existsSync(file)) return null;
-  const { data, info } = await sharp(file).resize(SIZE, SIZE, { fit: "fill" }).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const data = await sharp(file).resize(SIZE, SIZE, { fit: "fill" }).ensureAlpha().raw().toBuffer();
   let x0 = SIZE, y0 = SIZE, x1 = -1, y1 = -1;
   for (let y = 0; y < SIZE; y++)
     for (let x = 0; x < SIZE; x++) {

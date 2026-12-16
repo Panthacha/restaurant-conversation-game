@@ -5,7 +5,7 @@ const Z = 3, WIN = 72 * Z, ICON = Math.round(72 * 1.3 * Z), off = Math.round((IC
 const out = process.argv[2], kitchens = process.argv.slice(3);
 const items = ing.filter((i) => kitchens.includes(i.kitchen) || (!i.kitchen && kitchens.length === 0));
 const tiles = [];
-for (const [n, i] of items.entries()) {
+for (const i of items) {
   const url = i.icon.match(/url\('([^']+)'\)/)?.[1];
   if (!url || !url.endsWith(".png") || url.includes("/sushi/")) continue;
   const icon = await sharp("public" + url).resize(ICON, ICON, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer();
