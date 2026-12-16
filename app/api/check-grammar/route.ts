@@ -36,11 +36,25 @@ A student wrote this sentence for a restaurant role-play game:
 Check it for grammar, spelling and word-choice mistakes. Keep feedback encouraging and simple.
 Reply with JSON matching the given schema only: no markdown, no extra commentary.`;
 
+// Per-instance cap on Gemini calls, so a public URL can't drain the API quota. A serverless
+// platform may run several instances, so this is a brake, not an exact limit.
+const LIMIT_PER_MINUTE = 30;
+let budget = { ends: 0, used: 0 };
+
 export async function POST(request: Request) {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     return NextResponse.json({ error: "ยังไม่ได้ตั้งค่า AI ตรวจไวยากรณ์ (GEMINI_API_KEY)" }, { status: 503 });
   }
+  if (request.headers.get("sec-fetch-site") === "cross-site") {
+    return NextResponse.json({ error: "ตรวจไวยากรณ์ได้จากหน้าเกมเท่านั้น" }, { status: 403 });
+  }
+  const now = Date.now();
+  if (now >= budget.ends) budget = { ends: now + 60_000, used: 0 };
+  if (budget.used >= LIMIT_PER_MINUTE) {
+    return NextResponse.json({ error: "มีคนตรวจไวยากรณ์หลายครั้งเกินไป รอสักครู่แล้วลองใหม่" }, { status: 429 });
+  }
+  budget.used++;
 
   let text: string;
   try {
