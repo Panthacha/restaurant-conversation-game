@@ -46,3 +46,16 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Virtual-pet art masters (about 1 GB of PNG, plus QA and work-in-progress folders) stay on the
+# authoring machine. The game uses only the WebP files and catalog.json, which are committed;
+# regenerate them with the build-pet-* scripts and `npm run build-pet-web-assets`.
+/public/assets/virtual-pet/**/*.png
+/public/assets/virtual-pet/qa/
+/public/assets/virtual-pet/item-icons/
+/public/assets/virtual-pet/shared-hats/
+/public/assets/virtual-pet/fitted-glasses-cards/
+/public/assets/virtual-pet/fitted-top-cards/
+
+# Vercel CLI link and local deploy settings
+.vercel
