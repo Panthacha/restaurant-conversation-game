@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import type { GrammarCheckResult } from "@/lib/types";
+import { takeAiQuota } from "@/lib/aiQuota";
 
 // Checks a learner's own English sentence with an LLM (advisor feedback 6.1). Grading and all
 // built-in content stay local; this is the only route that calls out to a third party, and only
@@ -36,10 +37,25 @@ A student wrote this sentence for a restaurant role-play game:
 Check it for grammar, spelling and word-choice mistakes. Keep feedback encouraging and simple.
 Reply with JSON matching the given schema only: no markdown, no extra commentary.`;
 
-// Per-instance cap on Gemini calls, so a public URL can't drain the API quota. A serverless
-// platform may run several instances, so this is a brake, not an exact limit.
-const LIMIT_PER_MINUTE = 30;
-let budget = { ends: 0, used: 0 };
+// Gemini's reply is checked before it reaches the page: a malformed or oversized answer becomes an
+// error instead of breaking the practice screen.
+function readResult(raw: string): GrammarCheckResult | null {
+  let value: unknown;
+  try {
+    value = JSON.parse(raw);
+  } catch {
+    return null;
+  }
+  const r = value as Partial<GrammarCheckResult> | null;
+  if (!r || typeof r.correct !== "boolean" || typeof r.corrected !== "string" || !Array.isArray(r.errors)) return null;
+  const errors = r.errors
+    .filter((e): e is GrammarCheckResult["errors"][number] => typeof e?.issue === "string" && typeof e?.explainTh === "string")
+    .slice(0, 5)
+    .map((e) => ({ issue: e.issue.slice(0, 120), explainTh: e.explainTh.slice(0, 400) }));
+  const corrected = r.corrected.trim().slice(0, MAX_LEN * 2);
+  if (!r.correct && !corrected) return null;
+  return { correct: r.correct && errors.length === 0, corrected, errors };
+}
 
 export async function POST(request: Request) {
   const apiKey = process.env.GEMINI_API_KEY;
@@ -49,12 +65,6 @@ export async function POST(request: Request) {
   if (request.headers.get("sec-fetch-site") === "cross-site") {
     return NextResponse.json({ error: "ตรวจไวยากรณ์ได้จากหน้าเกมเท่านั้น" }, { status: 403 });
   }
-  const now = Date.now();
-  if (now >= budget.ends) budget = { ends: now + 60_000, used: 0 };
-  if (budget.used >= LIMIT_PER_MINUTE) {
-    return NextResponse.json({ error: "มีคนตรวจไวยากรณ์หลายครั้งเกินไป รอสักครู่แล้วลองใหม่" }, { status: 429 });
-  }
-  budget.used++;
 
   let text: string;
   try {
@@ -65,6 +75,9 @@ export async function POST(request: Request) {
   }
   if (!text) return NextResponse.json({ error: "พิมพ์ประโยคก่อนนะ" }, { status: 400 });
   if (text.length > MAX_LEN) return NextResponse.json({ error: `ประโยคยาวเกินไป (สูงสุด ${MAX_LEN} ตัวอักษร)` }, { status: 400 });
+  // Spend quota only for a sentence that will really be sent (supabase/ai_quota.sql).
+  const refused = await takeAiQuota("grammar", request);
+  if (refused) return NextResponse.json({ error: refused }, { status: 429 });
 
   try {
     const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
@@ -84,8 +97,12 @@ export async function POST(request: Request) {
     const data = await res.json();
     const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text;
     if (!raw) return NextResponse.json({ error: "ตรวจไวยากรณ์ไม่สำเร็จ ลองใหม่อีกครั้ง" }, { status: 502 });
-    const result = JSON.parse(raw) as GrammarCheckResult;
-    return NextResponse.json(result);
+    const result = readResult(raw);
+    if (!result) {
+      console.warn("Gemini grammar check returned an unexpected shape");
+      return NextResponse.json({ error: "ตรวจไวยากรณ์ไม่สำเร็จ ลองใหม่อีกครั้ง" }, { status: 502 });
+    }
+    return NextResponse.json(result, { headers: { "Cache-Control": "no-store" } });
   } catch (err) {
     console.error("Gemini grammar check error:", err);
     return NextResponse.json({ error: "ตรวจไวยากรณ์ไม่สำเร็จ ลองใหม่อีกครั้ง" }, { status: 502 });

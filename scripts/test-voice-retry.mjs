@@ -21,6 +21,9 @@ function load(relativePath, resolveImport) {
 }
 const speaking = load("lib/speakingPractice.ts", id => requireFixture(alias(id)));
 const voiceStream = load("lib/voiceAnalysisStream.ts", requireFixture);
+// Without AI_QUOTA_SECRET the quota falls back to its per-instance counter, which these tests cover.
+const loadQuota = () => load("lib/aiQuota.ts", id => id === "./supabase"
+  ? { isSupabaseConfigured: false, SUPABASE_URL: "", SUPABASE_KEY: "" } : requireFixture(id));
 
 function testClip() {
   const clip = Buffer.alloc(44 + speaking.SAMPLE_RATE * 2);
@@ -41,8 +44,10 @@ function testClip() {
 
 function setup(t) {
   t.mock.method(console, "warn", () => {});
+  const quota = loadQuota();
   const { POST } = load("app/api/analyze-voice/route.ts", id =>
-    id === "@/lib/speakingPractice" ? speaking : id === "@/lib/voiceAnalysisStream" ? voiceStream : requireFixture(id));
+    id === "@/lib/speakingPractice" ? speaking : id === "@/lib/voiceAnalysisStream" ? voiceStream
+      : id === "@/lib/aiQuota" ? quota : requireFixture(id));
   return (prompt, signal, accept = "application/json") => POST(new Request(`http://localhost/api/analyze-voice?prompt=${prompt}`, {
     method: "POST", headers: { "Content-Type": "audio/wav", Accept: accept }, body: testClip(), signal,
   }));

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { takeAiQuota } from "@/lib/aiQuota";
 import { setTimeout as delay } from "node:timers/promises";
 import { SAMPLE_RATE, SPEAKING_PROMPTS, WAV_LIMIT, type VoiceFeedback } from "@/lib/speakingPractice";
 import { VOICE_PROVIDER_BUSY, VOICE_STREAM_TYPE, type VoiceAnalysisEvent } from "@/lib/voiceAnalysisStream";
@@ -22,17 +23,8 @@ const enabled = () => Boolean(process.env.GEMINI_API_KEY) &&
   (process.env.AI_VOICE_ENABLED === "true" ||
     (process.env.NODE_ENV === "development" && process.env.AI_VOICE_ENABLED !== "false"));
 const fail = (error: string, status: number) => NextResponse.json({ error }, { status });
-let budget = { ends: 0, used: 0 }; // Local instance cap; production also needs a shared platform limit.
 
-function takeProviderSlot() {
-  const now = Date.now();
-  if (now >= budget.ends) budget = { ends: now + 60_000, used: 0 };
-  if (budget.used >= 30) return false;
-  budget.used++;
-  return true;
-}
-
-async function analyzeWithGemini(body: string, signal: AbortSignal, onRetry?: () => void) {
+async function analyzeWithGemini(body: string, signal: AbortSignal, takeSlot: () => Promise<string | null>, onRetry?: () => void) {
   const options = {
     method: "POST",
     headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY! },
@@ -47,7 +39,7 @@ async function analyzeWithGemini(body: string, signal: AbortSignal, onRetry?: ()
   // Retry the exact same clip once. Back off with jitter and keep the original deadline.
   await delay(650 + Math.floor(Math.random() * 350), undefined, { signal });
   signal.throwIfAborted();
-  if (!takeProviderSlot()) return first;
+  if (await takeSlot()) return first;
   onRetry?.();
   return fetch(endpoint, options);
 }
@@ -108,7 +100,9 @@ async function analyze(request: Request, signal = request.signal, onRetry?: () =
     const audio = await readWav(request);
     if (!audio) return fail("คลิปเสียงไม่ถูกต้องหรือสั้นเกินไป", 400);
     if (signal.aborted) return fail("ยกเลิกการวิเคราะห์แล้ว", 400);
-    if (!takeProviderSlot()) return fail("มีการวิเคราะห์เสียงหลายครั้ง กรุณารอสักครู่", 429);
+    const takeSlot = () => takeAiQuota("voice", request);
+    const refused = await takeSlot();
+    if (refused) return fail(refused, 429);
     const exercise = prompt.roleplay
       ? `Mode: role-play. The customer says: ${prompt.cue} Communication goal: ${prompt.roleplay.rubric} Judge whether the learner met the communication goal, allowing natural paraphrases. Set goal to met, partial, or missed; set not_assessed if inaudible. Give feedback about the meaning conveyed in Thai. Keep speech clarity separate from whether the goal was met. Do not require specific wording or invent details.`
       : `Mode: repeat. Target sentence: ${prompt.text} Set goal to not_assessed. Give feedback on intelligibility and up to three tips only for words where an issue is clearly audible.`;
@@ -119,7 +113,7 @@ async function analyze(request: Request, signal = request.signal, onRetry?: () =
       }] },
       contents: [{ parts: [{ text: exercise }, { inlineData: { mimeType: "audio/wav", data: audio.toString("base64") } }] }],
       generationConfig: { responseMimeType: "application/json", responseSchema: schema },
-    }), providerSignal, onRetry);
+    }), providerSignal, takeSlot, onRetry);
     if (!response.ok) {
       console.warn("Voice analysis provider status:", response.status);
       if (response.status === 503) {
