@@ -2,25 +2,29 @@
 
 A browser game for practicing **English restaurant conversation**. The player is a chef who greets a customer, picks polite (or rude) replies in a visual-novel style dialogue, then picks the steps to make the ordered dish while the kitchen animates each one. Politeness raises the customer's mood, and mood decides the star rating.
 
-Around the game sit the learning tools from the advisor's feedback: lessons (vocabulary with Thai meanings and CEFR levels, grammar points), practice games, a pre-test and post-test, a learner dashboard, a ranking, Google sign-in, and a teacher back office for following students and editing questions and conversations. AI checking of pronunciation and sentences (feedback item 2.7) is on hold.
+Around the game sit the learning tools from the advisor's feedback: lessons (vocabulary with Thai meanings and CEFR levels, grammar points), practice games, a pre-test and post-test, a learner dashboard, a ranking, Google sign-in, a teacher room and an admin back office (separate roles), a virtual pet the learner looks after and dresses up, and two AI helpers on the practice page: a speaking coach that listens to a recorded reply and a grammar checker for the learner's own sentences (Google Gemini, behind server routes with a shared usage limit).
 
 ## Tech stack
 
 | Area | Choice |
 |---|---|
-| Framework | Next.js **16.3.5** (App Router). Per `AGENTS.md`, read `node_modules/next/dist/docs/` before changing Next-specific code, since this version has breaking changes |
+| Framework | Next.js **16.5.2** (App Router). Per `AGENTS.md`, read `node_modules/next/dist/docs/` before changing Next-specific code, since this version has breaking changes |
 | UI | React 19.2, Tailwind CSS v4 (`@import "tailwindcss"` + `@theme` in `app/globals.css`) |
 | Animation | framer-motion |
 | Icons | lucide-react |
 | State | zustand (one store persisted to `localStorage`, one in-memory gameplay store) |
 | Accounts & data | Supabase (`@supabase/ssr`): Google sign-in, Postgres with row-level security, `supabase/schema.sql`. Optional: without `.env.local` the game runs in guest mode |
 | Speech | Web Speech API: speech synthesis reads lines aloud; speech recognition (Chrome/Edge) turns spoken replies into text in levels 2–5 |
-| Fonts | Google: Inter, Noto Sans Thai, Mitr (Thai headings), Playfair Display, Luckiest Guy. Local: Roasted Ketchup, Avermont House (**personal-use-only license**, see `public/fonts/`) |
-| Tooling script | `remove_bg.js` uses `@imgly/background-removal-node` to turn `avatar*.jpg` into transparent `avatar*.png` |
+| AI | Google Gemini (`gemini-flash-lite-latest`) from two server routes: `/api/analyze-voice` (speaking coach, 10 s WAV clips, only after the learner ticks the consent box) and `/api/check-grammar`. Both spend a quota counted in Supabase (`lib/aiQuota.ts`, `supabase/ai_quota.sql`) |
+| Images | `sharp` on the server composes dressed-up pets in `/api/pet-look` |
+| Fonts | Google only: Inter, Noto Sans Thai, Mitr (Thai headings), Playfair Display, Luckiest Guy. (The personal-use-only Roasted Ketchup and Avermont House were never used on screen and have been removed.) |
+| Tooling script | `remove_bg.js` turns `avatar*.jpg` into transparent `avatar*.png`. Its package is not a dependency (it pulls in old, vulnerable libraries): `npm install --no-save @imgly/background-removal-node` before running it |
 
 **Asset loading.** The game only references WebP images (`scripts/optimize_assets.mjs` makes them from the PNG/JPG originals, shrinking icons to 256px, level covers to 900px and avatars to 768px: 44MB → 4.3MB). `lib/preload.ts` lists each level's pictures from the data (`levelAssets`), and the play screen shows a loading bar until they're in (15s cap). The title screen prefetches the avatars, covers and level 1, and the select screen prefetches every unlocked level, at low priority, so levels usually open at once. `next.config.ts` lets browsers cache `/assets` for a day (Next serves `public/` with `max-age=0` otherwise). New images must be referenced as `.webp` after running the optimizer, and pictures named only in code (not data) belong in `EVERY_LEVEL` in `lib/preload.ts`.
 
-**Data.** Built-in content is static JSON in `data/`. The only server code is the Google sign-in callback (`app/auth/callback/route.ts`); everything else talks to Supabase from the browser, and the rules in `supabase/schema.sql` decide what each account may read or write (a learner: their own rows; a teacher, `profiles.role = 'admin'`: everyone's, plus the `content` table). Every result is also kept in the persisted store, so guests get a dashboard too, and on sign-in the device's progress is replaced by the account's. There is no test suite.
+**Data.** Built-in content is static JSON in `data/`. Server code is limited to the Google sign-in callback (`app/auth/callback/route.ts`) and three API routes (`analyze-voice`, `check-grammar`, `pet-look`); everything else talks to Supabase from the browser, and the rules in `supabase/schema.sql` decide what each account may read or write (a learner: their own rows; a teacher, `profiles.role = 'teacher'`: the learners of their `managed_classroom`; an admin, `profiles.role = 'admin'`: everyone's, plus the `content` table and role changes). Every result is also kept in the persisted store, so guests get a dashboard too, and on sign-in the device's progress is replaced by the account's.
+
+**Tests.** There is no app test suite. What exists: `node --test scripts/test-voice-retry.mjs` (voice route: retry on 503, cancelling, the request budget), `supabase/tests/staff_roles.sql` (row-level security for the three roles; run against a disposable database, it rolls back), and `npm run validate-pet-dress-up` / `validate-new-wardrobe` for the pet art.
 
 ## Running
 
@@ -30,12 +34,27 @@ npm run dev      # http://localhost:3000
 npm run build && npm start
 npm run lint
 npm run vocab-report   # CEFR profile of every level's dialogue (needs the vocabulary Excel file, see below)
-node remove_bg.js   # optional: regenerate transparent avatar PNGs
+npm run build-pet-web-assets   # after any build-pet-* script: WebP copies of the pet pictures + catalog.json paths
+node --test scripts/test-voice-retry.mjs   # voice route tests
+vercel deploy --prod   # publish (see Deployment)
+node remove_bg.js   # optional: regenerate transparent avatar PNGs (install its package first, see Tech stack)
 npm run art         # cut art/generated sheets into public/assets/food, then make WebP copies
 npm run optimize-assets   # re-encode every referenced image as WebP and point the code at it
 ```
 
 Accounts need a Supabase project: follow `docs/SUPABASE_SETUP.md` (Thai), then copy `.env.example` to `.env.local`.
+
+### Environment variables
+
+| Name | Where it's read | Purpose |
+|---|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | browser + server | Supabase project. Without them the game runs in guest mode |
+| `GEMINI_API_KEY` | server only | Speaking coach and grammar check. Never prefix with `NEXT_PUBLIC_` |
+| `AI_VOICE_ENABLED` | server | `true` turns the speaking coach on in production (local dev defaults to on when there is a key) |
+| `AI_QUOTA_SECRET` | server only | Lets the server spend the shared AI quota. The database stores only its SHA-256 hash (`private.ai_quota_key`). Without it each server instance keeps its own counter |
+| `NEXT_PUBLIC_TESTER_EMAILS` | browser | Comma-separated accounts that skip unlocks (all lessons, post-test, every pet and item). Screen-only; it grants no data access |
+
+The same values are set in the Vercel project (Production and Preview).
 
 The vocabulary bank `คลังคำศัพท์_ทั้งหมด_ง่าย-ปานกลาง-ยาก.xlsx` (Oxford 3000/5000 + Cambridge B1 Preliminary, 5,831 words) is kept in the project folder but git-ignored, because the word lists belong to their publishers and the repository is public. `npm run vocab-report` reads it directly; `-- --update-vocab` also refreshes the CEFR level, part of speech and example in `data/vocab.json`.
 
@@ -59,8 +78,16 @@ app/
   test/[form]/page.tsx  Pre-test / post-test (20 questions, one try each), results and answer review
   dashboard/page.tsx  The learner's progress (components/ProgressView.tsx)
   ranking/page.tsx    Leaderboard, all or own class (signed-in only)
-  admin/              Teacher back office: Overview, Students, ranking, Questions, Conversations
-components/           AppShell (page frame), QuizRunner, ProgressView, Leaderboard, Bars, IngredientPicture
+  learn/[slug]/       One restaurant's lesson page (data/restaurant-lessons.ts, data/sakura-lesson.ts)
+  practice/VoiceCoach.tsx  AI speaking coach on the practice page
+  pet/                Virtual pet: care, wardrobe, shop (PetCare, PetRestPose)
+  admin/              Staff portal (StaffPortal.tsx): admin tabs Accounts, Questions, Conversations; teacher tabs Overview, Students
+  teacher/page.tsx    The teacher's view of StaffPortal
+  api/analyze-voice/  Speaking coach → Gemini (consent, WAV checks, retry, quota)
+  api/check-grammar/  Grammar check → Gemini (quota, reply validation)
+  api/pet-look/       Composes a dressed-up pet picture with sharp
+components/           AppShell (page frame), QuizRunner, ProgressView, Leaderboard, Bars, IngredientPicture,
+                      PetCompanion / PetLook (pet), GameMusic (background jazz), PlayerChip, RestaurantLesson*
 lib/
   store.ts            useGameStore (persisted as "restaurant-game-storage"): profile, progress, records, owner
   gameplayStore.ts    useGameplayStore (not persisted): phase, dialogue node, mood, recipe, plate contents, replies
@@ -71,7 +98,14 @@ lib/
   speech.ts / tts.ts  Speech recognition + reply matching; reading aloud
   quiz.ts             Practice question generation, choice shuffling, per-skill scoring
   dialogueCheck.ts    Validation for edited conversations (used by the teacher's editor)
-  admin.ts / ranking.ts  Teacher data loading and edits; leaderboard call
+  admin.ts / ranking.ts  Teacher data loading and edits, account roles; leaderboard call
+  aiQuota.ts          Shared AI usage limit (server)
+  speakingPractice.ts / voiceClip.ts / voiceAnalysisStream.ts  Speaking coach prompts, recording, streamed results
+  grammarCheck.ts     Calls /api/check-grammar
+  virtualPet*.ts / petCloud.ts / tailoredOutfits.json  Pet catalog, outfit rules, store, Supabase sync
+  testerAccess.ts     NEXT_PUBLIC_TESTER_EMAILS
+  kitchenId.ts / profilePhoto.ts  Kitchen ID card checks; profile photo kept on the device
+  useKitchenMusic.ts / audioPreferences.ts  Per-restaurant kitchen music (credits: docs/MUSIC_CREDITS.md)
 data/
   restaurants.json    Level metadata (id, name, cuisine, difficulty, cover image, customers, answerMode, cefr, grammar)
   dialogues.json      Dialogue trees keyed by tree id → node id
@@ -81,14 +115,38 @@ data/
   vocab.json          The game's word list: Thai meaning, CEFR, part of speech, example, picture
   grammar.json        Grammar points: Thai explanation, patterns, examples, levels
   questions.json      Pre-test and post-test (20 each, parallel) and grammar practice questions
-supabase/schema.sql   Tables, row-level security, sign-up trigger and leaderboard function
+supabase/schema.sql   Tables, row-level security, roles, sign-up trigger, leaderboard, AI quota (full setup)
+supabase/staff_roles.sql, pet_progress.sql, ai_quota.sql  Upgrades for an existing database
+supabase/tests/       Row-level security test for the staff roles
 docs/SUPABASE_SETUP.md  Step-by-step Supabase + Google sign-in setup (Thai)
 public/
   assets/             Backgrounds, avatars, customer photos, food covers, sushi sprite sheets (sushi/1–8.png)
-  fonts/              Local fonts + license files
+  assets/virtual-pet/  Pet catalog.json and WebP pictures (PNG masters are git-ignored)
 images_sushi/         Source AI-generated sprite images (not referenced by code)
 0905.mov, Presentation_Script.docx   Demo video and presentation script
 ```
+
+## Deployment
+
+The site runs on Vercel: https://restaurant-conversation-game.vercel.app. Deploy from this folder with `vercel deploy --prod` (the project is linked in `.vercel/`; Git auto-deploys are disconnected, so pushing to GitHub doesn't publish). What gets uploaded is set by `.vercelignore`: PNG/JPG/MOV files, art sources, docs, scripts and unused pet folders stay local, which keeps the upload around 60 MB (the Hobby plan's CLI limit is 100 MB). `next.config.ts` narrows the files traced into `/api/pet-look` so that function stays far under Vercel's 250 MB limit.
+
+Supabase → Authentication → URL Configuration must list the site: Site URL `https://restaurant-conversation-game.vercel.app`, Redirect URLs `https://restaurant-conversation-game.vercel.app/**` (and `http://localhost:3000/**` for local sign-in). Otherwise Google sign-in returns to localhost.
+
+**Pet pictures.** The game loads only WebP. `scripts/build_pet_web_assets.mjs` converts the 90 run-time PNGs (looks and portraits, 106 MB) to WebP (about 10 MB) and points `catalog.json` at them. The PNG masters (about 1 GB) are git-ignored and stay on the authoring machine.
+
+## Staff roles
+
+`profiles.role` is `student`, `teacher` or `admin`. Admins assign roles and each teacher's `managed_classroom` in `/admin` → Accounts; a trigger stops anyone else from changing a role, a managed classroom or an account's email. Teachers open `/teacher` (overview and per-learner results for their classroom only, via `private.teaching_roster()`); admins open `/admin` (accounts, questions, conversations). Staff can sign in with Google or with email and password (Supabase's Email provider is on). Existing databases get the change from `supabase/staff_roles.sql`.
+
+## Virtual pet
+
+`/pet`: three pets (`peach-star-pig`, `moonwhisker-cat`, `skyflare-dragon`), five growth levels by XP. Care actions (feed, play, groom, rest, a star mini-game) earn XP and coins; coins buy pets and wardrobe items (90 items in six slots: top, bottom, shoes, hat, glasses, bag). A full matching set shows a tailored picture; other combinations are composed by `/api/pet-look`. The catalog is `public/assets/virtual-pet/catalog.json`; state is `lib/virtualPetStore.ts` (persisted), synced for signed-in learners to Supabase `pet_progress` (`lib/petCloud.ts`, own row only). A small companion follows the learner around the game (`components/PetCompanion.tsx`).
+
+## AI helpers and their limits
+
+- **Speaking coach** (`app/practice/VoiceCoach.tsx`): 15 prompts from the restaurant scenes (`lib/speakingPractice.ts`), repeat or role-play. The learner records up to 10 s, ticks the consent box, and the clip goes to Gemini, which returns what it heard, whether the goal was met (role-play), and tips in Thai. Clips aren't stored or scored. A 503 from Gemini is retried once automatically, and the learner can resend the same clip.
+- **Grammar check** (practice page): one sentence up to 300 characters; the reply is shape-checked and trimmed before it reaches the page.
+- **Usage limit** (`lib/aiQuota.ts`, `supabase/ai_quota.sql`): counted in Supabase so every server instance shares it. Per learner per minute (voice 6, grammar 10), per game per minute (40, 60) and per day (1,500, 3,000; days in Bangkok time). Signed-in learners are counted by account, guests by a hash of their address. Only the server can spend quota (`AI_QUOTA_SECRET`). If the database can't be reached, a per-instance counter (30 per minute) takes over.
 
 ## Screen flow
 
@@ -97,7 +155,9 @@ images_sushi/         Source AI-generated sprite images (not referenced by code)
                                                                           │
      /select ──unlocked card──▶ /play/[id] ──CONTINUE──▶ /select          ├─ /learn, /practice
      /test/pre (first), /test/post (after all 5 levels)                   ├─ /dashboard, /ranking
-                                                                          └─ /admin (teachers)
+                                                                          ├─ /pet
+                                                                          ├─ /teacher (teachers)
+                                                                          └─ /admin (admins)
 ```
 
 ## Gameplay model
@@ -233,15 +293,15 @@ Ingredients carry a `kitchen` (`sushi`, `italian`, `thai`, `cafe` or `diner`) an
 3. **Tailwind classes stored in JSON.** Sprite classes in `data/*.json` only work if Tailwind v4's source detection scans those files. If sprites go missing after a build, add `@source "../data";` to `globals.css`.
 4. `restaurants.json` objects don't share a typed interface with the code (the shapes in `lib/types.ts` cover dialogues, records and questions).
 5. `restaurants.json` `themeColors` are defined but never used.
-6. `npm install` reports 10 vulnerabilities (1 critical).
+6. ~~`npm install` reports 10 vulnerabilities~~ Fixed: Next.js 16.5.2, the background-removal package removed from dependencies; `npm audit` reports 0.
 7. **Scores are computed in the browser.** The database only checks that values are in range, which is enough for a classroom but not cheat-proof.
 8. **Speaking needs Chrome or Edge** (other browsers fall back to typing or the hint), and the recogniser sends audio to the browser vendor's service. It recognises words; it does not score pronunciation.
 9. **Teacher edits to the pre/post-test** after students have taken it make the two scores less comparable; the editor warns about this.
 
 ## Suggested next steps
 
-1. AI checking of pronunciation, accent and sentence correctness (advisor item 2.7, on hold): e.g. a pronunciation-assessment service for spoken replies and an LLM behind a server route for free-form sentences.
+1. Compute scores on the server (known issue 7), e.g. a Supabase function that recomputes an attempt's points from its saved replies.
 2. Replace the Thai mortar mockup (`thai/plate.svg`, a top-down clay krok) and give each restaurant its own chef and customer sprites.
 3. Update `Presentation_Script.docx`: it predates multiple guests per level, the ID card, lessons, practice, tests, speaking mode and the teacher back office.
 4. Use the existing `themeColors`.
-5. Replace the personal-use-only Avermont font before any public or commercial release.
+5. Review the speaking coach with the school's privacy rules (student voices go to Google) before wider use.
