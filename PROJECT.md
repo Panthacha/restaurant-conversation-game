@@ -22,7 +22,7 @@ Around the game sit the learning tools from the advisor's feedback: lessons (voc
 
 **Asset loading.** The game only references WebP images (`scripts/optimize_assets.mjs` makes them from the PNG/JPG originals, shrinking icons to 256px, level covers to 900px and avatars to 768px: 44MB → 4.3MB). `lib/preload.ts` lists each level's pictures from the data (`levelAssets`), and the play screen shows a loading bar until they're in (15s cap). The title screen prefetches the avatars, covers and level 1, and the select screen prefetches every unlocked level, at low priority, so levels usually open at once. `next.config.ts` lets browsers cache `/assets` for a day (Next serves `public/` with `max-age=0` otherwise). New images must be referenced as `.webp` after running the optimizer, and pictures named only in code (not data) belong in `EVERY_LEVEL` in `lib/preload.ts`.
 
-**Data.** Built-in content is static JSON in `data/`. Server code is limited to the Google sign-in callback (`app/auth/callback/route.ts`) and three API routes (`analyze-voice`, `check-grammar`, `pet-look`); everything else talks to Supabase from the browser, and the rules in `supabase/schema.sql` decide what each account may read or write (a learner: their own rows; a teacher, `profiles.role = 'teacher'`: the learners of their `managed_classroom`; an admin, `profiles.role = 'admin'`: everyone's, plus the `content` table and role changes). Every result is also kept in the persisted store, so guests get a dashboard too, and on sign-in the device's progress is replaced by the account's.
+**Data.** Built-in content is static JSON in `data/`. Server code is limited to the Google sign-in callback (`app/auth/callback/route.ts`) and four API routes (`analyze-voice`, `check-grammar`, `pet-look`, `records`); everything else talks to Supabase from the browser, and the rules in `supabase/schema.sql` decide what each account may read or write (a learner: their own rows; a teacher, `profiles.role = 'teacher'`: the learners of their `managed_classroom`; an admin, `profiles.role = 'admin'`: everyone's, plus the `content` table and role changes). Every result is also kept in the persisted store, so guests get a dashboard too, and on sign-in the device's progress is replaced by the account's.
 
 **Tests.** There is no app test suite. What exists: `node --test scripts/test-voice-retry.mjs` (voice route: retry on 503, cancelling, the request budget), `supabase/tests/staff_roles.sql` (row-level security for the three roles; run against a disposable database, it rolls back), and `npm run validate-pet-dress-up` / `validate-new-wardrobe` for the pet art.
 
@@ -51,7 +51,7 @@ Accounts need a Supabase project: follow `docs/SUPABASE_SETUP.md` (Thai), then c
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | browser + server | Supabase project. Without them the game runs in guest mode |
 | `GEMINI_API_KEY` | server only | Speaking coach and grammar check. Never prefix with `NEXT_PUBLIC_` |
 | `AI_VOICE_ENABLED` | server | `true` turns the speaking coach on in production (local dev defaults to on when there is a key) |
-| `AI_QUOTA_SECRET` | server only | Lets the server spend the shared AI quota. The database stores only its SHA-256 hash (`private.ai_quota_key`). Without it each server instance keeps its own counter |
+| `AI_QUOTA_SECRET` | server only | Lets the server spend the shared AI quota and save results (`/api/records`). The database stores only its SHA-256 hash (`private.ai_quota_key`). Without it each server instance keeps its own AI counter, and signed-in results are kept on the device only |
 | `NEXT_PUBLIC_TESTER_EMAILS` | browser | Comma-separated accounts that skip unlocks (all lessons, post-test, every pet and item). Screen-only; it grants no data access |
 
 The same values are set in the Vercel project (Production and Preview).
@@ -93,7 +93,10 @@ lib/
   gameplayStore.ts    useGameplayStore (not persisted): phase, dialogue node, mood, recipe, plate contents, replies
   types.ts            Shared shapes: dialogue, records, questions, vocabulary, Supabase rows
   supabase.ts / auth.tsx  Supabase browser client; AuthProvider (session, profile, sign-in/out, account sync)
-  records.ts          Save attempts/practice/tests locally and to Supabase; points formula
+  records.ts          Save attempts/practice/tests locally and send them to /api/records
+  scoring.ts          Stars and points rules; replays a level, grades practice and tests (server and browser)
+  contentData.ts      Built-in content + teacher edits, without React (usable on the server)
+  serverSupabase.ts   Supabase client from a request's cookies (server)
   content.ts          Built-in conversations and questions with the teacher's edits laid over them
   speech.ts / tts.ts  Speech recognition + reply matching; reading aloud
   quiz.ts             Practice question generation, choice shuffling, per-skill scoring
@@ -168,6 +171,7 @@ Supabase → Authentication → URL Configuration must list the site: Site URL `
 - `completeLevel(id, stars, score)` keeps the best stars and score and unlocks the next level in `restaurants.json` order. It is called when the result screen appears, only when stars > 0. `/play/[id]` shows a locked screen for levels that aren't unlocked.
 - `records`: the last 100 level attempts (every guest's replies, how each was given, and what was heard), practice rounds and tests. `ownerId` is the Supabase user they belong to (null for guest play).
 - **Points:** a level attempt scores 100 per star + 10 per polite reply + 5 per reply said or typed without the hint; a practice round 10 per right answer. The ranking orders by stars (best per level), then best level scores + practice points.
+- **Scored on the server:** for a signed-in learner the browser sends only what they did: each guest's replies (with how they answered) and the plate served; the practice round's seed, levels and chosen answers; the test's chosen answers. `/api/records` replays the conversation against the dialogue tree (with the teacher's edits) to get the mood, checks the plate against the recipe, rebuilds the practice round from its seed and grades the answers (`lib/scoring.ts`), then saves through `record_level_attempt` / `record_practice` / `record_test` (`supabase/server_scoring.sql`), which accept only the server secret and limit how many results a learner saves per minute. Browsers have no insert policy on the result tables. A result that doesn't match the game (a reply that isn't in the conversation, a skipped line, the wrong number of guests) is refused with 422. Tests: `node --test scripts/test-scoring.mjs`.
 
 ### Round state (`lib/gameplayStore.ts`)
 A level serves its customers one at a time: `dialogue` → `cooking` → `serving` (that guest's stars) → next guest … → `result` (every ticket plus the level's stars, the rounded average). Each guest starts with mood 50. `restaurants.json` lists `customers` (r1: Daniel, Emma, Mrs. Sato), each with its own `dialogue` tree id in `dialogues.json`; levels that still have a single `customer` use the restaurant id as the tree.
@@ -294,14 +298,13 @@ Ingredients carry a `kitchen` (`sushi`, `italian`, `thai`, `cafe` or `diner`) an
 4. `restaurants.json` objects don't share a typed interface with the code (the shapes in `lib/types.ts` cover dialogues, records and questions).
 5. `restaurants.json` `themeColors` are defined but never used.
 6. ~~`npm install` reports 10 vulnerabilities~~ Fixed: Next.js 16.5.2, the background-removal package removed from dependencies; `npm audit` reports 0.
-7. **Scores are computed in the browser.** The database only checks that values are in range, which is enough for a classroom but not cheat-proof.
+7. **Scores are worked out on the server, from what the learner says they did.** A forged number is ignored, but someone who scripts the requests can still send the perfect replies and plate without playing. Making that harder needs the server to follow the game live (a server-issued round per level).
 8. **Speaking needs Chrome or Edge** (other browsers fall back to typing or the hint), and the recogniser sends audio to the browser vendor's service. It recognises words; it does not score pronunciation.
 9. **Teacher edits to the pre/post-test** after students have taken it make the two scores less comparable; the editor warns about this.
 
 ## Suggested next steps
 
-1. Compute scores on the server (known issue 7), e.g. a Supabase function that recomputes an attempt's points from its saved replies.
-2. Replace the Thai mortar mockup (`thai/plate.svg`, a top-down clay krok) and give each restaurant its own chef and customer sprites.
-3. Update `Presentation_Script.docx`: it predates multiple guests per level, the ID card, lessons, practice, tests, speaking mode and the teacher back office.
-4. Use the existing `themeColors`.
-5. Review the speaking coach with the school's privacy rules (student voices go to Google) before wider use.
+1. Replace the Thai mortar mockup (`thai/plate.svg`, a top-down clay krok) and give each restaurant its own chef and customer sprites.
+2. Update `Presentation_Script.docx`: it predates multiple guests per level, the ID card, lessons, practice, tests, speaking mode and the teacher back office.
+3. Use the existing `themeColors`.
+4. Review the speaking coach with the school's privacy rules (student voices go to Google) before wider use.

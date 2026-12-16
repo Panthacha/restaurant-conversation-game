@@ -22,8 +22,8 @@ function load(relativePath, resolveImport) {
 const speaking = load("lib/speakingPractice.ts", id => requireFixture(alias(id)));
 const voiceStream = load("lib/voiceAnalysisStream.ts", requireFixture);
 // Without AI_QUOTA_SECRET the quota falls back to its per-instance counter, which these tests cover.
-const loadQuota = () => load("lib/aiQuota.ts", id => id === "./supabase"
-  ? { isSupabaseConfigured: false, SUPABASE_URL: "", SUPABASE_KEY: "" } : requireFixture(id));
+const loadQuota = () => load("lib/aiQuota.ts", id => id === "./serverSupabase"
+  ? { serverSecret: () => null, supabaseForRequest: () => null, verifiedUser: async () => null } : requireFixture(id));
 
 function testClip() {
   const clip = Buffer.alloc(44 + speaking.SAMPLE_RATE * 2);

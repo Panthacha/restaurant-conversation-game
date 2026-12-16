@@ -50,6 +50,7 @@ export interface GuestRecord {
   stars: number;
   mood: number;
   replies: ReplyRecord[];
+  plate?: string[]; // the steps on the plate when it was served (checked against the recipe)
 }
 
 export interface LevelAttempt {

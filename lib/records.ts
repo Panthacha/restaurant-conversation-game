@@ -3,32 +3,55 @@ import { getSupabase, currentUserId } from "./supabase";
 import type { LevelAttempt, PracticeResult, Records, TestResult } from "./types";
 
 // Saving and loading what a learner has done. Everything is kept on the device (so guests have a
-// dashboard too) and, when signed in, also stored in Supabase for the teacher, the ranking and other devices.
+// dashboard too). When signed in, the result also goes to /api/records, which works the stars and
+// points out again on the server from what the learner did (lib/scoring.ts) and stores them for the
+// teacher, the ranking and other devices. The browser can't write scores to Supabase itself.
 
 const now = () => new Date().toISOString();
 
-async function insert(table: string, row: object) {
-  const sb = getSupabase();
-  const userId = await currentUserId();
-  if (!sb || !userId) return;
-  const { error } = await sb.from(table).insert({ ...row, user_id: userId });
-  if (error) console.error(`Could not save to ${table}:`, error.message);
+async function submit(body: object) {
+  if (!getSupabase() || !(await currentUserId())) return null;
+  try {
+    const res = await fetch("/api/records", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      console.error("Could not save the result:", data.error ?? res.status);
+      return null;
+    }
+    return data;
+  } catch (error) {
+    console.error("Could not save the result:", error);
+    return null;
+  }
 }
 
 export async function saveLevelAttempt(attempt: Omit<LevelAttempt, "created_at">) {
-  const row = { ...attempt, created_at: now() };
-  useGameStore.getState().addAttempt(row);
-  await insert("level_attempts", attempt);
+  useGameStore.getState().addAttempt({ ...attempt, created_at: now() });
+  await submit({
+    type: "level",
+    level_id: attempt.level_id,
+    guests: attempt.guests.map((g) => ({
+      customer: g.customer,
+      dialogue: g.dialogue,
+      plate: g.plate ?? [],
+      replies: g.replies.map(({ node, text, mode, hint, heard }) => ({ node, text, mode, hint, ...(heard ? { heard } : {}) })),
+    })),
+  });
 }
 
-export async function savePractice(result: Omit<PracticeResult, "created_at">) {
+/** `round` lets the server rebuild the same ten questions and grade the chosen answers. */
+export async function savePractice(result: Omit<PracticeResult, "created_at">, round: { seed: string; levels: string[]; choices: string[] }) {
   useGameStore.getState().addPractice({ ...result, created_at: now() });
-  await insert("practice_results", result);
+  await submit({ type: "practice", kind: result.kind, ...round });
 }
 
 export async function saveTest(result: Omit<TestResult, "created_at">) {
   useGameStore.getState().addTest({ ...result, created_at: now() });
-  await insert("test_results", result);
+  await submit({ type: "test", form: result.form, answers: result.answers.map(({ id, choice }) => ({ id, choice })) });
 }
 
 // A learner's whole history from Supabase (used when they sign in, and by the teacher's view).
@@ -52,15 +75,7 @@ export async function fetchRecords(userId: string): Promise<Records | null> {
   };
 }
 
-// Points for one level attempt: 100 per star, 10 per polite reply, 5 more for each reply said
-// or typed without opening the hint.
-export function attemptScore(guests: LevelAttempt["guests"]) {
-  return guests.reduce(
-    (sum, g) =>
-      sum + g.stars * 100 + g.replies.reduce((s, r) => s + (r.moodChange > 0 ? 10 : 0) + (r.mode !== "choose" && !r.hint ? 5 : 0), 0),
-    0
-  );
-}
+export { attemptScore } from "./scoring";
 
 export const preTestDone = (records: Records) => records.tests.some((t) => t.form === "pre");
 export const postTestDone = (records: Records) => records.tests.some((t) => t.form === "post");

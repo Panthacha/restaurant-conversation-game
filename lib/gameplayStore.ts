@@ -1,9 +1,9 @@
 import { create } from 'zustand';
 import type { ReplyRecord } from './types';
+import { MOOD_START, starsFor } from './scoring';
 
-// Mood cut-offs shared by the face, the mood bar and the star rating.
-export const MOOD_HAPPY = 75;
-export const MOOD_OK = 40;
+// Mood cut-offs shared by the face, the mood bar and the star rating (defined with the scoring rules).
+export { MOOD_HAPPY, MOOD_OK } from './scoring';
 
 // 'serving' shows how one customer liked their dish; 'result' is the summary after the last customer.
 type GamePhase = 'dialogue' | 'cooking' | 'serving' | 'result';
@@ -14,13 +14,14 @@ export interface ServedOrder {
   stars: number;
   mood: number;
   replies: ReplyRecord[];
+  plate: string[];
 }
 
 // A fresh customer: start their conversation with a neutral mood and an empty plate.
 const NEW_CUSTOMER = {
   phase: 'dialogue' as GamePhase,
   currentNodeId: 'start',
-  customerMood: 50,
+  customerMood: MOOD_START,
   score: 0,
   currentRecipeId: null,
   assembledIngredients: [] as string[],
@@ -106,19 +107,12 @@ export const useGameplayStore = create<GameplayState>((set) => ({
   // Each step only works from the phase before it, so a double click can't serve twice or skip a guest.
   serveFood: (isCorrect) => set((state) => {
     if (state.phase !== 'cooking') return {};
-    let finalStars = 0;
-    if (isCorrect) {
-      if (state.customerMood >= MOOD_HAPPY) finalStars = 3;
-      else if (state.customerMood >= MOOD_OK) finalStars = 2;
-      else finalStars = 1;
-    } else {
-      finalStars = 0; // failed
-    }
+    const finalStars = starsFor(isCorrect, state.customerMood);
 
     return {
       phase: 'serving',
       score: finalStars,
-      served: [...state.served, { recipeId: state.currentRecipeId ?? '', stars: finalStars, mood: state.customerMood, replies: state.replies }]
+      served: [...state.served, { recipeId: state.currentRecipeId ?? '', stars: finalStars, mood: state.customerMood, replies: state.replies, plate: state.assembledIngredients }]
     };
   }),
 

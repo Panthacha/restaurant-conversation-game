@@ -102,6 +102,7 @@ export default function PlayScreen() {
       stars: o.stars,
       mood: o.mood,
       replies: o.replies,
+      plate: o.plate,
     }));
     const levelScore = attemptScore(guests);
     void saveLevelAttempt({ level_id: restaurantId, stars: totalStars, score: levelScore, guests });

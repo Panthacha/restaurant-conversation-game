@@ -1,7 +1,6 @@
 // Server code only (route handlers).
 import { createHash } from "node:crypto";
-import { createServerClient, parseCookieHeader } from "@supabase/ssr";
-import { SUPABASE_KEY, SUPABASE_URL, isSupabaseConfigured } from "./supabase";
+import { serverSecret, supabaseForRequest, verifiedUser } from "./serverSupabase";
 
 // Shared limit on Gemini calls, so a public URL can't drain the API quota. The counters live in
 // Supabase (supabase/ai_quota.sql), so every serverless instance sees the same totals. Each
@@ -41,17 +40,13 @@ function guestKey(request: Request) {
 
 /** Spends one AI call for this request. Returns null to go ahead, or a Thai message to show. */
 export async function takeAiQuota(kind: AiKind, request: Request): Promise<string | null> {
-  const secret = process.env.AI_QUOTA_SECRET;
-  if (!secret || !isSupabaseConfigured) return takeLocal(kind);
+  const secret = serverSecret();
+  const sb = supabaseForRequest(request);
+  if (!secret || !sb) return takeLocal(kind);
   try {
-    // Read the session from the request itself, which also works inside a streamed response.
-    const sent = parseCookieHeader(request.headers.get("cookie") ?? "");
-    const sb = createServerClient(SUPABASE_URL, SUPABASE_KEY, {
-      cookies: { getAll: () => sent.map(({ name, value }) => ({ name, value: value ?? "" })), setAll: () => {} },
-    });
-    // getUser() asks Supabase to confirm the session, so a forged cookie can't pick its bucket.
-    const { data } = await sb.auth.getUser();
-    const client = data.user ? `user:${data.user.id}` : guestKey(request);
+    // A confirmed session picks the learner's own bucket; a forged cookie counts as a guest.
+    const user = await verifiedUser(sb);
+    const client = user ? `user:${user.id}` : guestKey(request);
     const { data: verdict, error } = await sb.rpc("take_ai_quota", { p_secret: secret, p_kind: kind, p_client: client });
     if (error) throw error;
     return verdict === "ok" ? null : (MESSAGES[verdict as string] ?? MESSAGES.minute);

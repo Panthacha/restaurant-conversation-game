@@ -16,13 +16,14 @@ import { savePractice } from "@/lib/records";
 import { sfx } from "@/lib/sfx";
 import { speak } from "@/lib/tts";
 import { checkGrammar } from "@/lib/grammarCheck";
+import { PRACTICE_POINTS_EACH } from "@/lib/scoring";
 import restaurantsData from "@/data/restaurants.json";
 import type { GrammarCheckResult, Question } from "@/lib/types";
 import VoiceCoach from "./VoiceCoach";
 import styles from "./practice.module.css";
 
 const ICONS: Record<PracticeKind, typeof BookA> = { meaning: BookA, picture: ImageIcon, listening: Headphones, reply: MessagesSquare, grammar: PenLine };
-const POINTS_EACH = 10;
+const POINTS_EACH = PRACTICE_POINTS_EACH;
 const DAY_MS = 86_400_000;
 const bangkokDate = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Bangkok" });
 const getDay = () => Math.floor((Date.now() + 7 * 3_600_000) / DAY_MS) * DAY_MS;
@@ -56,7 +57,7 @@ function PracticeScreen({ requested }: { requested: string | null }) {
   const [levels, setLevels] = useState<string[]>(() =>
     requested && restaurantsData.some((r) => r.id === requested) ? [requested] : restaurantsData.map((r) => r.id)
   );
-  const [session, setSession] = useState<{ kind: PracticeKind; seed: string; questions: Question[] } | null>(null);
+  const [session, setSession] = useState<{ kind: PracticeKind; seed: string; levels: string[]; questions: Question[] } | null>(null);
   const [result, setResult] = useState<{ kind: PracticeKind; correct: number; total: number } | null>(null);
   const [empty, setEmpty] = useState("");
 
@@ -69,13 +70,14 @@ function PracticeScreen({ requested }: { requested: string | null }) {
     }
     setEmpty("");
     setResult(null);
-    setSession({ kind, seed, questions: list });
+    setSession({ kind, seed, levels, questions: list });
   };
 
   const finish = (answers: QuizAnswer[]) => {
     if (!session) return;
     const correct = answers.filter((a) => a.correct).length;
-    void savePractice({ kind: session.kind, correct, total: answers.length, points: correct * POINTS_EACH });
+    void savePractice({ kind: session.kind, correct, total: answers.length, points: correct * POINTS_EACH },
+      { seed: session.seed, levels: session.levels, choices: answers.map((a) => a.choice) });
     sfx.ding();
     setResult({ kind: session.kind, correct, total: answers.length });
     setSession(null);
