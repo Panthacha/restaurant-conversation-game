@@ -1,0 +1,34 @@
+# Files Vercel doesn't need: the CLI uploads everything else in this folder, and the Hobby plan
+# caps an upload at 100 MB. Most PNG/JPG files are masters for the art scripts;
+# keep the browser-tab icon, which is intentionally served as PNG.
+*.png
+!/public/assets/restaurant-chef-tab-v2.png
+*.jpg
+*.jpeg
+*.mov
+*.docx
+*.xlsx
+.DS_Store
+
+# Art sources and authoring material
+/art/
+/images_sushi/
+/docs/
+/scripts/
+/remove_bg.js
+
+# Virtual-pet folders the game never requests (QA sheets, sources, old fitting passes)
+/public/assets/virtual-pet/qa/
+/public/assets/virtual-pet/item-icons/
+/public/assets/virtual-pet/shared-hats/
+/public/assets/virtual-pet/fitted-glasses-cards/
+/public/assets/virtual-pet/fitted-top-cards/
+/public/assets/virtual-pet/PROMPTS.md
+/public/assets/virtual-pet/README.md
+
+# Never upload local secrets or build output (set env vars in the Vercel dashboard instead)
+.env*
+!.env.example
+/.next/
+/node_modules/
+*.tsbuildinfo

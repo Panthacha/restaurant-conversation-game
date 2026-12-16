@@ -9,7 +9,17 @@
     "lint": "eslint",
     "optimize-assets": "node scripts/optimize_assets.mjs",
     "art": "node scripts/extract_art.mjs && node scripts/optimize_assets.mjs",
-    "vocab-report": "node scripts/vocab_report.mjs"
+    "build-pet-assets": "node scripts/build_virtual_pet_assets.mjs",
+    "build-pet-fitted-assets": "node scripts/build_virtual_pet_fitted_assets.mjs",
+    "build-ai-worn-assets": "node scripts/build_ai_worn_assets.mjs",
+    "analyze-pet-accessory-fit": "node scripts/analyze_virtual_pet_accessory_fit.mjs",
+    "build-pet-accessory-matrix": "node scripts/build_virtual_pet_accessory_matrix.mjs",
+    "validate-pet-dress-up": "node scripts/validate_virtual_pet_dressup.mjs",
+    "build-new-wardrobe-qa": "node scripts/build_new_wardrobe_qa.mjs",
+    "validate-new-wardrobe": "node scripts/validate_new_wardrobe.mjs",
+    "reprocess-new-wardrobe": "node scripts/reprocess_new_wardrobe_assets.mjs",
+    "vocab-report": "node scripts/vocab_report.mjs",
+    "build-pet-web-assets": "node scripts/build_pet_web_assets.mjs"
   },
   "dependencies": {
     "@imgly/background-removal-node": "^1.4.5",
