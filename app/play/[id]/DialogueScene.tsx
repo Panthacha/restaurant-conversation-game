@@ -5,10 +5,13 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Volume2, VolumeX, ScrollText, X, Lightbulb, ChevronRight, Mic, MicOff, SendHorizontal, Eye } from "lucide-react";
 import { MOOD_HAPPY, MOOD_OK } from "@/lib/gameplayStore";
 import { speak as speakText, stopSpeaking } from "@/lib/tts";
+import { dialogueChefPortraitStyle, dialoguePortraitStyle, type PortraitExpression } from "@/lib/dialoguePortrait";
 import { sfx } from "@/lib/sfx";
+import { dialogueAutoplayPreference, useAudioOff } from "@/lib/audioPreferences";
 import { canRecognizeSpeech, listen, matchReply, SPEECH_ERRORS } from "@/lib/speech";
 import vocabData from "@/data/vocab.json";
 import IngredientPicture from "@/components/IngredientPicture";
+import { usePauseCafeMusic } from "@/components/GameMusic";
 import { CefrBadge } from "@/components/AppShell";
 import type { AnswerMode, Customer, DialogueChoice, DialogueNode, ReplyRecord, VocabEntry } from "@/lib/types";
 
@@ -17,7 +20,6 @@ export type { Customer, DialogueChoice, DialogueNode };
 // How a reply was given, saved with the learner's results.
 export type ReplyMeta = Pick<ReplyRecord, "mode" | "hint" | "heard"> & { score?: number };
 
-type Expression = "happy" | "neutral" | "upset";
 type LogEntry = { speaker: "customer" | "chef"; text: string };
 
 interface DialogueSceneProps {
@@ -32,21 +34,9 @@ interface DialogueSceneProps {
 }
 
 const TYPE_SPEED_MS = 28;
-const CHEF_COLUMN = 0;
 const VOCAB = new Map((vocabData as VocabEntry[]).map((v) => [v.word.toLowerCase(), v]));
 
-// 4.png is a 4x3 sheet: columns are characters, rows are happy / neutral / upset.
-function spriteStyle(column: number, expression: Expression): React.CSSProperties {
-  const row = expression === "happy" ? 0 : expression === "neutral" ? 1 : 2;
-  return {
-    backgroundImage: "url('/assets/food/sushi/4.webp')",
-    backgroundSize: "400% 300%",
-    backgroundPosition: `${column * 33.333}% ${row * 50}%`,
-    backgroundRepeat: "no-repeat",
-  };
-}
-
-function moodToExpression(mood: number): Expression {
+function moodToExpression(mood: number): PortraitExpression {
   if (mood >= MOOD_HAPPY) return "happy";
   if (mood >= MOOD_OK) return "neutral";
   return "upset";
@@ -80,7 +70,7 @@ export default function DialogueScene({ nodeId, node, customer, customerMood, an
   const [picked, setPicked] = useState<{ nodeId: string; choice: DialogueChoice; meta: ReplyMeta } | null>(null);
   const [hint, setHint] = useState<string | null>(null); // node whose choices were revealed in speaking mode
   const [openWord, setOpenWord] = useState<string | null>(null);
-  const [voiceOn, setVoiceOn] = useState(true);
+  const voiceOn = !useAudioOff(dialogueAutoplayPreference);
   const [showLog, setShowLog] = useState(false);
   const [log, setLog] = useState<LogEntry[]>([]);
 
@@ -94,7 +84,7 @@ export default function DialogueScene({ nodeId, node, customer, customerMood, an
   // Preview the mood change immediately so faces react as soon as the player answers.
   const previewMood = activePick ? Math.min(100, Math.max(0, customerMood + activePick.choice.moodChange * 25)) : customerMood;
   const customerExpression = moodToExpression(previewMood);
-  const chefExpression: Expression = activePick && activePick.choice.moodChange > 0 ? "happy" : "neutral";
+  const chefExpression: PortraitExpression = activePick && activePick.choice.moodChange > 0 ? "happy" : "neutral";
 
   // Typewriter
   useEffect(() => {
@@ -105,8 +95,9 @@ export default function DialogueScene({ nodeId, node, customer, customerMood, an
 
   // Read each new customer line aloud
   useEffect(() => {
-    if (voiceOn) speak(node.text, "customer", customer);
-  }, [nodeId]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (voiceOn && !dialogueAutoplayPreference.get()) speak(node.text, "customer", customer);
+    else stopSpeaking();
+  }, [nodeId, node.text, customer, voiceOn]);
 
   useEffect(() => stopSpeaking, []);
 
@@ -184,7 +175,7 @@ export default function DialogueScene({ nodeId, node, customer, customerMood, an
   const delta = activePick ? activePick.choice.moodChange * 25 : 0;
 
   return (
-    <div className="flex flex-col h-screen pt-20 relative overflow-hidden bg-stone-900" onClick={() => setOpenWord(null)}>
+    <div className="flex flex-col h-[var(--game-viewport-height)] pt-20 relative overflow-hidden bg-stone-900" onClick={() => setOpenWord(null)}>
       {/* Restaurant interior with warm, flickering lantern light */}
       <div className="absolute inset-0 bg-cover bg-center bg-no-repeat" style={{ backgroundImage: `url('${background}')` }} />
       <motion.div
@@ -217,7 +208,7 @@ export default function DialogueScene({ nodeId, node, customer, customerMood, an
             animate={{ y: [0, -4, 0] }}
             transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
           >
-            <div className="w-full h-full drop-shadow-[0_20px_20px_rgba(0,0,0,0.4)] scale-x-[-1]" style={spriteStyle(CHEF_COLUMN, chefExpression)} />
+            <div className="w-full h-full drop-shadow-[0_20px_20px_rgba(0,0,0,0.4)]" style={dialogueChefPortraitStyle(chefExpression)} />
           </motion.div>
           <span className="absolute bottom-8 md:bottom-12 left-1/2 -translate-x-1/2 bg-orange-500 text-white font-luckiest-guy tracking-wider text-sm md:text-base px-4 py-1 rounded-full border-2 border-white shadow-lg whitespace-nowrap">You · Chef</span>
         </motion.div>
@@ -255,7 +246,7 @@ export default function DialogueScene({ nodeId, node, customer, customerMood, an
           </AnimatePresence>
           <motion.div
             className="w-full h-full drop-shadow-[0_20px_20px_rgba(0,0,0,0.4)]"
-            style={spriteStyle(customer.spriteColumn, customerExpression)}
+            style={dialoguePortraitStyle(customer.spriteColumn, customerExpression)}
             animate={
               activePick && activePick.choice.moodChange < 0
                 ? { x: [0, -10, 10, -8, 8, 0] }
@@ -285,7 +276,9 @@ export default function DialogueScene({ nodeId, node, customer, customerMood, an
                 <Volume2 size={16} /> Listen
               </button>
               <button
-                onClick={(e) => { e.stopPropagation(); setVoiceOn((v) => { if (v) stopSpeaking(); return !v; }); }}
+                onClick={(e) => { e.stopPropagation(); dialogueAutoplayPreference.toggle(); }}
+                aria-label="อ่านบทสนทนาอัตโนมัติ"
+                aria-pressed={voiceOn}
                 className="p-2 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-500 transition-colors"
                 title={voiceOn ? "Turn auto voice off" : "Turn auto voice on"}
               >
@@ -456,6 +449,7 @@ function SpeakPanel({ choices, hintOpen, onHint, onMatch }: {
   onMatch: (choice: DialogueChoice, meta: Omit<ReplyMeta, "hint">) => void;
 }) {
   const [listening, setListening] = useState(false);
+  usePauseCafeMusic(listening);
   const [heard, setHeard] = useState("");
   const [typedText, setTypedText] = useState("");
   const [message, setMessage] = useState("");

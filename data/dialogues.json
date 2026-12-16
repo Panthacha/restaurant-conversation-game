@@ -5,7 +5,7 @@
       "customerImage": "bg-[url('/assets/food/sushi/4.webp')] bg-[length:400%_300%] bg-[position:66.66%_50%]",
       "choices": [
         {
-          "text": "Good evening! Yes, right this way. Here is the menu.",
+          "text": "Good evening! Right this way.",
           "next": "menu",
           "moodChange": 1,
           "tip": "Polite greeting! Repeating the customer's greeting ('Good evening') and using 'right this way' sounds professional and welcoming."
@@ -19,14 +19,14 @@
       ]
     },
     "menu": {
-      "text": "Thank you. I'm quite hungry, but I'm not very familiar with Japanese food. What do you recommend?",
+      "text": "I'm not familiar with Japanese food. What do you recommend?",
       "customerImage": "bg-[url('/assets/food/sushi/4.webp')] bg-[length:400%_300%] bg-[position:66.66%_50%]",
       "choices": [
         {
-          "text": "Our Salmon Nigiri Set is very popular. It's fresh and delicious.",
+          "text": "I'd recommend the Salmon Nigiri Set. It's very popular.",
           "next": "recommend_salmon",
           "moodChange": 1,
-          "tip": "Great recommendation! Use 'popular' and two adjectives ('fresh and delicious') to make food sound attractive."
+          "tip": "'I'd recommend…' is a polite way to suggest a dish. 'Popular' gives the guest a reason to try it."
         },
         {
           "text": "The Ikura Gunkan is a chef's favourite. It's rich and a little salty.",
@@ -154,7 +154,7 @@
       "customerImage": "bg-[url('/assets/food/sushi/4.webp')] bg-[length:400%_300%] bg-[position:66.66%_50%]",
       "choices": [
         {
-          "text": "No problem! Our Avocado Cucumber Roll has no fish at all. It's fresh and crunchy.",
+          "text": "I'd recommend the Avocado Cucumber Roll. It's vegetarian.",
           "next": "veggie_happy",
           "moodChange": 1,
           "tip": "Perfect! 'No problem!' makes the customer feel comfortable, and you offered a suitable dish right away."
@@ -329,16 +329,16 @@
   },
   "r2": {
     "start": {
-      "text": "Ciao! It smells amazing in here. I am absolutely famished!",
+      "text": "Hi! I'm famished. Everything smells great!",
       "choices": [
         {
-          "text": "Welcome to Bella Trattoria! Can I start you off with some drinks?",
+          "text": "Welcome! Can I start you off with a drink?",
           "next": "drinks",
           "moodChange": 1,
           "tip": "Perfect! 'Can I start you off with…?' is a polite, natural way to offer drinks first."
         },
         {
-          "text": "Are you ready to order or do you need a minute?",
+          "text": "Order now, please. We're busy.",
           "next": "rushing",
           "moodChange": -1,
           "tip": "This sounds rushed. The customer just sat down. Give them time and welcome them first."
@@ -355,10 +355,10 @@
       "text": "Just sparkling water with lemon, please. What is your signature dish?",
       "choices": [
         {
-          "text": "Our classic wood-fired Margherita Pizza is a favourite: tomato, mozzarella and fresh basil.",
+          "text": "Our signature dish is Margherita pizza. It has tomato, mozzarella and basil.",
           "next": "margherita",
           "moodChange": 1,
-          "tip": "Great! Naming the main ingredients helps the customer imagine the dish."
+          "tip": "'Signature dish' means the dish a restaurant is known for. Naming ingredients helps the guest decide."
         },
         {
           "text": "If you like mushrooms, our Mushroom Pizza is very popular.",
@@ -395,10 +395,10 @@
       "text": "Sounds delicious. Is it vegetarian?",
       "choices": [
         {
-          "text": "Yes, it is. There's no meat in it at all.",
+          "text": "Yes, our Margherita is vegetarian.",
           "next": "crispy_margherita",
           "moodChange": 1,
-          "tip": "Clear and confident. 'No meat at all' answers the question completely."
+          "tip": "Repeat 'vegetarian' to confirm you understood the question."
         },
         {
           "text": "Probably.",
@@ -489,7 +489,7 @@
   },
   "r3": {
     "start": {
-      "text": "Sawasdee krub! It's my first time at this market. What would you recommend for someone who loves strong flavors?",
+      "text": "Hi! I like strong flavors. What would you recommend?",
       "vocab": [
         {
           "word": "recommend",
@@ -502,7 +502,7 @@
       ],
       "choices": [
         {
-          "text": "Sawasdee krub, welcome! If you love strong flavors, I'd recommend our Som Tam Poo.",
+          "text": "I'd recommend our Som Tam Poo. It has bold flavors.",
           "next": "describe",
           "moodChange": 1,
           "tip": "Excellent! You greeted him back in Thai and used 'If you love…, I'd recommend…' to give a recommendation that matches what he wants."
@@ -554,10 +554,10 @@
       ],
       "choices": [
         {
-          "text": "Of course. It's a green papaya salad with salted crab. It tastes salty, sour and spicy at the same time.",
+          "text": "It's a green papaya salad with salted crab. It's sour and spicy.",
           "next": "ingredients",
           "moodChange": 1,
-          "tip": "Perfect description! You named the main ingredients and used taste words (salty, sour, spicy) joined by 'at the same time'."
+          "tip": "Name the dish and two flavors. 'With salted crab' tells the guest what's in it."
         },
         {
           "text": "It's papaya salad with crab.",
@@ -583,10 +583,10 @@
       ],
       "choices": [
         {
-          "text": "The crab is salted, not cooked, which gives the salad its special taste. Is that OK for you?",
+          "text": "The crab is salted, but it isn't cooked.",
           "next": "spice",
           "moodChange": 1,
-          "tip": "Very good. You answered clearly, explained why ('which gives…'), and checked that it's OK for him. Checking is polite and safe."
+          "tip": "Answer both parts clearly: salted does not mean cooked."
         },
         {
           "text": "It's salted.",
@@ -616,10 +616,10 @@
       ],
       "choices": [
         {
-          "text": "We can make it as spicy as you like. One chili is mild, and three chilies is Thai spicy.",
+          "text": "One chili is mild. Three chilies make it very spicy.",
           "next": "choose_level",
           "moodChange": 1,
-          "tip": "Great! 'As spicy as you like' gives him the choice, and you explained the levels clearly with numbers."
+          "tip": "'Mild' means not very spicy. Give clear options so the guest can choose."
         },
         {
           "text": "I can add more chilies.",
@@ -645,10 +645,10 @@
       ],
       "choices": [
         {
-          "text": "Sticky rice goes perfectly with som tam, and it helps if the salad feels too hot.",
+          "text": "I'd suggest sticky rice. It goes well with som tam.",
           "next": "confirm",
           "moodChange": 1,
-          "tip": "Very helpful! 'Goes perfectly with' is a natural way to pair foods, and you gave a useful reason."
+          "tip": "'It goes well with…' is a useful way to suggest a side dish."
         },
         {
           "text": "You can have sticky rice if you want.",
@@ -679,7 +679,7 @@
   },
   "r4": {
     "start": {
-      "text": "Bonjour! What a charming café. Do you have any seasonal desserts today?",
+      "text": "What a charming café! What seasonal desserts do you have?",
       "vocab": [
         {
           "word": "charming",
@@ -692,7 +692,7 @@
       ],
       "choices": [
         {
-          "text": "Bonjour, madame! Yes, this season we're serving a Berry Macaron Tower with fresh strawberries.",
+          "text": "Our seasonal dessert is a macaron tower with fresh strawberries.",
           "next": "describe",
           "moodChange": 1,
           "tip": "Lovely! You greeted her in her style ('Bonjour, madame') and answered with a specific seasonal dessert."
@@ -744,7 +744,7 @@
       ],
       "choices": [
         {
-          "text": "Certainly. They're made of almond flour, egg whites and sugar, and we put fresh berries on top.",
+          "text": "They're made of almond flour, egg whites and sugar. The berries go on top.",
           "next": "sweetness",
           "moodChange": 1,
           "tip": "Excellent. 'Certainly' is a polite word for 'yes', and you listed the ingredients clearly."
@@ -835,7 +835,7 @@
       ],
       "choices": [
         {
-          "text": "How wonderful! Of course, I'd be happy to add a candle. Please wish her a happy birthday from us.",
+          "text": "Of course. I'll add a candle. Happy birthday to her!",
           "next": "confirm",
           "moodChange": 1,
           "tip": "Warm and professional. 'I'd be happy to…' agrees to a request politely, and the birthday wish is a kind touch."
@@ -928,7 +928,7 @@
       ],
       "choices": [
         {
-          "text": "It comes with a grilled beef patty, melted cheese, lettuce and tomato on a toasted bun.",
+          "text": "It comes with a beef patty, cheese, lettuce and tomato on a toasted bun.",
           "next": "cook",
           "moodChange": 1,
           "tip": "Excellent detail. Past participles like 'grilled', 'melted' and 'toasted' make food sound delicious."
@@ -957,7 +957,7 @@
       ],
       "choices": [
         {
-          "text": "We season it and grill it on both sides until it's cooked all the way through.",
+          "text": "We grill it until it's cooked all the way through.",
           "next": "hold",
           "moodChange": 1,
           "tip": "Clear process language: 'until it's cooked all the way through' answers her worry exactly."
@@ -990,7 +990,7 @@
       ],
       "choices": [
         {
-          "text": "Absolutely. One cheeseburger with no lettuce. Is there anything else I can get you?",
+          "text": "Of course. One cheeseburger without lettuce. Anything else?",
           "next": "wait",
           "moodChange": 1,
           "tip": "Professional. You repeated the order to confirm it and offered more help."
@@ -1088,10 +1088,10 @@
   },
   "r1-emma": {
     "start": {
-      "text": "Hi! Sorry, I'm in a bit of a rush. How long does a sushi roll take?",
+      "text": "I'm in a bit of a rush. How long will a roll take?",
       "choices": [
         {
-          "text": "Hello! A roll takes about five minutes. Would you like one?",
+          "text": "About five minutes. Would you like a roll?",
           "next": "menu",
           "moodChange": 1,
           "tip": "Great! Answer the question first with a clear time ('about five minutes'), then make an offer: 'Would you like one?'"
@@ -1217,10 +1217,10 @@
   },
   "r1-sato": {
     "start": {
-      "text": "Good evening, young man. Could you speak a little slowly, please? My hearing isn't very good.",
+      "text": "My hearing isn't very good. Could you speak more slowly, please?",
       "choices": [
         {
-          "text": "Of course. Good evening. Please take your time.",
+          "text": "Of course. I'll speak more slowly.",
           "next": "menu",
           "moodChange": 1,
           "tip": "Kind and clear! Short, simple sentences are easier to hear. 'Please take your time' is very polite."
@@ -1370,7 +1370,7 @@
   },
   "r2-lucia": {
     "start": {
-      "text": "Good evening, young man. Is the pasta fresh here?",
+      "text": "Good evening. Do you make the pasta fresh?",
       "choices": [
         {
           "text": "Good evening! Yes, we make it fresh every morning.",
@@ -1396,7 +1396,7 @@
       "text": "Wonderful. I'd like spaghetti, but nothing too spicy, please. And I like my pasta al dente.",
       "choices": [
         {
-          "text": "Our Spaghetti Pomodoro has a mild tomato sauce. It isn't spicy at all.",
+          "text": "Our Spaghetti Pomodoro has a mild sauce. We can cook it al dente.",
           "next": "cheese",
           "moodChange": 1,
           "tip": "Perfect! 'Mild' is the opposite of 'spicy', and you showed you listened."
@@ -1440,16 +1440,16 @@
       "text": "That sounds perfect. Could I have some extra cheese on top?",
       "choices": [
         {
-          "text": "Certainly. I'll add some grated Parmesan on top.",
+          "text": "Of course. I'll put Parmesan on top.",
           "next": "confirm_cheese",
           "moodChange": 1,
-          "tip": "Excellent! 'Certainly' is a polite yes, and you repeated her request clearly."
+          "tip": "'Of course' is a polite yes. Repeating 'on top' confirms what the guest asked for."
         },
         {
-          "text": "Cheese costs extra.",
+          "text": "I'll bring it without the extra Parmesan.",
           "next": "confirm_plain",
           "moodChange": -1,
-          "tip": "Talking about money first sounds unfriendly, and now she won't get her cheese. Say yes, then mention the price politely if needed."
+          "tip": "The guest asked for extra Parmesan. Confirm the request first; if there is a charge, explain it politely."
         }
       ],
       "vocab": [
@@ -1486,7 +1486,7 @@
   },
   "r3-mai": {
     "start": {
-      "text": "Hi! Before I order, I need to tell you something important. I'm allergic to peanuts.",
+      "text": "One important thing: I'm allergic to peanuts.",
       "vocab": [
         {
           "word": "allergic",
@@ -1499,16 +1499,16 @@
       ],
       "choices": [
         {
-          "text": "Thank you for letting me know. I'll make sure there are no peanuts in your food.",
+          "text": "Thanks for letting me know. I'll check with the kitchen.",
           "next": "check",
           "moodChange": 1,
-          "tip": "Excellent. 'Thank you for letting me know' welcomes the information, and 'I'll make sure…' promises action."
+          "tip": "Thank the guest and check the ingredients and how the food is prepared. Don't promise before checking."
         },
         {
           "text": "OK, no peanuts.",
           "next": "check",
           "moodChange": 0,
-          "tip": "Correct, but for an allergy, a careful and reassuring answer is better: 'I'll make sure…'"
+          "tip": "You heard the request, but you still need to check the ingredients and how the dish is prepared."
         },
         {
           "text": "Just pick them out if you see any.",
@@ -1528,10 +1528,10 @@
       ],
       "choices": [
         {
-          "text": "I'm so sorry, you're right. I'll use clean tools and leave the peanuts out completely.",
+          "text": "You're right. I'm sorry. Let me check with the kitchen.",
           "next": "check",
           "moodChange": 1,
-          "tip": "Good recovery. You apologized, agreed with her, and explained exactly what you will do."
+          "tip": "Apologize and check with the kitchen. Taking peanuts out of an already prepared dish is not enough."
         },
         {
           "text": "Fine, I won't add any.",
@@ -1557,27 +1557,27 @@
       ],
       "choices": [
         {
-          "text": "Most of our salads use peanuts, but I can make the Som Tam Thai without them. It's sweet and sour.",
+          "text": "I checked. We can make fresh Som Tam Thai without peanuts, using separate equipment.",
           "next": "menu",
           "moodChange": 1,
-          "tip": "Very good. You were honest ('most… use peanuts') and then offered a solution with 'but I can…'."
+          "tip": "Tell the guest what the kitchen has confirmed. Don't guess or promise that a dish is allergen-free."
         },
         {
           "text": "Som Tam Thai, if I take out the peanuts.",
           "next": "menu",
-          "moodChange": 0,
-          "tip": "Correct. Describing the dish would help her decide."
+          "moodChange": -2,
+          "tip": "Don't remove peanuts from an already prepared dish. Check whether the kitchen can prepare a fresh portion safely."
         },
         {
           "text": "All of them. That's how we make them.",
           "next": "menu",
           "moodChange": -1,
-          "tip": "This gives her no choice. Try to find a way to help: 'but I can make… without them.'"
+          "tip": "Don't claim every salad is made without peanuts. Confirm with the kitchen before recommending a dish."
         }
       ]
     },
     "menu": {
-      "text": "Sweet and sour sounds lovely. What's in it?",
+      "text": "Is it sweet and sour? What's in it?",
       "vocab": [
         {
           "word": "sweet and sour",
@@ -1586,10 +1586,10 @@
       ],
       "choices": [
         {
-          "text": "It has green papaya, dried shrimp, tomatoes, lime and palm sugar.",
+          "text": "It's sweet and sour. It has papaya, dried shrimp, fish sauce and lime.",
           "next": "spice",
           "moodChange": 1,
-          "tip": "Clear and complete! Listing the ingredients helps a customer with allergies feel safe."
+          "tip": "Use 'It has…' to name key ingredients. For an allergy, verify the full recipe with the kitchen."
         },
         {
           "text": "Papaya and some other things.",
@@ -1662,10 +1662,10 @@
       ],
       "choices": [
         {
-          "text": "Good morning! Not at all. We serve breakfast until eleven, so you have plenty of time.",
+          "text": "Not at all. We serve breakfast until eleven.",
           "next": "menu",
           "moodChange": 1,
-          "tip": "Great. 'Not at all' is a friendly answer, and 'so you have plenty of time' makes her feel relaxed."
+          "tip": "'Not at all' answers the question politely. 'Until eleven' tells the guest when breakfast service ends."
         },
         {
           "text": "No, breakfast is until eleven.",
@@ -1724,16 +1724,16 @@
       ],
       "choices": [
         {
-          "text": "They'll be ready in about ten minutes, so you won't be late for your meeting.",
+          "text": "They'll be ready in about ten minutes.",
           "next": "fruit",
           "moodChange": 1,
-          "tip": "Perfect. 'They'll be ready in about…' gives a clear time, and you connected it to her meeting."
+          "tip": "'About ten minutes' gives a useful estimate without promising when the guest will arrive at her meeting."
         },
         {
-          "text": "About ten minutes.",
+          "text": "About ten minutes, I think. Let me check.",
           "next": "fruit",
           "moodChange": 0,
-          "tip": "Clear and correct. Adding 'They'll be ready in…' sounds more natural."
+          "tip": "This is polite and useful if you aren't certain. Check before giving a firmer estimate."
         },
         {
           "text": "It depends. Maybe twenty minutes, maybe more.",
@@ -1860,10 +1860,10 @@
       ],
       "choices": [
         {
-          "text": "About ten minutes. We peel and cut the potatoes fresh, so they taste much better.",
+          "text": "About ten minutes. We cut and fry the potatoes to order.",
           "next": "salt",
           "moodChange": 1,
-          "tip": "Excellent. You gave a time and explained why it's worth waiting."
+          "tip": "'To order' means the kitchen cooks it after the guest orders. 'About ten minutes' gives an estimate."
         },
         {
           "text": "Ten minutes.",
@@ -1880,7 +1880,7 @@
       ]
     },
     "salt": {
-      "text": "Sounds good. Could you go easy on the salt? My doctor says I should cut down.",
+      "text": "Could you go easy on the salt? I'm trying to cut down. Actually, no added salt, please.",
       "vocab": [
         {
           "word": "go easy on",
@@ -1893,16 +1893,16 @@
       ],
       "choices": [
         {
-          "text": "No problem. I'll leave the salt off, and you can add a little yourself if you want.",
+          "text": "Of course. I'll make your fries with no added salt.",
           "next": "sauce",
           "moodChange": 1,
-          "tip": "Very good. You agreed and gave him control: 'you can add a little yourself if you want.'"
+          "tip": "'Go easy on' means use a little. The guest then asks for no added salt, so confirm the final request."
         },
         {
-          "text": "OK, less salt.",
+          "text": "Okay, just a little salt.",
           "next": "sauce",
-          "moodChange": 0,
-          "tip": "Fine. 'No problem' sounds friendlier than 'OK'."
+          "moodChange": -1,
+          "tip": "He corrected his order to 'no added salt.' Repeat the final request instead of the first one."
         },
         {
           "text": "Trust me, fries need salt.",

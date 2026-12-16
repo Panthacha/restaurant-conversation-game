@@ -1,33 +1,17 @@
-// Kitchen sound effects, synthesised with the Web Audio API (no audio files to load or license).
+// Game sound effects, synthesised with the Web Audio API (no audio files to load or license).
 // Short sounds fire and forget; ongoing ones (sizzling, pouring) return a function that stops them early.
+
+import { effectsPreference } from "./audioPreferences";
 
 type Stop = () => void;
 const NONE: Stop = () => {};
 
-const MUTE_KEY = "sfx-muted";
 let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
-let muted = (() => {
-  try {
-    return typeof window !== "undefined" && window.localStorage.getItem(MUTE_KEY) === "1";
-  } catch {
-    return false;
-  }
-})();
-
-export const isMuted = () => muted;
-export function setMuted(value: boolean) {
-  muted = value;
-  try {
-    window.localStorage.setItem(MUTE_KEY, value ? "1" : "0");
-  } catch {
-    // storage blocked: the setting just won't be remembered
-  }
-}
 
 // The audio context can only start after a user gesture; every sound here follows a click.
 function audio() {
-  if (muted || typeof window === "undefined") return null;
+  if (effectsPreference.get() || typeof window === "undefined") return null;
   if (!ctx) {
     const Ctor = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
     if (!Ctor) return null;
@@ -35,6 +19,8 @@ function audio() {
     master = ctx.createGain();
     master.gain.value = 0.5;
     master.connect(ctx.destination);
+    const output = master;
+    effectsPreference.subscribe(() => { output.gain.value = effectsPreference.get() ? 0 : 0.5; });
   }
   if (ctx.state === "suspended") void ctx.resume();
   return { ctx, out: master! };
@@ -159,6 +145,42 @@ export const sfx = {
   // Dish served: a happy arpeggio, or a sad slide when it was wrong.
   success: () => [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.25, { gain: 0.2, type: "triangle", delay: i * 0.09 })),
   fail: () => [392, 330, 262].forEach((f, i) => tone(f, 0.3, { gain: 0.18, type: "triangle", delay: i * 0.14 })),
+
+  petEat: () => {
+    for (const [delay, pitch] of [[0, 225], [.15, 183]]) {
+      noise(.1, { freq: 1750, to: 750, q: .8, gain: .28, attack: .005, delay });
+      tone(pitch, .085, { to: pitch * .66, gain: .14, type: "triangle", delay });
+    }
+    tone(185, .12, { to: 105, gain: .1, delay: .28 });
+  },
+  petBallBounce: (delay = .55) => {
+    // A rubber impact followed by a short elastic pitch bend.
+    tone(178, .069, { to: 86, gain: .28, type: "triangle", delay });
+    tone(445, .24, { to: 163, gain: .17, delay: delay + .008 });
+    tone(875, .1, { to: 315, gain: .045, delay: delay + .012 });
+  },
+  petBrushStroke: () => {
+    noise(.21, { freq: 810, to: 470, q: .72, gain: .24, attack: .037, wobble: 29 });
+    noise(.082, { filter: "highpass", freq: 2450, gain: .075, attack: .019, delay: .038 });
+  },
+  petLightSwitch: () => {
+    noise(.04, { filter: "highpass", freq: 2100, gain: .24, attack: .003 });
+    tone(290, .042, { to: 180, type: "triangle", gain: .15, delay: .009 });
+  },
+  petWastePickup: () => {
+    tone(420, .09, { to: 780, gain: .17 });
+    tone(988, .15, { type: "triangle", gain: .11, delay: .055 });
+  },
+  petHuntStart: () => {
+    tone(494, .14, { type: "triangle", gain: .14 });
+    tone(659, .18, { type: "triangle", gain: .13, delay: .07 });
+  },
+  petStar: (index: number) => {
+    const pitch = [784, 988, 1175][Math.min(2, Math.max(0, index))];
+    tone(pitch, .17, { type: "triangle", gain: .16 });
+    tone(pitch * 1.5, .18, { gain: .075, delay: .04 });
+  },
+  petHuntWin: () => [1046, 1318, 1568].forEach((pitch, i) => tone(pitch, .21, { gain: .12, type: "triangle", delay: .09 + i * .065 })),
 
   // Ongoing sounds, `length` seconds long.
   sizzle: (length: number) => noise(length, { filter: "highpass", freq: 3500, gain: 0.12, attack: 0.2, wobble: 13 }),

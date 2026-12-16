@@ -1,143 +1,194 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { motion } from "framer-motion";
-import { UtensilsCrossed, BookOpen, Dumbbell, ClipboardCheck, LayoutDashboard, Trophy, ShieldCheck, Lock, Star, ArrowRight, LogIn } from "lucide-react";
-import AppShell from "@/components/AppShell";
+import { ArrowRight, BookOpen, ChefHat, Check, ChevronDown, ClipboardCheck, Coins, Flame, Gamepad2, Gift, LayoutDashboard, Lock, LogIn, LogOut, MessagesSquare, Music2, PawPrint, Settings, ShieldCheck, Sparkles, Star, Target, Trophy, UtensilsCrossed, Volume2 } from "lucide-react";
 import { useGameStore, LEVEL_ORDER } from "@/lib/store";
+import { useVirtualPetStore } from "@/lib/virtualPetStore";
 import { useAuth } from "@/lib/auth";
 import { useHydrated } from "@/lib/useHydrated";
 import { preTestDone, postTestDone } from "@/lib/records";
+import { usePetCompanion } from "@/components/PetCompanion";
+import PetLook from "@/components/PetLook";
+import PlayerChip from "@/components/PlayerChip";
+import { useGameMusic } from "@/components/GameMusic";
+import { dialogueAutoplayPreference, effectsPreference, useAudioOff } from "@/lib/audioPreferences";
+import styles from "./menu.module.css";
+
+const dateKey = (date: Date) => new Intl.DateTimeFormat("en-CA", {timeZone:"Asia/Bangkok"}).format(date);
+const dayMs = 86_400_000;
 
 export default function MenuScreen() {
   const router = useRouter();
+  const music = useGameMusic();
+  const effectsOff = useAudioOff(effectsPreference);
+  const dialogueOff = useAudioOff(dialogueAutoplayPreference);
   const hydrated = useHydrated();
   const { profile, progress, records } = useGameStore();
-  const { configured, ready, user, isAdmin } = useAuth();
+  const { configured, ready, user, isAdmin, isTeacher, isTester, signOut } = useAuth();
+  const [signingOut, setSigningOut] = useState(false);
+  const [signOutError, setSignOutError] = useState("");
+  const coins = useVirtualPetStore(state => state.coins);
+  const lastDailyClaim = useVirtualPetStore(state => state.lastDailyClaim);
+  const companion = usePetCompanion();
 
-  // First visit: make the ID card before anything else.
   useEffect(() => {
-    if (hydrated && ready && !profile.name) router.replace("/profile");
-  }, [hydrated, ready, profile.name, router]);
-
-  if (!hydrated || !ready) return <div className="min-h-screen bg-[#FFF8E7]" />;
+    if (hydrated && ready && !profile.name && !signingOut) router.replace("/profile");
+  }, [hydrated, ready, profile.name, router, signingOut]);
+  if (!hydrated || !ready || !profile.name) return <main className={styles.scene} aria-busy="true" />;
 
   const stars = LEVEL_ORDER.reduce((sum, id) => sum + (progress[id]?.stars ?? 0), 0);
-  const levelsDone = LEVEL_ORDER.filter((id) => (progress[id]?.stars ?? 0) > 0).length;
+  const levelsDone = LEVEL_ORDER.filter(id => (progress[id]?.stars ?? 0) > 0).length;
   const preDone = preTestDone(records);
   const postDone = postTestDone(records);
-  const postOpen = levelsDone === LEVEL_ORDER.length;
-
-  const items = [
-    { href: "/learn", icon: BookOpen, title: "LESSONS", th: "บทเรียน: คำศัพท์และไวยากรณ์", note: "อ่านก่อนเล่นแต่ละร้าน", card: "bg-amber-600 shadow-[0_8px_0_#78350f] hover:shadow-[0_4px_0_#78350f]" },
-    { href: "/practice", icon: Dumbbell, title: "PRACTICE", th: "ฝึกฝน: เกมคำศัพท์ การฟัง บทสนทนา", note: `ฝึกไปแล้ว ${records.practice.length} รอบ`, card: "bg-emerald-600 shadow-[0_8px_0_#065f46] hover:shadow-[0_4px_0_#065f46]" },
-    { href: "/dashboard", icon: LayoutDashboard, title: "MY PROGRESS", th: "ความก้าวหน้าของฉัน", note: "คะแนน พัฒนาการ และกิจกรรมที่ทำแล้ว", card: "bg-violet-600 shadow-[0_8px_0_#4c1d95] hover:shadow-[0_4px_0_#4c1d95]" },
-    { href: "/ranking", icon: Trophy, title: "RANKING", th: "อันดับคะแนน", note: user ? "เทียบกับเพื่อน ๆ" : "ต้องเข้าสู่ระบบ", card: "bg-amber-500 shadow-[0_8px_0_#92400e] hover:shadow-[0_4px_0_#92400e]" },
+  const postLocked = !postDone && !isTester && levelsDone !== LEVEL_ORDER.length;
+  const now = new Date();
+  const today = dateKey(now);
+  const activity = [...records.attempts, ...records.practice, ...records.tests];
+  const activeDays = new Set(activity.filter(r => Number.isFinite(Date.parse(r.created_at))).map(r => dateKey(new Date(r.created_at))));
+  let streak = 0;
+  const firstDay = activeDays.has(today) ? 0 : 1;
+  while (activeDays.has(dateKey(new Date(now.getTime() - (firstDay + streak) * dayMs)))) streak++;
+  const countToday = (rows: {created_at: string}[]) => rows.filter(r => Number.isFinite(Date.parse(r.created_at)) && dateKey(new Date(r.created_at)) === today).length;
+  const missions = [
+    {label:"เล่นเกมร้านอาหาร", count:countToday(records.attempts), goal:1},
+    {label:"ฝึกเกมภาษาอังกฤษ", count:countToday(records.practice), goal:3},
+    {label:"ทำแบบทดสอบ", count:countToday(records.tests), goal:1},
+  ];
+  const cards = [
+    {href:"/pet", icon:PawPrint, title:"PET WORLD", th:"เลี้ยงและแต่งตัวสัตว์เลี้ยง", tone:"pink"},
+    {href:"/learn", icon:BookOpen, title:"LESSONS", th:"คำศัพท์และไวยากรณ์", tone:"gold"},
+    {href:"/practice", icon:Gamepad2, title:"PRACTICE", th:"ฝึกคำศัพท์ การฟัง และบทสนทนา", tone:"purple"},
+    {href:"/test/pre", icon:ClipboardCheck, title:"PRE-TEST", th:"แบบทดสอบก่อนเรียน", note:preDone ? "ทำแล้ว · ดูผลได้" : "20 ข้อ · เริ่มที่นี่", tone:"blue"},
+    {href:"/test/post", icon:postLocked ? Lock : ClipboardCheck, title:"POST-TEST", th:"แบบทดสอบหลังเรียน", note:postDone ? "ทำแล้ว · ดูผลได้" : postLocked ? `ปลดล็อกเมื่อผ่านครบ ${LEVEL_ORDER.length} ร้าน` : "พร้อมทำแบบทดสอบ", tone:"red", locked:postLocked},
+    {href:"/dashboard", icon:LayoutDashboard, title:"MY PROGRESS", th:"คะแนนและความก้าวหน้า", tone:"green"},
   ];
 
   return (
-    <AppShell title="MAIN MENU" th={`สวัสดี เชฟ${profile.name ? ` ${profile.name}` : ""}! วันนี้จะฝึกอะไรดี`} back="/" backLabel="หน้าแรก">
-      {configured && !user && (
-        <Link href="/login" className="mb-5 flex items-center gap-3 bg-orange-50 border-2 border-orange-200 rounded-2xl p-4 font-mitr text-orange-800 hover:bg-orange-100 transition-colors">
-          <LogIn size={22} className="shrink-0" />
-          <span className="flex-1">คุณกำลังเล่นแบบผู้เยี่ยมชม <b>เข้าสู่ระบบด้วย Google</b> เพื่อบันทึกคะแนนและขึ้นอันดับ</span>
-          <ArrowRight size={20} />
-        </Link>
-      )}
-
-      {/* Tests: the pre-test comes first, the post-test opens after all five restaurants */}
-      <div className="grid sm:grid-cols-2 gap-4 mb-5">
-        <TestCard
-          href="/test/pre"
-          title="PRE-TEST"
-          th="แบบทดสอบก่อนเรียน"
-          status={preDone ? "ทำแล้ว ดูผลได้" : "เริ่มที่นี่! ทำก่อนเล่นเกม (20 ข้อ)"}
-          highlight={!preDone}
-          done={preDone}
-        />
-        <TestCard
-          href="/test/post"
-          title="POST-TEST"
-          th="แบบทดสอบหลังเรียน"
-          status={postDone ? "ทำแล้ว ดูพัฒนาการได้" : postOpen ? "พร้อมแล้ว! วัดพัฒนาการของคุณ" : `ปลดล็อกเมื่อผ่านครบ ${LEVEL_ORDER.length} ร้าน (${levelsDone}/${LEVEL_ORDER.length})`}
-          highlight={postOpen && !postDone}
-          done={postDone}
-          locked={!postOpen && !postDone}
-        />
-      </div>
-
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {/* PLAY: the hero tile, dressed as the restaurant's own signboard */}
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="sm:col-span-2 lg:col-span-1 lg:row-span-2">
-          <Link
-            href="/select"
-            className="group relative flex h-full min-h-[260px] flex-col justify-end overflow-hidden rounded-[1.75rem] border-4 border-white shadow-[0_8px_0_#9a3412] transition-all hover:translate-y-1 hover:shadow-[0_4px_0_#9a3412]"
-          >
-            <div
-              className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
-              style={{ backgroundImage: "url('/assets/restaurant.webp')" }}
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/10" />
-            <div className="relative z-10 flex flex-col gap-2 p-5 md:p-6">
-              <div className="mb-1 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border-2 border-white bg-orange-500 shadow-lg transition-transform group-hover:rotate-6">
-                <UtensilsCrossed size={30} className="text-white" strokeWidth={2.4} />
-              </div>
-              <span className="font-luckiest-guy text-4xl tracking-wider text-white drop-shadow-[0_3px_0_rgba(0,0,0,0.5)]">PLAY</span>
-              <p className="font-mitr text-white/90">เล่นเกม: รับออเดอร์และทำอาหาร</p>
-              <p className="mt-1 flex items-center gap-1 font-mitr text-xs text-amber-300">
-                <Star size={12} className="fill-amber-300" />
-                {stars}/{LEVEL_ORDER.length * 3} ดาว · ผ่าน {levelsDone}/{LEVEL_ORDER.length} ร้าน
-              </p>
-            </div>
-          </Link>
-        </motion.div>
-
-        {items.map(({ href, icon: Icon, title, th, note, card }, i) => (
-          <motion.div key={href} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: (i + 1) * 0.06 }}>
-            <Link href={href} className={`group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border-4 border-white transition-all hover:translate-y-1 ${card}`}>
-              <div className="relative flex items-center gap-4 p-5">
-                <div className="absolute -right-4 -top-6 h-20 w-20 rounded-full bg-white/10" />
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border-2 border-white/40 bg-white/20 backdrop-blur-sm transition-transform group-hover:rotate-6">
-                  <Icon size={30} className="text-white drop-shadow-md" strokeWidth={2.4} />
+    <main className={styles.scene}>
+      <div className={styles.awning} aria-hidden="true">{Array.from({length:18},(_,i)=><span key={i}/>)}</div>
+      <div className={styles.content}>
+        <header className={styles.header}>
+          <div className={styles.welcome}>
+            <div className={styles.welcomeProfile}>
+              <PlayerChip greeting className={styles.profileWithAbout}/>
+              <details className={styles.about} onKeyDown={event => {
+                if (event.key !== "Escape" || !event.currentTarget.open) return;
+                event.currentTarget.open = false;
+                event.currentTarget.querySelector("summary")?.focus();
+              }}>
+                <summary aria-label="ตั้งค่าเกม" title="ตั้งค่าเกม"><span aria-hidden="true"><Settings size={17}/></span></summary>
+                <div className={styles.aboutPanel}>
+                  <div className={styles.settingsHeading}><Settings size={18} aria-hidden="true"/><strong>ตั้งค่าเกม</strong></div>
+                  <div className={styles.audioSettings} role="group" aria-label="การตั้งค่าเสียง">
+                    {[
+                      { label: "เพลงประกอบเกม", icon: Music2, off: music.off, toggle: music.toggle },
+                      { label: "เสียงเอฟเฟกต์", icon: Volume2, off: effectsOff, toggle: effectsPreference.toggle },
+                      { label: "อ่านบทสนทนาอัตโนมัติ", icon: MessagesSquare, off: dialogueOff, toggle: dialogueAutoplayPreference.toggle },
+                    ].map(({ label, icon: Icon, off, toggle }) => (
+                      <button key={label} type="button" role="switch" aria-checked={!off} aria-label={label} className={styles.musicSwitch} onClick={toggle}>
+                        <span className={styles.settingsIcon} aria-hidden="true"><Icon size={17}/></span>
+                        <span className={styles.musicSwitchCopy}>{label} <small aria-hidden="true">{off ? "ปิดอยู่" : "เปิดอยู่"}</small></span>
+                        <span className={styles.musicSwitchTrack} aria-hidden="true"/>
+                      </button>
+                    ))}
+                  </div>
+                  <div className={styles.settingsLinks}>
+                  <details className={styles.howToPlay}>
+                    <summary><BookOpen size={17} aria-hidden="true"/> วิธีเล่น <ChevronDown size={15} aria-hidden="true" className={styles.settingsChevron}/></summary>
+                    <ol>
+                      <li>กด «เล่นเกม» แล้วเลือกร้านที่เปิดอยู่</li>
+                      <li>ฟังลูกค้าพูดภาษาอังกฤษแล้วตอบ ด่านฝึกพูดใช้ไมค์ พิมพ์ หรือกดดูตัวเลือกเป็นตัวช่วยได้</li>
+                      <li>เข้าครัว ทำตามออเดอร์ แล้วกดเสิร์ฟ</li>
+                      <li>จบร้านด้วยอย่างน้อย 1 ดาวเพื่อปลดล็อกร้านถัดไป</li>
+                    </ol>
+                  </details>
+                  <a href="/assets/audio/kitchen/credits.html"><Music2 size={17} aria-hidden="true"/> เครดิตเพลงประกอบเกม <ArrowRight size={15} aria-hidden="true" className={styles.settingsChevron}/></a>
+                  </div>
+                  {user && <div className={styles.settingsLinks}>
+                    <button type="button" className={styles.settingsSignOut} disabled={signingOut} onClick={async () => {
+                      setSignOutError("");
+                      setSigningOut(true);
+                      try {
+                        await signOut();
+                        router.replace("/login");
+                      } catch {
+                        setSignOutError("ออกจากระบบไม่สำเร็จ ลองอีกครั้ง");
+                        setSigningOut(false);
+                      }
+                    }}><LogOut size={17} aria-hidden="true"/> {signingOut ? "กำลังออกจากระบบ…" : "ออกจากระบบ"}</button>
+                    {signOutError && <p className={styles.settingsError} role="alert">{signOutError}</p>}
+                  </div>}
                 </div>
-                <span className="font-luckiest-guy text-2xl tracking-wider text-white drop-shadow-[0_2px_0_rgba(0,0,0,0.3)] md:text-3xl">{title}</span>
-              </div>
-              <div className="flex flex-1 flex-col justify-between gap-2 bg-white p-4">
-                <p className="font-mitr text-stone-700">{th}</p>
-                <p className="flex items-center gap-1 font-mitr text-xs text-stone-400">{note}</p>
-              </div>
-            </Link>
-          </motion.div>
-        ))}
-        {isAdmin && (
-          <Link href="/admin" className="flex items-center gap-4 bg-stone-800 hover:bg-stone-700 text-white rounded-[1.75rem] p-5 shadow-[0_8px_0_#44403c] transition-colors">
-            <ShieldCheck size={36} className="shrink-0 text-amber-300" />
-            <div>
-              <p className="font-luckiest-guy text-2xl tracking-wider">TEACHER</p>
-              <p className="font-mitr text-sm text-stone-300">ระบบหลังบ้าน: โจทย์ บทสนทนา และผลของนักเรียน</p>
+              </details>
             </div>
-          </Link>
-        )}
+          </div>
+          <div className={styles.sign}>
+            <ChefHat className={styles.chefHat} size={38} aria-hidden="true"/>
+            <h1>RESTAURANT <span>English Game</span></h1>
+          </div>
+          <div className={styles.stats}>
+            <span className={styles.stat}><Flame aria-hidden="true"/><span>เล่นต่อเนื่อง<strong>{streak} วัน</strong></span></span>
+            <Link href="/pet" className={styles.stat}><Coins aria-hidden="true"/><span>เหรียญสัตว์เลี้ยง<strong>{coins.toLocaleString("th-TH")}</strong></span></Link>
+          </div>
+        </header>
+        {configured && !user && <Link href="/login" className={styles.login}><LogIn size={18}/> เข้าสู่ระบบเพื่อบันทึกคะแนนและขึ้นอันดับ <ArrowRight size={16}/></Link>}
+        <div className={styles.dashboard}>
+          <aside className={styles.left} aria-label="ความคืบหน้าร้านอาหาร">
+            <section className={styles.board}>
+              <div className={styles.medal}><ChefHat size={42}/></div>
+              <h2>เส้นทางเชฟ</h2>
+              <strong>{levelsDone} / {LEVEL_ORDER.length} ร้าน</strong>
+              <progress max={LEVEL_ORDER.length * 3} value={stars} aria-label="ดาวที่สะสม" />
+              <p><Star size={14} fill="currentColor"/> {stars} / {LEVEL_ORDER.length * 3} ดาว</p>
+              <hr/>
+              <h3>เป้าหมายการเรียนรู้</h3>
+              <ul>
+                {[[preDone,"ทำแบบทดสอบก่อนเรียน"],[levelsDone === LEVEL_ORDER.length,"ผ่านเกมร้านอาหารครบ"],[postDone,"ทำแบบทดสอบหลังเรียน"]].map(([done,label])=>(
+                  <li key={String(label)}><span className={done ? styles.checked : styles.pending}>{done && <Check size={12}/>}</span>{label}</li>
+                ))}
+              </ul>
+            </section>
+          </aside>
+          <section className={styles.centre} aria-label="เมนูเกม">
+            <Link href="/select" className={styles.hero}>
+              <div className={styles.heroCopy}>
+                <span>พร้อมเป็น</span><h2>เชฟมือโปร</h2>
+                <p>ฝึกภาษาอังกฤษผ่านเกมร้านอาหาร</p>
+                <span className={styles.play}><UtensilsCrossed size={16}/> เล่นเกม <ArrowRight size={16}/></span>
+              </div>
+              <Image src="/assets/menu-cloche.webp" alt="" width={560} height={420} className={styles.dish} priority />
+            </Link>
+            <div className={styles.cards}>
+              {cards.map(({href,icon:Icon,title,th,note,tone,locked}) => {
+                const petTile = href === "/pet" && companion;
+                const body = <><div className={styles.tileHeading}><span><Icon size={23}/></span><h2>{title}</h2></div>
+                  {petTile ? <><p className={styles.petName}>{petTile.name}</p><small>Lv. {petTile.level} · {petTile.xp.toLocaleString("th-TH")} XP</small>
+                    <div className={styles.petTileArt} aria-hidden="true"><PetLook {...petTile} sizes="72px" decorative eager /></div></>
+                    : <><p>{th}</p>{note && <small>{note}</small>}<Icon className={styles.tileArt} aria-hidden="true"/></>}</>;
+                const className = `${styles.tile} ${styles[tone]} ${locked ? styles.locked : ""} ${petTile ? styles.petTile : ""}`;
+                return locked ? <div key={href} className={className} aria-disabled="true">{body}</div> : <Link key={href} href={href} className={className}>{body}</Link>;
+              })}
+            </div>
+            <Link href="/ranking" className={styles.ranking}><Trophy size={32}/><span><strong>RANKING</strong><small>จัดอันดับคะแนน</small></span><ArrowRight className="ml-auto" size={22}/></Link>
+            {isTeacher && <Link href="/teacher" className={styles.login}><ShieldCheck size={20}/> ห้องพักครู</Link>}
+            {isAdmin && <Link href="/admin" className={styles.login}><ShieldCheck size={20}/> ระบบผู้ดูแล</Link>}
+          </section>
+          <aside className={styles.right} aria-label="กิจกรรมและรางวัล">
+            <section className={styles.panel}>
+              <h2><Target size={25}/> กิจกรรมวันนี้</h2>
+              <ul>{missions.map(({label,count,goal}) => <li key={label}><span className={count >= goal ? styles.checked : styles.pending}>{count >= goal && <Check size={12}/>}</span><span>{label}</span><b>{Math.min(count,goal)}/{goal}</b></li>)}</ul>
+            </section>
+            <Link href="/pet" className={`${styles.panel} ${styles.reward}`}>
+              <h2><Gift size={26}/> รางวัลประจำวัน</h2>
+              <p>{lastDailyClaim === today ? "รับรางวัลวันนี้แล้ว" : "รับ 120 เหรียญที่ Pet World"}</p>
+              <span><Sparkles size={15}/> เปิดหน้าสัตว์เลี้ยง <ArrowRight size={15}/></span>
+            </Link>
+          </aside>
+        </div>
       </div>
-    </AppShell>
+    </main>
   );
-}
-
-function TestCard({ href, title, th, status, highlight, done, locked }: { href: string; title: string; th: string; status: string; highlight?: boolean; done?: boolean; locked?: boolean }) {
-  const body = (
-    <div className={`h-full flex items-center gap-4 rounded-[1.5rem] p-4 border-4 transition-all ${
-      locked ? "bg-stone-100 border-stone-200 text-stone-400" : highlight ? "bg-gradient-to-r from-rose-500 to-orange-500 border-white text-white shadow-[0_8px_0_#c2410c] hover:translate-y-1 hover:shadow-[0_4px_0_#c2410c]" : "bg-white border-white text-stone-700 shadow-[0_8px_0_#F3E3CF]"
-    }`}>
-      {locked ? <Lock size={32} className="shrink-0" /> : <ClipboardCheck size={32} className="shrink-0" />}
-      <div className="min-w-0">
-        <p className="font-luckiest-guy text-2xl tracking-wider leading-none">{title} {done && "✓"}</p>
-        <p className={`font-mitr text-sm ${highlight ? "text-white/90" : ""}`}>{th}</p>
-        <p className={`font-mitr text-xs mt-0.5 ${highlight ? "text-white/80" : "text-stone-400"}`}>{status}</p>
-      </div>
-      {highlight && <ArrowRight className="ml-auto shrink-0" />}
-    </div>
-  );
-  return locked ? body : <Link href={href}>{body}</Link>;
 }

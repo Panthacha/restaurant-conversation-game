@@ -1,18 +1,20 @@
 "use client";
 
 import { Suspense, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { motion } from "framer-motion";
-import { ChefHat, LogOut, UserRound } from "lucide-react";
+import { ChartNoAxesCombined, ChevronRight, Gift, GraduationCap, LogOut, ShieldCheck, Star, UserRound } from "lucide-react";
 import { useAuth } from "@/lib/auth";
 import { useGameStore } from "@/lib/store";
 import { useHydrated } from "@/lib/useHydrated";
+import { hasSavedKitchenId } from "@/lib/kitchenId";
+import styles from "./login.module.css";
 
 // useSearchParams needs a Suspense boundary so the rest of the page can be prerendered.
 export default function LoginPage() {
   return (
-    <Suspense>
+    <Suspense fallback={<main className={styles.scene} aria-busy="true" />}>
       <LoginScreen />
     </Suspense>
   );
@@ -28,67 +30,86 @@ function LoginScreen() {
   const [error, setError] = useState(failed ? "เข้าสู่ระบบไม่สำเร็จ ลองอีกครั้ง" : "");
 
   const google = async () => {
+    setError("");
     setBusy(true);
-    const message = await signInWithGoogle("/menu");
-    if (message) {
-      setError(message);
-      setBusy(false);
+    try {
+      if (!(await signInWithGoogle("/profile"))) return;
+    } catch {
+      // Keep the same retry message if the browser cannot reach Google.
     }
+    setError("เข้าสู่ระบบไม่สำเร็จ กรุณาลองอีกครั้ง");
+    setBusy(false);
   };
 
   return (
-    <main className="min-h-screen flex items-center justify-center p-6 relative bg-stone-900 overflow-hidden">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/assets/restaurant.webp" alt="" className="absolute inset-0 object-cover w-full h-full opacity-60 blur-md brightness-50" />
-
-      <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} className="relative z-10 w-full max-w-md bg-[#FDFCFB] rounded-[2rem] shadow-2xl p-8 text-center">
-        <ChefHat size={56} className="mx-auto text-orange-500 mb-2" />
-        <h1 className="font-luckiest-guy text-4xl text-[#FFB800] tracking-wider drop-shadow-[0_3px_0_#8B4513]" style={{ WebkitTextStroke: "1.5px #5C2A0A" }}>
-          WELCOME, CHEF!
+    <main className={styles.scene}>
+      <section className={styles.card} aria-labelledby="welcome-chef">
+        <div className={styles.awning} aria-hidden="true">
+          {Array.from({ length: 9 }, (_, i) => <span key={i} />)}
+        </div>
+        <h1 id="welcome-chef" className={styles.sign}>
+          <span className="sr-only" lang="en">Welcome, Chef!</span>
+          <Image src="/assets/login/welcome-sign.webp" alt="" fill sizes="(max-width: 560px) 70vw, 470px" loading="eager" />
         </h1>
-        <p className="font-mitr text-stone-500 mt-2 mb-6">เข้าสู่ระบบเพื่อบันทึกความก้าวหน้า ดูอันดับ และให้ครูติดตามผลการเรียน</p>
+        <div className={styles.mascot} aria-hidden="true">
+          <Image src="/assets/login/chef-mascot.webp" alt="" fill sizes="(max-width: 680px) 104px, (max-width: 980px) 134px, 334px" loading="eager" />
+        </div>
+        <div className={styles.content}>
+        <p className={styles.ribbon}>เข้าสู่ครัวแห่งการเรียนรู้</p>
+        <p className={styles.intro}>ฝึกภาษาอังกฤษในสถานการณ์จริง<br className={styles.desktopBreak} /> ทำภารกิจ สะสมรางวัล และติดตามผลการเรียน</p>
 
         {configured && ready && user ? (
-          <div className="flex flex-col gap-3">
-            <p className="font-mitr text-stone-700">
+          <div className={styles.actions}>
+            <p className={styles.account}>
               เข้าสู่ระบบแล้วในชื่อ <b>{profile?.display_name || user.email}</b>
             </p>
-            <button onClick={() => router.push(name ? "/menu" : "/profile")} className="bg-orange-500 hover:bg-orange-600 text-white font-mitr text-lg py-3 rounded-2xl shadow-[0_5px_0_#9a3412]">
-              ไปที่เมนูหลัก
+            <button type="button" onClick={() => router.push(hasSavedKitchenId(profile) ? "/menu" : "/profile")} className={styles.guest}>
+              {hasSavedKitchenId(profile) ? "ไปที่เมนูหลัก" : "สร้างโปรไฟล์เชฟ"} <ChevronRight size={21} aria-hidden="true" />
             </button>
-            <button onClick={signOut} className="flex items-center justify-center gap-2 text-stone-500 hover:text-stone-700 font-mitr py-2">
-              <LogOut size={18} /> ออกจากระบบ
+            <button type="button" onClick={signOut} className={styles.signOut}>
+              <LogOut size={17} aria-hidden="true" /> ออกจากระบบ
             </button>
           </div>
         ) : (
-          <div className="flex flex-col gap-3">
+          <div className={styles.actions}>
             {configured ? (
               <button
+                type="button"
                 onClick={google}
                 disabled={busy || !ready}
-                className="flex items-center justify-center gap-3 bg-white hover:bg-stone-50 border-2 border-stone-200 text-stone-700 font-semibold text-lg py-3 rounded-2xl shadow-[0_4px_0_#e7e5e4] disabled:opacity-60"
+                className={styles.google}
               >
                 <GoogleLogo /> {busy ? "กำลังไปที่ Google…" : "เข้าสู่ระบบด้วย Google"}
               </button>
             ) : (
-              <p className="font-mitr text-sm text-amber-700 bg-amber-50 border-2 border-amber-200 rounded-2xl p-3">
-                ระบบสมาชิกยังไม่ได้ตั้งค่า (ดู docs/SUPABASE_SETUP.md) ตอนนี้เล่นได้แบบผู้เยี่ยมชม
-              </p>
+              <p className={styles.notice}>ระบบสมาชิกยังไม่พร้อมใช้งาน แต่ยังเล่นแบบผู้เยี่ยมชมได้</p>
             )}
-            {error && <p className="font-mitr text-sm text-red-600">{error}</p>}
-            <div className="flex items-center gap-3 text-stone-300 text-xs font-mitr my-1">
-              <div className="flex-1 h-px bg-stone-200" /> หรือ <div className="flex-1 h-px bg-stone-200" />
-            </div>
+            {error && <p role="alert" className={styles.error}>{error}</p>}
+            {configured && <p className={styles.divider}>หรือ</p>}
             <Link
               href={hydrated && name ? "/menu" : "/profile"}
-              className="flex items-center justify-center gap-2 bg-stone-100 hover:bg-stone-200 text-stone-600 font-mitr py-3 rounded-2xl"
+              className={styles.guest}
             >
-              <UserRound size={18} /> เล่นแบบผู้เยี่ยมชม
+              <UserRound size={23} aria-hidden="true" /> เล่นแบบผู้เยี่ยมชม
             </Link>
-            <p className="font-mitr text-xs text-stone-400">ผู้เยี่ยมชม: ความก้าวหน้าเก็บไว้ในเครื่องนี้เท่านั้น ไม่ขึ้นอันดับ และไม่ถูกย้ายไปบัญชีภายหลัง</p>
+            <p className={styles.guestNote}>ผู้เยี่ยมชม: ผลการเล่นเก็บในอุปกรณ์นี้เท่านั้น <br className={styles.desktopBreak} /> ไม่ขึ้นอันดับและไม่ถูกย้ายเข้าบัญชีภายหลัง</p>
           </div>
         )}
-      </motion.div>
+        <nav className={styles.staffLinks} aria-label="ทางเข้าสำหรับครูและผู้ดูแลระบบ">
+          <Link href="/teacher" className={styles.staffLink}>
+            <GraduationCap size={20} aria-hidden="true" /> สำหรับครู
+          </Link>
+          <Link href="/admin" className={`${styles.staffLink} ${styles.adminLink}`}>
+            <ShieldCheck size={20} aria-hidden="true" /> สำหรับผู้ดูแลระบบ
+          </Link>
+        </nav>
+        </div>
+        <ul className={styles.benefits} aria-label="สิ่งที่จะได้จากเกม">
+          <li><ChartNoAxesCombined aria-hidden="true" /> <span>พัฒนาทักษะ<br />ภาษาอังกฤษ</span></li>
+          <li><Star aria-hidden="true" /> <span>ทำภารกิจ<br />รับเหรียญ</span></li>
+          <li><Gift aria-hidden="true" /> <span>ปลดล็อก<br />ไอเทมสุดพิเศษ</span></li>
+        </ul>
+      </section>
     </main>
   );
 }

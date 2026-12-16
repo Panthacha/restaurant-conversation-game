@@ -1,0 +1,106 @@
+.scene {
+  min-height: 100svh;
+  background: linear-gradient(180deg, #fff2e614 0, #fff2e8 31rem), url("/assets/menu-restaurant.webp") center top / max(100%, 920px) auto no-repeat, #fff2e8;
+  color: #552b24;
+  font-family: var(--font-mitr), sans-serif;
+}
+.content { max-width: 96rem; margin: auto; padding: 1rem clamp(13px, 3vw, 48px) 10rem; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 54px; }
+.back, .libraryActions a, .tip a, .progressCard a { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 44px; border-radius: 999px; font-weight: 600; }
+.back { padding: .35rem .9rem; border: 2px solid white; background: #fff4df; box-shadow: 0 3px #ad62476b; font-size: .88rem; }
+.hero { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: clamp(12px, 3vw, 52px); align-items: center; max-width: 72rem; margin: 1.1rem auto 1.55rem; }
+.sign { position: relative; text-align: center; justify-self: center; width: min(100%, 25rem); padding: 1.35rem .6rem .65rem; border: 5px solid #ffce7d; border-radius: 23% 23% 25px 25px / 25% 25% 25px 25px; background: linear-gradient(#a34d29, #682816); box-shadow: 0 5px #71301e, inset 0 0 0 2px #ffc872, 0 10px 22px #5a2d3080; }
+.sign h1 { margin: 0; color: #ffe393; font-family: var(--font-luckiest-guy), sans-serif; font-size: clamp(2.65rem, 6.3vw, 5.7rem); line-height: .97; text-shadow: 0 3px #a64e21, 0 5px #492312; letter-spacing: .035em; }
+.sign p { display: inline-block; margin: .58rem auto 0; padding: .3rem .85rem; border: 1px solid #ff91a6; border-radius: .7rem; background: linear-gradient(#be2952, #99233f); box-shadow: 0 3px #65231d; color: #fff7ed; font-size: clamp(.65rem, 1.5vw, .95rem); }
+.hat { position: absolute; left: 15%; top: -21px; width: 44px; height: 44px; transform: rotate(-16deg); fill: #fff4e9; color: #902c27; }
+.welcome { position: relative; isolation: isolate; display: flex; align-items: center; min-height: 124px; border: 3px solid #fffdf7; border-radius: 2rem 2rem 2rem .65rem; padding: 1rem clamp(4.5rem, 12vw, 10rem) 1rem 1rem; background: linear-gradient(140deg, #fff8e8, #ffe8d3); box-shadow: 0 5px #ad624744; }
+.welcome strong { display: block; color: #782519; font-size: clamp(1.05rem, 2vw, 1.5rem); line-height: 1.3; }
+.welcome p { margin: .4rem 0 0; font-size: .84rem; line-height: 1.55; }
+.welcome img { position: absolute; width: clamp(78px, 12vw, 155px); height: auto; right: 0; bottom: -.5rem; pointer-events: none; }
+.dashboard { display: grid; grid-template-columns: minmax(0, 1fr) minmax(210px, 250px); gap: clamp(12px, 2vw, 24px); align-items: start; }
+.mainColumn, .sidebar { display: grid; gap: 1rem; min-width: 0; }
+.restaurantPanel, .library, .today, .progressCard { min-width: 0; border: 3px solid #fffdf7; border-radius: 1.6rem; background: linear-gradient(145deg, #fffbf3, #fff1e2); padding: clamp(.75rem, 1.7vw, 1.4rem); box-shadow: 0 5px #d69e764f, 0 9px 22px #ae644621; }
+.sectionHeading { display: flex; flex-wrap: wrap; align-items: center; gap: .22rem .8rem; }
+.sectionHeading h2, .categories h2, .sidebar h2 { display: flex; align-items: center; gap: .45rem; color: #79261f; font-size: clamp(1.02rem, 2vw, 1.35rem); font-weight: 600; }
+.sectionHeading h2 svg, .categories h2 svg { color: #ac4130; flex: none; }
+.sectionHeading p { font-size: .8rem; color: #725144; }
+.restaurantGrid { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: clamp(.5rem, 1vw, .85rem); margin-top: .9rem; }
+.restaurantCard { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 2px solid #ffd8c5; border-radius: 1.05rem; background: #fffbf6; box-shadow: 0 3px #bb7b5d3b; transition: border-color .15s, box-shadow .15s; }
+.restaurantCard:hover { border-color: #e98b5e; box-shadow: 0 4px #b37a5a53; }
+.restaurantCard.featured { border-color: #ffb33b; box-shadow: 0 0 0 3px #ffdc8f, 0 4px #c5773f3b; }
+.restaurantCard.passed { border-color: #75a94a; }
+.cover { position: relative; aspect-ratio: 1.7; background: #f5dbc4; }
+.cover > span { position: absolute; left: .35rem; top: .35rem; padding: .13rem .48rem; border: 1px solid white; border-radius: 999px; background: linear-gradient(#cc3e49, #a52a37); color: white; font-size: .71rem; font-weight: 600; }
+.restaurantBody { flex: 1; display: flex; flex-direction: column; align-items: center; gap: .4rem; padding: .55rem .36rem .6rem; text-align: center; }
+.restaurantBody h3 { display: grid; align-content: center; min-height: 2.5em; font-size: .96rem; font-weight: 600; line-height: 1.18; overflow-wrap: anywhere; color: #482321; }
+.stars { display: flex; justify-content: center; gap: .13rem; margin-bottom: .15rem; color: #a79589; }
+.stars svg { fill: #e2d8ce; }
+.stars .earned { fill: #ffca3e; color: #ad590a; }
+.restaurantAction { display: flex; align-items: center; justify-content: center; gap: .25rem; width: 100%; min-height: 33px; margin-top: auto; padding: .22rem .25rem; border-radius: 99px; background: #eee2dd; color: #604139; font-size: .7rem; font-weight: 600; line-height: 1.3; }
+.restaurantAction svg { flex: none; }
+.featured .restaurantAction { background: linear-gradient(#af4c05, #914009); color: white; }
+.passed .restaurantAction { background: linear-gradient(#3d7a26, #306318); color: white; }
+.categories { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem .9rem; }
+.filters, .libraryActions { display: flex; flex-wrap: wrap; gap: .55rem; }
+.filters button { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; border: 2px solid #fffefa; border-radius: 999px; padding: .35rem .72rem; background: #fff8f5; color: #6e2d29; font-size: .8rem; box-shadow: 0 3px #d39e86a0; cursor: pointer; }
+.filters button:hover { background: #ffe8dc; }
+.filters button[aria-pressed="true"] { background: linear-gradient(#c64b06, #a83c05); color: white; }
+.filters svg { flex: none; }
+.tip { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem .75rem; padding: .65rem .85rem; border: 2px solid white; border-radius: 1.2rem; background: linear-gradient(110deg, #ffdfcf, #fad0e3 62%, #ffe9f5); color: #80263b; }
+.tip > svg { flex: none; }
+.tip > div { flex: 1 1 9rem; }
+.tip strong { font-weight: 600; }
+.tip p { font-size: .77rem; line-height: 1.45; }
+.tip a { padding: .3rem .7rem; background: #fff9f8; font-size: .74rem; }
+.library { scroll-margin-top: 1rem; }
+.libraryHead { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: .6rem; margin-bottom: .75rem; }
+.libraryActions a { padding: .3rem .65rem; background: #087450; color: white; font-size: .77rem; }
+.libraryActions a + a { background: #ab450c; }
+.count { margin-bottom: .45rem; font-size: .76rem; font-weight: 600; }
+.wordGrid, .grammarGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%,185px), 1fr)); gap: .55rem; }
+.word, .grammarCard { min-width: 0; border: 1px solid #f0d6c5; border-radius: .95rem; background: #fffcf8; box-shadow: 0 2px #e1b79d75; }
+.word { display: flex; align-items: flex-start; gap: .5rem; padding: .55rem; font-size: .82rem; }
+.ingredient { flex: none; width: clamp(40px, 4.6vw, 59px); aspect-ratio: 1; border-radius: .75rem; background: #fcf0e4; overflow: hidden; }
+.wordAudio { display: inline-flex; align-items: center; gap: .25rem; max-width: 100%; overflow-wrap: anywhere; text-align: left; color: #4b2c25; font-weight: 600; cursor: pointer; }
+.wordAudio svg { flex: none; color: #a9450e; }
+.wordAudio:hover { color: #ab450c; }
+.grammarGrid { grid-template-columns: repeat(auto-fit,minmax(min(100%, 330px), 1fr)); }
+.grammarCard { padding: .8rem; }
+.today { background: linear-gradient(#ffd6e5,#fff2e3); }
+.streak { display: flex; align-items: center; justify-content: center; gap: .55rem; margin: -.15rem auto .7rem; padding: .45rem; border: 2px solid white; border-radius: 1.4rem; background: #fff6ed; color: #943028; font-size: .73rem; line-height: 1.2; }
+.streak svg { color: #b6491a; }
+.streak strong { display: block; font-size: 1.2rem; font-weight: 700; }
+.sidebar h2 { font-size: 1rem; justify-content: center; }
+.today ul { margin-top: .65rem; padding: .3rem .55rem; border: 1px solid #f4cdad; border-radius: .75rem; background: #fff8ef; }
+.today li { display: flex; align-items: center; gap: .4rem; min-height: 42px; font-size: .73rem; }
+.today li + li { border-top: 1px dashed #e9c7b3; }
+.done, .pending { display: grid; place-items: center; width: 18px; height: 18px; flex: none; border-radius: .28rem; }
+.done { background: #3b7929; color: white; }
+.pending { border: 1px solid #d89b79; background: #fce5d2; }
+.progressCard { text-align: center; background: radial-gradient(ellipse at 50% 42%, #ffe798, #ffedce 64%, #fff4dc); }
+.medal { display: grid; place-items: center; width: 65px; height: 65px; margin: .55rem auto .65rem; border: 3px solid #fff0aa; border-radius: 50%; background: linear-gradient(#ffd35e, #ec941c); box-shadow: 0 3px #b47625; color: #702c12; }
+.progressCard > strong { font-size: .87rem; }
+.progressCard p { font-size: .73rem; }
+.progressCard progress { display: block; width: 100%; height: .63rem; margin: .4rem 0; overflow: hidden; border: 1px solid #e0ad82; border-radius: 999px; background: #f0d8ed; }
+.progressCard progress::-webkit-progress-bar { background: #f0d8ed; }
+.progressCard progress::-webkit-progress-value { background: linear-gradient(90deg,#a154cd,#8255c7); }
+.progressCard progress::-moz-progress-bar { background: #8b4abd; }
+.progressCard a { padding: 0 .55rem; color: #783b1c; font-size: .74rem; }
+.progressCard a:hover { background: #fff4db; }
+.scene :is(a, button):focus-visible { outline: 2px solid #932f7c; outline-offset: 2px; }
+@media (max-width: 1050px) {
+  .dashboard { grid-template-columns: minmax(0, 1fr); }
+  .sidebar { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 739px) {
+  .restaurantGrid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+}
+@media (max-width: 519px) {
+  .hero { grid-template-columns: minmax(0,1fr); gap: .95rem; margin-top: 1.35rem; }
+  .sign { width: min(96%, 20rem); }
+  .welcome { min-height: 0; }
+  .restaurantGrid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .sidebar { grid-template-columns: minmax(0,1fr); }
+  .wordGrid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .ingredient { width: 38px; }
+}

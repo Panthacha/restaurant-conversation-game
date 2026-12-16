@@ -12,8 +12,8 @@
 /* Custom base styles */
 body {
   overflow-x: hidden;
+  --game-viewport-height: 100dvh;
 }
-
 /* Smooth gradient text utility */
 .text-gradient-gold {
   @apply bg-clip-text text-transparent bg-gradient-to-r from-amber-200 via-amber-400 to-orange-500;

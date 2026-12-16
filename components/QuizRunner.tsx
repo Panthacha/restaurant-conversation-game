@@ -18,7 +18,7 @@ export interface QuizAnswer {
 
 // Runs a list of questions one at a time. Practice shows right/wrong and the explanation after each
 // answer; a test only moves on, so the learner sees the results at the end.
-export default function QuizRunner({ questions, seed, mode, onFinish }: { questions: Question[]; seed: string; mode: "practice" | "test"; onFinish: (answers: QuizAnswer[]) => void }) {
+export default function QuizRunner({ questions, seed, mode, onFinish, paused = false }: { questions: Question[]; seed: string; mode: "practice" | "test"; onFinish: (answers: QuizAnswer[]) => void; paused?: boolean }) {
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [answers, setAnswers] = useState<QuizAnswer[]>([]);
@@ -57,6 +57,7 @@ export default function QuizRunner({ questions, seed, mode, onFinish }: { questi
   };
 
   useEffect(() => {
+    if (paused) return;
     const onKey = (e: KeyboardEvent) => {
       const n = Number(e.key);
       if (shown && n >= 1 && n <= shown.choices.length) choose(n - 1);

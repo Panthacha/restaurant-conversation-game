@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Inter, Playfair_Display, Luckiest_Guy, Noto_Sans_Thai, Mitr } from "next/font/google";
 import localFont from "next/font/local";
 import { AuthProvider } from "@/lib/auth";
+import PetCompanion from "@/components/PetCompanion";
+import GameMusic from "@/components/GameMusic";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", weight: ["400", "500", "600", "700"] });
@@ -16,6 +18,9 @@ const roasted = localFont({ src: "../public/fonts/RoastedKetchup.ttf", variable:
 export const metadata: Metadata = {
   title: "RESTAURANT - English Game",
   description: "Learn English conversation through restaurant scenarios",
+  icons: {
+    icon: [{ url: "/assets/restaurant-chef-tab-v2.png", type: "image/png", sizes: "64x64" }],
+  },
 };
 
 export default function RootLayout({
@@ -26,7 +31,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${inter.variable} ${playfair.variable} ${avermont.variable} ${roasted.variable} ${luckiestGuy.variable} ${notoThai.variable} ${mitr.variable} font-sans antialiased bg-stone-50 text-stone-900 min-h-screen overflow-x-hidden selection:bg-amber-200`}>
-        <AuthProvider>{children}</AuthProvider>
+        <AuthProvider><GameMusic><PetCompanion />{children}</GameMusic></AuthProvider>
       </body>
     </html>
   );

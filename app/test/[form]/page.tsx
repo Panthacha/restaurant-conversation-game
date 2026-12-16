@@ -1,160 +1,226 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { motion } from "framer-motion";
-import { ClipboardCheck, Lock, Check, X, TrendingUp } from "lucide-react";
-import AppShell, { Card } from "@/components/AppShell";
+import {
+  ArrowLeft, ArrowRight, Award, BookOpen, CalendarDays, Check, ChefHat, ClipboardCheck,
+  Headphones, Lightbulb, Lock, MessageCircle, PenLine, Play, Target, TrendingUp, Volume2, X,
+} from "lucide-react";
+import { PlayerChip } from "@/components/AppShell";
+import IngredientPicture from "@/components/IngredientPicture";
 import QuizRunner, { type QuizAnswer } from "@/components/QuizRunner";
 import { useContent } from "@/lib/content";
 import { useGameStore, LEVEL_ORDER } from "@/lib/store";
 import { useHydrated } from "@/lib/useHydrated";
+import { useAuth } from "@/lib/auth";
 import { saveTest } from "@/lib/records";
 import { scoreBySkill, SKILL_LABEL } from "@/lib/quiz";
 import { sfx } from "@/lib/sfx";
+import { speak } from "@/lib/tts";
 import type { Question, Skill, TestForm, TestResult } from "@/lib/types";
+import styles from "./assessment.module.css";
 
-const INFO: Record<TestForm, { title: string; th: string }> = {
-  pre: { title: "PRE-TEST", th: "แบบทดสอบก่อนเรียน: วัดระดับก่อนเริ่มเล่น" },
-  post: { title: "POST-TEST", th: "แบบทดสอบหลังเรียน: ดูว่าพัฒนาขึ้นแค่ไหน" },
+const INFO = {
+  pre: { title: "PRE-TEST", subtitle: "แบบทดสอบก่อนเรียน", intro: "สำรวจพื้นฐานภาษาอังกฤษก่อนเริ่มฝึกในร้านอาหาร" },
+  post: { title: "POST-TEST", subtitle: "แบบทดสอบหลังเรียน", intro: "วัดผลหลังเล่นครบทุกด่าน แล้วเปรียบเทียบกับผลก่อนเรียน" },
 };
 const SKILLS: Skill[] = ["vocab", "listening", "conversation", "grammar"];
+const SKILL_ICONS = { vocab: BookOpen, listening: Headphones, conversation: MessageCircle, grammar: PenLine };
+const suggestions: Record<Skill, string> = {
+  vocab: "ทบทวนความหมายคำศัพท์ที่ใช้ในร้านอาหาร",
+  listening: "ลองโหมดฟังแล้วเลือกคำ และฝึกฟังซ้ำ",
+  conversation: "ลองโหมดเลือกคำตอบที่สุภาพที่สุด",
+  grammar: "ลองแบบฝึกไวยากรณ์ แล้วอ่านเหตุผลในเฉลย",
+};
+const percent = (n: number, total: number) => total > 0 ? Math.round(n / total * 100) : 0;
+const dateLabel = new Intl.DateTimeFormat("th-TH", { dateStyle: "short", timeZone: "Asia/Bangkok" });
+
+function TestShell({ form, children, onExit }: { form?: TestForm; children: ReactNode; onExit?: () => void }) {
+  const info = form ? INFO[form] : null;
+  return <main className={styles.scene} data-test-form={form}>
+    <div className={styles.content}>
+      <header className={styles.masthead}>
+        {onExit ? <button type="button" className={styles.back} onClick={onExit}><ArrowLeft size={17} aria-hidden="true"/> กลับหน้าคำแนะนำ</button>
+          : <Link href="/menu" className={styles.back}><ArrowLeft size={17} aria-hidden="true"/> เมนูหลัก</Link>}
+        <div className={styles.sign}>
+          <ChefHat className={styles.hat} size={40} aria-hidden="true"/>
+          <h1 lang="en">{info?.title ?? "TEST"}</h1>
+          <p>{info?.subtitle ?? "ไม่พบแบบทดสอบนี้"}</p>
+        </div>
+        <div className={styles.player}><PlayerChip/></div>
+      </header>
+      {info && <p className={styles.intro}>{info.intro}</p>}
+      {children}
+    </div>
+  </main>;
+}
 
 export default function TestScreen() {
-  const form = useParams().form as string;
+  const form = useParams().form;
+  if (form !== "pre" && form !== "post") {
+    return <TestShell><section className={styles.notice}><h2>ไม่พบแบบทดสอบนี้</h2><Link href="/menu" className={styles.action}>กลับเมนูหลัก</Link></section></TestShell>;
+  }
+  return <Assessment key={form} form={form}/>;
+}
+
+function Assessment({ form }: { form: TestForm }) {
   const hydrated = useHydrated();
+  const { isTester, ready: authReady } = useAuth();
   const { questions, ready } = useContent();
   const { records, progress } = useGameStore();
   const [running, setRunning] = useState(false);
+  const [confirmExit, setConfirmExit] = useState(false);
+  if (!hydrated || !ready || !authReady) return <TestShell form={form}><p className={styles.notice} role="status">กำลังโหลดแบบทดสอบ…</p></TestShell>;
 
-  if (form !== "pre" && form !== "post") {
-    return (
-      <AppShell title="TEST" th="ไม่พบแบบทดสอบนี้">
-        <Link href="/menu" className="font-mitr text-orange-600 underline">กลับเมนูหลัก</Link>
-      </AppShell>
-    );
-  }
-  const info = INFO[form];
-  if (!hydrated || !ready) return <AppShell title={info.title} th={info.th}><div /></AppShell>;
-
-  const items = questions.filter((q) => q.form === form);
-  const done = [...records.tests].reverse().find((t) => t.form === form);
-  const pre = [...records.tests].reverse().find((t) => t.form === "pre");
-  const levelsDone = LEVEL_ORDER.filter((id) => (progress[id]?.stars ?? 0) > 0).length;
-  const locked = form === "post" && levelsDone < LEVEL_ORDER.length;
-
+  const items = questions.filter(q => q.form === form);
+  const done = records.tests.findLast(t => t.form === form);
+  const pre = records.tests.findLast(t => t.form === "pre");
+  const levelsDone = LEVEL_ORDER.filter(id => (progress[id]?.stars ?? 0) > 0).length;
+  const locked = !isTester && form === "post" && levelsDone < LEVEL_ORDER.length;
   const finish = (answers: QuizAnswer[]) => {
-    const correct = answers.map((a) => a.correct);
-    const score = correct.filter(Boolean).length;
+    const correct = answers.map(a => a.correct);
     sfx.success();
-    void saveTest({ form, score, total: items.length, by_skill: scoreBySkill(items, correct), answers });
+    void saveTest({ form, score: correct.filter(Boolean).length, total: items.length, by_skill: scoreBySkill(items, correct), answers });
     setRunning(false);
+    setConfirmExit(false);
   };
 
-  if (running) {
-    return (
-      <AppShell title={info.title} th={`${info.th} (ทำให้ครบทุกข้อ ไม่มีเฉลยระหว่างทำ)`} back={`/test/${form}`} backLabel="ออก">
-        <QuizRunner questions={items} seed={form} mode="test" onFinish={finish} />
-      </AppShell>
-    );
-  }
-
-  return (
-    <AppShell title={info.title} th={info.th}>
-      {done ? (
-        <Results result={done} questions={items} pre={form === "post" ? pre : undefined} />
-      ) : locked ? (
-        <Card className="text-center py-10">
-          <Lock size={48} className="mx-auto text-stone-400 mb-3" />
-          <p className="font-mitr text-lg text-stone-700">แบบทดสอบหลังเรียนจะเปิดเมื่อผ่านครบทั้ง {LEVEL_ORDER.length} ร้าน</p>
-          <p className="font-mitr text-stone-400 mb-5">ตอนนี้ผ่านแล้ว {levelsDone}/{LEVEL_ORDER.length} ร้าน</p>
-          <Link href="/select" className="font-mitr bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-2xl shadow-[0_4px_0_#9a3412]">ไปเล่นเกมต่อ</Link>
-        </Card>
-      ) : (
-        <Card className="text-center py-8 md:py-10 max-w-2xl mx-auto">
-          <ClipboardCheck size={56} className="mx-auto text-orange-500 mb-3" />
-          <p className="font-mitr text-xl text-stone-800 mb-4">{items.length} ข้อ · 4 ทักษะ</p>
-          <div className="flex flex-wrap justify-center gap-2 mb-5">
-            {SKILLS.map((s) => (
-              <span key={s} className="font-mitr text-sm px-3 py-1 rounded-full bg-orange-50 text-orange-700 border border-orange-200">
-                {SKILL_LABEL[s]} {items.filter((q) => q.skill === s).length} ข้อ
-              </span>
-            ))}
-          </div>
-          <ul className="font-mitr text-sm text-stone-500 space-y-1 mb-6">
-            <li>• ข้อการฟังจะเล่นเสียงให้ฟัง กดฟังซ้ำได้</li>
-            <li>• ระหว่างทำจะไม่บอกว่าถูกหรือผิด ดูเฉลยได้ตอนจบ</li>
-            <li>• ทำได้ครั้งเดียว ตั้งใจทำให้เต็มที่นะ</li>
-          </ul>
-          <button onClick={() => setRunning(true)} className="font-luckiest-guy text-2xl tracking-wider bg-orange-500 hover:bg-orange-600 text-white px-10 py-4 rounded-full shadow-[0_6px_0_#9a3412]">
-            START
-          </button>
-        </Card>
-      )}
-    </AppShell>
-  );
+  if (done) return <TestShell form={form}><Results result={done} questions={items} pre={form === "post" ? pre : undefined}/></TestShell>;
+  if (locked) return <TestShell form={form}>
+    <section className={styles.notice}>
+      <Lock size={44} className={styles.bigIcon} aria-hidden="true"/>
+      <h2>แบบทดสอบหลังเรียนยังล็อกอยู่</h2>
+      <p>ผ่านเกมร้านอาหารครบ {LEVEL_ORDER.length} ร้านก่อน แล้วกลับมาวัดผลหลังเรียน</p>
+      <progress value={levelsDone} max={LEVEL_ORDER.length} aria-label="จำนวนร้านที่ผ่าน"/>
+      <p>ผ่านแล้ว {levelsDone}/{LEVEL_ORDER.length} ร้าน</p>
+      <Link href="/select" className={styles.action}>ไปเล่นเกมต่อ <ArrowRight size={17} aria-hidden="true"/></Link>
+    </section>
+  </TestShell>;
+  if (running) return <TestShell form={form} onExit={() => setConfirmExit(true)}>
+    <section className={styles.quiz}>
+      {confirmExit ? <div className={styles.notice}>
+        <h2>กลับหน้าคำแนะนำไหม?</h2><p>คำตอบรอบนี้จะไม่ถูกบันทึก เพราะยังส่งไม่ครบ</p>
+        <div className={styles.exitChoices}>
+          <button type="button" className={styles.back} onClick={() => { setRunning(false); setConfirmExit(false); }}>ออกโดยไม่บันทึก</button>
+          <button type="button" className={styles.action} onClick={() => setConfirmExit(false)}>ทำต่อ</button>
+        </div>
+      </div> : <p className={styles.quizNote}>จะแสดงคะแนนและเฉลยหลังส่งครบทุกข้อ</p>}
+      <div inert={confirmExit} hidden={confirmExit}><QuizRunner questions={items} seed={form} mode="test" onFinish={finish} paused={confirmExit}/></div>
+    </section>
+  </TestShell>;
+  return <TestShell form={form}>
+    <section className={styles.notice}>
+      <ClipboardCheck size={45} className={styles.bigIcon} aria-hidden="true"/>
+      <h2>พร้อมเริ่ม{INFO[form].subtitle}ไหม?</h2>
+      <p>{items.length} ข้อ · {SKILLS.length} ทักษะ</p>
+      <ul className={styles.skillChips}>{SKILLS.map(skill => {
+        const Icon = SKILL_ICONS[skill];
+        return <li key={skill}><Icon size={18} aria-hidden="true"/>{SKILL_LABEL[skill]} · {items.filter(q => q.skill === skill).length} ข้อ</li>;
+      })}</ul>
+      <ul className={styles.instructions}>
+        <li>ข้อการฟังกดฟังซ้ำได้</li>
+        <li>ดูคะแนนและเฉลยได้หลังส่งครบทุกข้อ</li>
+        <li>ส่งแบบทดสอบได้ครั้งเดียว</li>
+      </ul>
+      <button type="button" className={styles.action} disabled={!items.length} onClick={() => setRunning(true)}>
+        <Play size={19} aria-hidden="true"/> เริ่มทำแบบทดสอบ
+      </button>
+    </section>
+  </TestShell>;
 }
 
 function Results({ result, questions, pre }: { result: TestResult; questions: Question[]; pre?: TestResult }) {
-  const pct = Math.round((result.score / result.total) * 100);
-  return (
-    <div className="space-y-6">
-      <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}>
-        <Card className="text-center">
-          <p className="font-mitr text-stone-500">คะแนนของคุณ</p>
-          <p className="font-luckiest-guy text-6xl text-orange-500 tracking-wider">{result.score}/{result.total}</p>
-          <p className="font-mitr text-stone-500">{pct}% · ทำเมื่อ {new Date(result.created_at).toLocaleDateString("th-TH")}</p>
-          {pre && (
-            <p className={`mt-3 inline-flex items-center gap-2 font-mitr px-4 py-2 rounded-full ${result.score >= pre.score ? "bg-green-50 text-green-700" : "bg-amber-50 text-amber-700"}`}>
-              <TrendingUp size={18} /> ก่อนเรียน {pre.score}/{pre.total} → หลังเรียน {result.score}/{result.total} ({result.score - pre.score >= 0 ? "+" : ""}{result.score - pre.score} ข้อ)
-            </p>
-          )}
-        </Card>
-      </motion.div>
-
-      <Card>
-        <p className="font-mitr text-lg text-stone-800 mb-4">คะแนนแยกตามทักษะ</p>
-        <div className="space-y-3">
-          {SKILLS.map((s) => {
-            const now = result.by_skill[s];
-            const before = pre?.by_skill[s];
-            if (!now) return null;
-            return (
-              <div key={s}>
-                <div className="flex justify-between font-mitr text-sm text-stone-600 mb-1">
-                  <span>{SKILL_LABEL[s]}</span>
-                  <span>{before ? `${before.correct}/${before.total} → ` : ""}{now.correct}/{now.total}</span>
+  const post = result.form === "post";
+  const pct = percent(result.score, result.total);
+  const difference = pre ? pct - percent(pre.score, pre.total) : null;
+  const reviewedSkills = SKILLS.filter(skill => Boolean(result.by_skill[skill]?.total));
+  const ordered = [...reviewedSkills].sort((a, b) => {
+    const x = result.by_skill[a]!;
+    const y = result.by_skill[b]!;
+    return x.correct / x.total - y.correct / y.total;
+  });
+  const review = ordered.filter(skill => {
+    const score = result.by_skill[skill]!;
+    return score.correct < score.total;
+  }).slice(0, 3);
+  const questionsById = new Map(questions.map(q => [q.id, q]));
+  const completedOn = Date.parse(result.created_at);
+  return <div className={styles.results}>
+    <section className={styles.scoreHero} aria-labelledby="test-score">
+      <div className={styles.score}>
+        <h2 id="test-score">คะแนนของคุณ</h2>
+        <strong>{result.score}/{result.total}</strong>
+        <p><CalendarDays size={17} aria-hidden="true"/> {pct}%{Number.isFinite(completedOn) ? ` · ทำเมื่อ ${dateLabel.format(completedOn)}` : ""}</p>
+      </div>
+      <div className={styles.scoreNote}>
+        <Award size={25} aria-hidden="true"/>
+        <div><strong>{post ? "ทำแบบทดสอบหลังเรียนแล้ว!" : "รู้พื้นฐานของตัวเองแล้ว!"}</strong><p>{post ? "ลองดูผลต่างและทักษะที่ควรฝึกต่อ" : "นำผลนี้ไปเลือกทักษะที่จะฝึกเป็นอันดับแรก"}</p></div>
+      </div>
+    </section>
+    <div className={styles.resultGrid}>
+      <div className={styles.core}>
+        <div className={styles.pair}>
+          <section className={styles.panel} aria-labelledby="test-skills">
+            <h2 id="test-skills"><Target size={24} aria-hidden="true"/> ผลตามทักษะ</h2>
+            {pre && <p className={styles.legend}>สีม่วง = ก่อนเรียน · สีเขียว = หลังเรียน</p>}
+            <div className={styles.skillRows}>{reviewedSkills.map(skill => {
+              const Icon = SKILL_ICONS[skill];
+              const score = result.by_skill[skill]!;
+              const before = pre?.by_skill[skill];
+              return <div key={skill} className={styles.skillRow}>
+                <strong><Icon size={19} aria-hidden="true"/> {SKILL_LABEL[skill]}</strong>
+                <div>
+                  {before && before.total > 0 && <div className={styles.bar} data-before="true"><progress max={before.total} value={before.correct} aria-label={`${SKILL_LABEL[skill]} ก่อนเรียน`}/><span>{before.correct}/{before.total}</span></div>}
+                  <div className={styles.bar}><progress max={score.total} value={score.correct} aria-label={`${SKILL_LABEL[skill]} ${post ? "หลังเรียน" : "ก่อนเรียน"}`}/><span>{score.correct}/{score.total}</span></div>
                 </div>
-                <div className="relative h-3 rounded-full bg-stone-100 overflow-hidden">
-                  {before && <div className="absolute inset-y-0 left-0 bg-stone-300 rounded-full" style={{ width: `${(before.correct / before.total) * 100}%` }} />}
-                  <div className="absolute inset-y-0 left-0 bg-orange-400 rounded-full mix-blend-multiply" style={{ width: `${(now.correct / now.total) * 100}%` }} />
-                </div>
-              </div>
-            );
-          })}
+              </div>;
+            })}</div>
+          </section>
+          <section className={`${styles.panel} ${styles.insight}`}>
+            <h2><TrendingUp size={24} aria-hidden="true"/> {post ? "พัฒนาการของคุณ" : "จุดเริ่มต้นของคุณ"}</h2>
+            {pre && difference !== null ? <>
+              <p>ก่อนเรียน {pre.score}/{pre.total} → หลังเรียน {result.score}/{result.total}</p>
+              <strong className={styles.difference}>{difference > 0 ? "+" : difference < 0 ? "−" : ""}{Math.abs(difference)} จุดเปอร์เซ็นต์</strong>
+              <p>เปรียบเทียบจากร้อยละของข้อที่ตอบถูก</p>
+            </> : post ? <p>ไม่มีผลก่อนเรียนให้เปรียบเทียบ แต่ยังดูคะแนนและเฉลยหลังเรียนได้</p> : <>
+              <p>คะแนนนี้เป็นข้อมูลตั้งต้นของเกม ใช้เทียบกับ Post-test หลังเล่นครบทุกด่าน</p>
+              {ordered.length > 0 && <strong className={styles.difference}>{review.length ? `ลองเริ่มฝึก ${SKILL_LABEL[review[0]]}` : "ทำได้ครบทุกทักษะในชุดนี้"}</strong>}
+            </>}
+          </section>
         </div>
-        {pre && <p className="font-mitr text-xs text-stone-400 mt-3">แถบสีเทา = ก่อนเรียน · แถบสีส้ม = หลังเรียน</p>}
-      </Card>
-
-      <Card>
-        <p className="font-mitr text-lg text-stone-800 mb-4">เฉลย</p>
-        <ol className="space-y-3">
-          {result.answers.map((a, i) => {
-            const q = questions.find((x) => x.id === a.id);
-            return (
-              <li key={a.id} className={`rounded-2xl border-2 p-3 ${a.correct ? "border-green-100 bg-green-50/50" : "border-red-100 bg-red-50/50"}`}>
-                <p className="font-semibold text-stone-700 flex gap-2">
-                  {a.correct ? <Check size={18} className="shrink-0 text-green-600 mt-0.5" /> : <X size={18} className="shrink-0 text-red-500 mt-0.5" />}
-                  <span>{i + 1}. {q?.prompt ?? a.id}{q?.audio ? ` (“${q.audio}”)` : ""}</span>
-                </p>
-                <p className="text-sm text-stone-500 ml-6">ตอบ: {a.choice}{!a.correct && q ? ` · ที่ถูก: ${q.choices[q.answer]}` : ""}</p>
-                {q?.explain && <p className="font-mitr text-sm text-amber-700 ml-6 mt-1">{q.explain}</p>}
-              </li>
-            );
-          })}
-        </ol>
-      </Card>
+        <section className={styles.panel} aria-labelledby="test-answers">
+          <h2 id="test-answers"><ClipboardCheck size={24} aria-hidden="true"/> เฉลยและคำอธิบาย</h2>
+          <ol className={styles.answers}>{result.answers.map((answer, i) => {
+            const q = questionsById.get(answer.id);
+            const Marker = answer.correct ? Check : X;
+            return <li className={styles.answer} data-correct={answer.correct} key={`${answer.id}-${i}`}>
+              <span className={styles.mark} aria-hidden="true"><Marker size={19}/></span>
+              <div>
+                <strong>{i + 1}. {q?.prompt ?? "ไม่พบโจทย์นี้ในคลังปัจจุบัน"}</strong>
+                {q?.ingredient && <div className={styles.ingredient}><IngredientPicture id={q.ingredient} className="w-full h-full"/></div>}
+                <p><span className="sr-only">{answer.correct ? "ถูก · " : "ผิด · "}</span>คุณตอบ: <b>{answer.choice}</b>
+                  {!answer.correct && q && <> · คำตอบที่ถูก: <b>{q.choices[q.answer]}</b></>}</p>
+                {q?.audio && <p lang="en">Audio: {q.audio}</p>}
+                {q?.explain && <p className={styles.explanation}>{q.explain}</p>}
+              </div>
+              {q?.audio && <button type="button" className={styles.audio} onClick={() => speak(q.audio!)} aria-label={`ฟังเสียงข้อ ${i + 1}`}><Volume2 size={20}/></button>}
+            </li>;
+          })}</ol>
+        </section>
+      </div>
+      <aside className={styles.sidebar} aria-label="แนะนำการเรียน">
+        <section className={`${styles.panel} ${styles.recommend}`}>
+          <h2><Lightbulb size={24} aria-hidden="true"/> แนะนำสำหรับคุณ</h2>
+          {review.length ? <ul>{review.map(skill => {
+            const Icon = SKILL_ICONS[skill];
+            return <li key={skill}><Link href="/practice"><Icon size={22} aria-hidden="true"/><span><b>{SKILL_LABEL[skill]}</b><small>{suggestions[skill]}</small></span><ArrowRight size={17} aria-hidden="true"/></Link></li>;
+          })}</ul> : <p>{reviewedSkills.length ? "ทำได้ครบทุกทักษะในชุดนี้ ลองรักษาความคล่องด้วยแบบฝึกในเกม" : "ลองทบทวนคำศัพท์และบทสนทนาเพิ่มเติมในหน้าแบบฝึก"}</p>}
+        </section>
+        <Link href={post ? "/dashboard" : "/learn"} className={styles.action}>{post ? "ดูความก้าวหน้า" : "เริ่มเรียนเลย!"}<ArrowRight size={18} aria-hidden="true"/></Link>
+      </aside>
     </div>
-  );
+    <Image src="/assets/menu-cloche.webp" width={75} height={79} className={styles.footerArt} alt=""/>
+  </div>;
 }

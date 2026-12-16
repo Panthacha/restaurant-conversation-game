@@ -95,7 +95,8 @@ export interface DbProfile {
   display_name: string;
   avatar: string | null;
   classroom: string;
-  role: "student" | "admin";
+  role: "student" | "teacher" | "admin";
+  managed_classroom: string;
   created_at: string;
 }
 

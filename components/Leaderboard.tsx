@@ -8,18 +8,8 @@ const MEDAL = ["bg-yellow-400 text-yellow-900", "bg-stone-300 text-stone-700", "
 
 // Learners ordered by stars, then points. `classroom` limits it to one class.
 export default function Leaderboard({ classroom, highlight }: { classroom?: string; highlight?: string }) {
-  const [state, setState] = useState<{ key: string; rows: RankRow[]; error: string | null } | null>(null);
-  const key = classroom ?? "";
-
-  useEffect(() => {
-    let alive = true;
-    fetchLeaderboard(classroom).then(({ rows, error }) => alive && setState({ key, rows, error }));
-    return () => {
-      alive = false;
-    };
-  }, [classroom, key]);
-
-  if (!state || state.key !== key) return <p className="font-mitr text-stone-400 py-6 text-center">กำลังโหลดอันดับ…</p>;
+  const state = useLeaderboard(classroom);
+  if (!state) return <p className="font-mitr text-stone-400 py-6 text-center">กำลังโหลดอันดับ…</p>;
   if (state.error) return <p className="font-mitr text-red-600 py-6 text-center">โหลดอันดับไม่สำเร็จ: {state.error}</p>;
   if (!state.rows.length) return <p className="font-mitr text-stone-400 py-6 text-center">ยังไม่มีนักเรียนในอันดับ</p>;
 
@@ -65,4 +55,19 @@ export default function Leaderboard({ classroom, highlight }: { classroom?: stri
       </table>
     </div>
   );
+}
+
+export function useLeaderboard(classroom?: string) {
+  const [state, setState] = useState<{ key: string; rows: RankRow[]; error: string | null } | null>(null);
+  const key = classroom ?? "";
+
+  useEffect(() => {
+    let alive = true;
+    fetchLeaderboard(classroom).then(({ rows, error }) => alive && setState({ key, rows, error }));
+    return () => {
+      alive = false;
+    };
+  }, [classroom, key]);
+
+  return state?.key === key ? state : null;
 }

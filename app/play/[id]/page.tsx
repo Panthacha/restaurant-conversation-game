@@ -11,11 +11,14 @@ import { saveLevelAttempt, attemptScore } from "@/lib/records";
 import restaurantsData from "@/data/restaurants.json";
 import recipesData from "@/data/recipes.json";
 import ingredientsData from "@/data/ingredients.json";
-import { Star, ArrowLeft, Trash2, Check, Undo2, X, Volume2, VolumeX, ChefHat, Lock } from "lucide-react";
-import { sfx, isMuted, setMuted } from "@/lib/sfx";
+import { Star, ArrowLeft, Trash2, Check, Undo2, X, Volume2, VolumeX, ChefHat, Lock, Music2, Music4 } from "lucide-react";
+import { sfx } from "@/lib/sfx";
+import { effectsPreference, useAudioOff } from "@/lib/audioPreferences";
 import { levelAssets, preloadAll, allLoaded } from "@/lib/preload";
 import type { AnswerMode } from "@/lib/types";
 import { useHydrated } from "@/lib/useHydrated";
+import { useAuth } from "@/lib/auth";
+import { useKitchenMusic } from "@/lib/useKitchenMusic";
 import { PlateStack, DishPreview, animFor, stepChangesPlate, topLayer, isMapStep, type Final } from "./Dish";
 import StepAnimation from "./StepAnimation";
 import DialogueScene, { type Customer, type DialogueChoice, type ReplyMeta } from "./DialogueScene";
@@ -64,6 +67,7 @@ export default function PlayScreen() {
   const dialogueTree = customer ? dialogues[customer.dialogue ?? restaurantId] : null;
   const answerMode = ((restaurant as { answerMode?: AnswerMode } | undefined)?.answerMode) ?? "choose";
   const unlocked = useGameStore((s) => s.progress[restaurantId]?.unlocked ?? false);
+  const { isTester } = useAuth();
   const isLastCustomer = customerIndex >= customers.length - 1;
   const scene = (restaurant as { scene?: Scene } | undefined)?.scene ?? SUSHI_SCENE;
   const kitchen = (restaurant as { kitchen?: string } | undefined)?.kitchen ?? "sushi";
@@ -74,7 +78,7 @@ export default function PlayScreen() {
   const { completeLevel } = useGameStore();
   const mounted = useHydrated();
   const [added, setAdded] = useState<{ key: number; verb: string; name: string } | null>(null);
-  const [soundOff, setSoundOff] = useState(isMuted);
+  const soundOff = useAudioOff(effectsPreference);
   const [playing, setPlaying] = useState<{ id: string; name: string; icon: string } | null>(null);
   const saved = useRef(false);
 
@@ -111,6 +115,8 @@ export default function PlayScreen() {
   const assets = levelAssets(restaurantId);
   const [loadedShare, setLoadedShare] = useState(0);
   const [ready, setReady] = useState(() => allLoaded(assets));
+  const { attachAudio, source: musicSource, label: musicLabel, off: musicOff, toggle: toggleMusic } =
+    useKitchenMusic(restaurantId, mounted && (unlocked || isTester) && ready && contentReady && phase === "cooking");
   useEffect(() => {
     if (ready) return;
     let alive = true;
@@ -124,7 +130,7 @@ export default function PlayScreen() {
   }, [restaurantId]);
 
   if (!mounted || !restaurant) return null;
-  if (!unlocked) return <LockedScreen name={restaurant.name} />;
+  if (!unlocked && !isTester) return <LockedScreen name={restaurant.name} />;
   if (!ready || !contentReady) return <LoadingScreen name={restaurant.name} share={loadedShare} />;
 
   const currentDialogue = dialogueTree ? dialogueTree[currentNodeId] : null;
@@ -171,7 +177,9 @@ export default function PlayScreen() {
         <span className="hidden md:inline font-mitr text-xs text-white bg-black/30 border border-white/20 px-3 py-1.5 rounded-full">🎤 ด่านนี้พูดตอบ</span>
       )}
       <button
-        onClick={() => { setMuted(!soundOff); setSoundOff(!soundOff); }}
+        onClick={effectsPreference.toggle}
+        aria-label="เสียงเอฟเฟกต์เกม"
+        aria-pressed={!soundOff}
         title={soundOff ? "Sound on" : "Sound off"}
         className="p-2 bg-black/30 hover:bg-black/50 rounded-full text-white border border-white/20"
       >
@@ -223,7 +231,7 @@ export default function PlayScreen() {
     const reaction = customerReaction(assembledIngredients, recipe.correctSequence, isComplete);
 
     return (
-      <div className="flex flex-col h-screen relative overflow-hidden bg-stone-900">
+      <div className="flex flex-col h-[var(--game-viewport-height)] relative overflow-hidden bg-stone-900">
         {/* Across the counter: the dining room, with the customer seated behind the counter's edge */}
         <div className="relative h-[30vh] md:h-[34vh] shrink-0 overflow-hidden">
           <div className="absolute inset-0 bg-cover bg-no-repeat" style={{ backgroundImage: `url('${scene.dining}')`, backgroundPosition: "center 28%" }} />
@@ -377,20 +385,32 @@ export default function PlayScreen() {
           <div className="flex items-center gap-2 md:gap-4 min-w-0">
             <button 
               onClick={() => router.push("/select")}
+              aria-label="กลับไปเลือกร้าน"
               className="p-2 md:p-3 shrink-0 bg-white/10 hover:bg-white/20 rounded-full transition-colors text-white pointer-events-auto backdrop-blur-md border border-white/20 shadow-lg"
             >
               <ArrowLeft size={24} />
             </button>
             <div className="min-w-0">
               <h2 className="font-luckiest-guy text-lg md:text-3xl text-white tracking-wider drop-shadow-[0_4px_4px_rgba(0,0,0,0.5)] truncate">{restaurant.name}</h2>
-              <p className="text-[10px] md:text-sm whitespace-nowrap font-black tracking-widest text-orange-400 uppercase drop-shadow-md">Guest {customerIndex + 1} of {customers.length} · Cooking</p>
+              <p className="truncate text-[10px] md:text-sm font-black tracking-widest text-orange-400 uppercase drop-shadow-md">Guest {customerIndex + 1} of {customers.length} · Cooking</p>
             </div>
           </div>
           
           <div className="flex items-center gap-2 md:gap-3 shrink-0 pointer-events-auto">
+          {musicLabel && <button type="button"
+            onClick={toggleMusic}
+            aria-label="เพลงประกอบครัว"
+            aria-pressed={!musicOff}
+            title={musicOff ? "เปิดเพลงประกอบครัว" : musicLabel}
+            className={`relative grid min-h-10 min-w-10 place-items-center rounded-full border border-white/20 shadow-lg backdrop-blur-md md:min-h-12 md:min-w-12 ${musicOff ? "bg-black/40 text-white" : "bg-amber-300 text-amber-950 hover:bg-amber-200"}`}>
+            {musicOff ? <><Music4 size={19} aria-hidden="true"/><span aria-hidden="true" className="absolute h-0.5 w-6 rotate-[-45deg] bg-current"/></> : <Music2 size={19} aria-hidden="true"/>}
+          </button>}
           <button
-            onClick={() => { setMuted(!soundOff); setSoundOff(!soundOff); }}
-            title={soundOff ? "Sound on" : "Sound off"}
+            type="button"
+            onClick={effectsPreference.toggle}
+            aria-label="เสียงเอฟเฟกต์ทำอาหาร"
+            aria-pressed={!soundOff}
+            title={soundOff ? "เปิดเสียงเอฟเฟกต์" : "ปิดเสียงเอฟเฟกต์"}
             className="p-2 md:p-3 bg-white/10 hover:bg-white/20 rounded-full text-white backdrop-blur-md border border-white/20 shadow-lg"
           >
             {soundOff ? <VolumeX size={20} /> : <Volume2 size={20} />}
@@ -405,7 +425,7 @@ export default function PlayScreen() {
                 backgroundRepeat: "no-repeat"
               }}
             />
-            <div className="w-20 md:w-40 h-4 md:h-5 bg-black/60 rounded-full overflow-hidden border-2 border-stone-600 shadow-inner">
+            <div className="w-12 sm:w-20 md:w-40 h-4 md:h-5 bg-black/60 rounded-full overflow-hidden border-2 border-stone-600 shadow-inner">
               <div 
                 className={`h-full transition-all duration-500 ${customerMood >= MOOD_HAPPY ? 'bg-green-500' : customerMood >= MOOD_OK ? 'bg-yellow-400' : 'bg-red-500'}`}
                 style={{ width: `${customerMood}%` }}
@@ -514,7 +534,7 @@ export default function PlayScreen() {
   };
 
   const renderServing = () => (
-    <div className="flex flex-col h-screen bg-[#FFF8E7] items-center justify-center p-6 relative overflow-hidden">
+    <div className="flex flex-col h-[var(--game-viewport-height)] bg-[#FFF8E7] items-center justify-center p-6 relative overflow-hidden">
        {/* Burst background */}
        <div className="absolute inset-0 z-0 flex items-center justify-center">
          <motion.div 
@@ -583,7 +603,7 @@ export default function PlayScreen() {
 
   // Every ticket of the night, then the level's overall stars.
   const renderResult = () => (
-    <div className="flex flex-col min-h-screen bg-[#FFF8E7] items-center justify-center p-4 md:p-6 relative overflow-hidden">
+    <div className="flex flex-col min-h-[var(--game-viewport-height)] bg-[#FFF8E7] items-center justify-center p-4 md:p-6 relative overflow-hidden">
        <div className="absolute inset-0 z-0 flex items-center justify-center">
          <motion.div 
            animate={{ rotate: 360 }} 
@@ -657,31 +677,32 @@ export default function PlayScreen() {
   );
 
   return (
-    <main className="min-h-screen bg-stone-50 font-sans selection:bg-amber-200">
+    <main className="relative min-h-[var(--game-viewport-height)] bg-stone-50 font-sans selection:bg-amber-200">
+      {musicSource && <audio key={musicSource} ref={attachAudio} src={musicSource} muted={musicOff} loop preload={musicOff ? "none" : "auto"}/>}
       {/* Do NOT render HUD during cooking to avoid overlapping headers */}
       {phase === 'dialogue' && renderHUD()}
       
       <AnimatePresence mode="wait">
         {phase === 'dialogue' && (
-          <motion.div key="dialogue" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="h-screen">
+          <motion.div key="dialogue" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             {renderDialogue()}
           </motion.div>
         )}
         
         {phase === 'cooking' && (
-          <motion.div key="cooking" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} className="h-screen">
+          <motion.div key="cooking" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}>
             {renderCooking()}
           </motion.div>
         )}
         
         {phase === 'serving' && (
-          <motion.div key={`serving-${customerIndex}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="h-screen">
+          <motion.div key={`serving-${customerIndex}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             {renderServing()}
           </motion.div>
         )}
 
         {phase === 'result' && (
-          <motion.div key="result" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="h-screen">
+          <motion.div key="result" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
             {renderResult()}
           </motion.div>
         )}
@@ -693,7 +714,7 @@ export default function PlayScreen() {
 // Opening a level's link before passing the one before it.
 function LockedScreen({ name }: { name: string }) {
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center gap-5 bg-[radial-gradient(circle_at_50%_40%,#4a2a14,#1c1009_70%)] text-white px-8 text-center">
+    <main className="min-h-[var(--game-viewport-height)] flex flex-col items-center justify-center gap-5 bg-[radial-gradient(circle_at_50%_40%,#4a2a14,#1c1009_70%)] text-white px-8 text-center">
       <Lock size={64} className="text-orange-300" />
       <h1 className="font-luckiest-guy text-3xl md:text-5xl tracking-wider">{name}</h1>
       <p className="font-mitr text-orange-100">ร้านนี้ยังล็อกอยู่ ผ่านร้านก่อนหน้าให้ได้อย่างน้อย 1 ดาวก่อนนะ</p>
@@ -705,7 +726,7 @@ function LockedScreen({ name }: { name: string }) {
 // Shown while a level's pictures load.
 function LoadingScreen({ name, share }: { name: string; share: number }) {
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center gap-5 bg-[radial-gradient(circle_at_50%_40%,#4a2a14,#1c1009_70%)] text-white px-8">
+    <main className="min-h-[var(--game-viewport-height)] flex flex-col items-center justify-center gap-5 bg-[radial-gradient(circle_at_50%_40%,#4a2a14,#1c1009_70%)] text-white px-8">
       <motion.div animate={{ y: [0, -14, 0], rotate: [0, -6, 6, 0] }} transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}>
         <ChefHat size={64} className="text-orange-300 drop-shadow-[0_6px_10px_rgba(0,0,0,0.5)]" />
       </motion.div>

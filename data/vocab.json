@@ -6,7 +6,7 @@
     "level": "r1",
     "topic": "phrase",
     "cefr": "B1",
-    "example": "Thank you. I'm quite hungry, but I'm not very familiar with Japanese food. What do you recommend?"
+    "example": "I'm not familiar with Japanese food. What do you recommend?"
   },
   {
     "word": "recommend",
@@ -16,7 +16,7 @@
     "topic": "phrase",
     "cefr": "A2",
     "pos": "v.",
-    "example": "Thank you. I'm quite hungry, but I'm not very familiar with Japanese food. What do you recommend?"
+    "example": "I'm not familiar with Japanese food. What do you recommend?"
   },
   {
     "word": "set",
@@ -26,7 +26,7 @@
     "topic": "phrase",
     "cefr": "B1",
     "pos": "v., n.",
-    "example": "Our Salmon Nigiri Set is very popular. It's fresh and delicious."
+    "example": "I'd recommend the Salmon Nigiri Set. It's very popular."
   },
   {
     "word": "exactly",
@@ -121,7 +121,7 @@
     "level": "r1",
     "topic": "phrase",
     "cefr": "B2",
-    "example": "Hi! Sorry, I'm in a bit of a rush. How long does a sushi roll take?"
+    "example": "I'm in a bit of a rush. How long will a roll take?"
   },
   {
     "word": "on the side",
@@ -150,7 +150,7 @@
     "topic": "phrase",
     "cefr": "A1",
     "pos": "n.",
-    "example": "Good evening, young man. Could you speak a little slowly, please? My hearing isn't very good."
+    "example": "My hearing isn't very good. Could you speak more slowly, please?"
   },
   {
     "word": "soft",
@@ -196,7 +196,7 @@
     "level": "r2",
     "topic": "phrase",
     "cefr": null,
-    "example": "Ciao! It smells amazing in here. I am absolutely famished!"
+    "example": "Hi! I'm famished. Everything smells great!"
   },
   {
     "word": "signature dish",
@@ -260,7 +260,7 @@
     "topic": "phrase",
     "cefr": "B2",
     "pos": "n.",
-    "example": "Sawasdee krub! It's my first time at this market. What would you recommend for someone who loves strong flavors?"
+    "example": "Hi! I like strong flavors. What would you recommend?"
   },
   {
     "word": "describe",
@@ -328,7 +328,7 @@
     "level": "r3",
     "topic": "phrase",
     "cefr": null,
-    "example": "Hi! Before I order, I need to tell you something important. I'm allergic to peanuts."
+    "example": "One important thing: I'm allergic to peanuts."
   },
   {
     "word": "important",
@@ -338,7 +338,7 @@
     "topic": "phrase",
     "cefr": "A1",
     "pos": "adj.",
-    "example": "Hi! Before I order, I need to tell you something important. I'm allergic to peanuts."
+    "example": "One important thing: I'm allergic to peanuts."
   },
   {
     "word": "tiny",
@@ -385,7 +385,7 @@
     "topic": "phrase",
     "cefr": "B1",
     "pos": "adj.",
-    "example": "Our Spaghetti Pomodoro has a mild tomato sauce. It isn't spicy at all."
+    "example": "Our Spaghetti Pomodoro has a mild sauce. We can cook it al dente."
   },
   {
     "word": "careful",
@@ -405,7 +405,7 @@
     "topic": "phrase",
     "cefr": "B2",
     "pos": "adj.",
-    "example": "Bonjour! What a charming café. Do you have any seasonal desserts today?"
+    "example": "What a charming café! What seasonal desserts do you have?"
   },
   {
     "word": "seasonal",
@@ -415,7 +415,7 @@
     "topic": "phrase",
     "cefr": "C1",
     "pos": "adj.",
-    "example": "Bonjour! What a charming café. Do you have any seasonal desserts today?"
+    "example": "What a charming café! What seasonal desserts do you have?"
   },
   {
     "word": "made of",
@@ -537,7 +537,7 @@
     "topic": "phrase",
     "ingredient": "patty_raw",
     "cefr": null,
-    "example": "It comes with a grilled beef patty, melted cheese, lettuce and tomato on a toasted bun."
+    "example": "It comes with a beef patty, cheese, lettuce and tomato on a toasted bun."
   },
   {
     "word": "hold the lettuce",
@@ -612,7 +612,7 @@
     "level": "r5",
     "topic": "phrase",
     "cefr": "A1",
-    "example": "Sounds good. Could you go easy on the salt? My doctor says I should cut down."
+    "example": "Could you go easy on the salt? I'm trying to cut down. Actually, no added salt, please."
   },
   {
     "word": "cut down",
@@ -621,7 +621,7 @@
     "level": "r5",
     "topic": "phrase",
     "cefr": "A1",
-    "example": "Sounds good. Could you go easy on the salt? My doctor says I should cut down."
+    "example": "Could you go easy on the salt? I'm trying to cut down. Actually, no added salt, please."
   },
   {
     "word": "appreciated",
@@ -650,7 +650,7 @@
     "ingredient": "rice",
     "cefr": "A1",
     "pos": "n.",
-    "example": "Sticky rice goes perfectly with som tam, and it helps if the salad feels too hot."
+    "example": "I'd suggest sticky rice. It goes well with som tam."
   },
   {
     "word": "salmon",
@@ -660,7 +660,7 @@
     "ingredient": "salmon",
     "cefr": "B1",
     "pos": "n.",
-    "example": "Our Salmon Nigiri Set is very popular. It's fresh and delicious."
+    "example": "I'd recommend the Salmon Nigiri Set. It's very popular."
   },
   {
     "word": "tuna",
@@ -679,7 +679,7 @@
     "topic": "food",
     "ingredient": "avocado",
     "cefr": null,
-    "example": "No problem! Our Avocado Cucumber Roll has no fish at all. It's fresh and crunchy."
+    "example": "I'd recommend the Avocado Cucumber Roll. It's vegetarian."
   },
   {
     "word": "cucumber",
@@ -689,7 +689,7 @@
     "ingredient": "cucumber",
     "cefr": "B1",
     "pos": "n.",
-    "example": "No problem! Our Avocado Cucumber Roll has no fish at all. It's fresh and crunchy."
+    "example": "I'd recommend the Avocado Cucumber Roll. It's vegetarian."
   },
   {
     "word": "wasabi",
@@ -734,7 +734,7 @@
     "ingredient": "roll",
     "cefr": "B1",
     "pos": "v., n.",
-    "example": "No problem! Our Avocado Cucumber Roll has no fish at all. It's fresh and crunchy."
+    "example": "I'd recommend the Avocado Cucumber Roll. It's vegetarian."
   },
   {
     "word": "cut",
@@ -744,7 +744,7 @@
     "ingredient": "cut",
     "cefr": "A1",
     "pos": "v., n.",
-    "example": "About ten minutes. We peel and cut the potatoes fresh, so they taste much better."
+    "example": "About ten minutes. We cut and fry the potatoes to order."
   },
   {
     "word": "dough",
@@ -770,7 +770,7 @@
     "topic": "food",
     "ingredient": "mozzarella",
     "cefr": null,
-    "example": "Our classic wood-fired Margherita Pizza is a favourite: tomato, mozzarella and fresh basil."
+    "example": "Our signature dish is Margherita pizza. It has tomato, mozzarella and basil."
   },
   {
     "word": "basil",
@@ -779,7 +779,7 @@
     "topic": "food",
     "ingredient": "basil",
     "cefr": null,
-    "example": "Our classic wood-fired Margherita Pizza is a favourite: tomato, mozzarella and fresh basil."
+    "example": "Our signature dish is Margherita pizza. It has tomato, mozzarella and basil."
   },
   {
     "word": "mushroom",
@@ -807,7 +807,7 @@
     "topic": "food",
     "ingredient": "parmesan",
     "cefr": null,
-    "example": "Certainly. I'll add some grated Parmesan on top."
+    "example": "Of course. I'll put Parmesan on top."
   },
   {
     "word": "knead",
@@ -869,7 +869,7 @@
     "topic": "food",
     "ingredient": "chili",
     "cefr": null,
-    "example": "We can make it as spicy as you like. One chili is mild, and three chilies is Thai spicy."
+    "example": "One chili is mild. Three chilies make it very spicy."
   },
   {
     "word": "cherry tomatoes",
@@ -886,7 +886,7 @@
     "topic": "food",
     "ingredient": "dried_shrimp",
     "cefr": null,
-    "example": "It has green papaya, dried shrimp, tomatoes, lime and palm sugar."
+    "example": "It's sweet and sour. It has papaya, dried shrimp, fish sauce and lime."
   },
   {
     "word": "salted crab",
@@ -895,7 +895,7 @@
     "topic": "food",
     "ingredient": "salted_crab",
     "cefr": null,
-    "example": "Of course. It's a green papaya salad with salted crab. It tastes salty, sour and spicy at the same time."
+    "example": "It's a green papaya salad with salted crab. It's sour and spicy."
   },
   {
     "word": "peanuts",
@@ -905,7 +905,7 @@
     "ingredient": "peanuts",
     "cefr": "B1",
     "pos": "n.",
-    "example": "Hi! Before I order, I need to tell you something important. I'm allergic to peanuts."
+    "example": "One important thing: I'm allergic to peanuts."
   },
   {
     "word": "palm sugar",
@@ -914,7 +914,7 @@
     "topic": "food",
     "ingredient": "palm_sugar",
     "cefr": "B2",
-    "example": "It has green papaya, dried shrimp, tomatoes, lime and palm sugar."
+    "example": "It's sweet and sour. It has papaya, dried shrimp, fish sauce and lime."
   },
   {
     "word": "fish sauce",
@@ -940,7 +940,7 @@
     "topic": "food",
     "ingredient": "papaya",
     "cefr": null,
-    "example": "Of course. It's a green papaya salad with salted crab. It tastes salty, sour and spicy at the same time."
+    "example": "It's a green papaya salad with salted crab. It's sour and spicy."
   },
   {
     "word": "pound",
@@ -967,7 +967,7 @@
     "topic": "food",
     "ingredient": "macaron_pink",
     "cefr": null,
-    "example": "Bonjour, madame! Yes, this season we're serving a Berry Macaron Tower with fresh strawberries."
+    "example": "Our seasonal dessert is a macaron tower with fresh strawberries."
   },
   {
     "word": "berries",
@@ -1014,7 +1014,7 @@
     "ingredient": "strawberries",
     "cefr": "B1",
     "pos": "n.",
-    "example": "Bonjour, madame! Yes, this season we're serving a Berry Macaron Tower with fresh strawberries."
+    "example": "Our seasonal dessert is a macaron tower with fresh strawberries."
   },
   {
     "word": "blueberries",
@@ -1040,7 +1040,7 @@
     "topic": "food",
     "ingredient": "bun_top",
     "cefr": null,
-    "example": "It comes with a grilled beef patty, melted cheese, lettuce and tomato on a toasted bun."
+    "example": "It comes with a beef patty, cheese, lettuce and tomato on a toasted bun."
   },
   {
     "word": "cheese",
@@ -1060,7 +1060,7 @@
     "ingredient": "lettuce",
     "cefr": "B1",
     "pos": "n.",
-    "example": "It comes with a grilled beef patty, melted cheese, lettuce and tomato on a toasted bun."
+    "example": "It comes with a beef patty, cheese, lettuce and tomato on a toasted bun."
   },
   {
     "word": "tomato",
@@ -1070,7 +1070,7 @@
     "ingredient": "tomato",
     "cefr": "A1",
     "pos": "n.",
-    "example": "Our classic wood-fired Margherita Pizza is a favourite: tomato, mozzarella and fresh basil."
+    "example": "Our signature dish is Margherita pizza. It has tomato, mozzarella and basil."
   },
   {
     "word": "potato",
@@ -1080,7 +1080,7 @@
     "ingredient": "potato",
     "cefr": "A1",
     "pos": "n.",
-    "example": "About ten minutes. We peel and cut the potatoes fresh, so they taste much better."
+    "example": "About ten minutes. We cut and fry the potatoes to order."
   },
   {
     "word": "salt",
@@ -1100,7 +1100,7 @@
     "ingredient": "season",
     "cefr": "A2",
     "pos": "n.",
-    "example": "Bonjour! What a charming café. Do you have any seasonal desserts today?"
+    "example": "What a charming café! What seasonal desserts do you have?"
   },
   {
     "word": "grill",

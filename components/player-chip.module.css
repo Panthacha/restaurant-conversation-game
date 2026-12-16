@@ -1,0 +1,60 @@
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  max-inline-size: min(46vw, 18rem, 100%);
+  min-block-size: 44px;
+  padding: .28rem .48rem .28rem .3rem;
+  border: 2px solid #fff9ed;
+  border-radius: 1rem;
+  box-shadow: 0 3px #9b583657, inset 0 0 0 1px #f6d7aa;
+  background: linear-gradient(135deg,#fffaf0,#fff0dc);
+  color: #672b21;
+  font-family: var(--font-mitr),sans-serif;
+  text-decoration: none;
+}
+.chip:hover { background: #fff6e6; }
+.chip:focus-visible { outline: 2px solid #78368a; outline-offset: 3px; }
+.avatar {
+  position: relative;
+  display: block;
+  flex: none;
+  inline-size: 46px;
+  block-size: 46px;
+  border: 1px solid #fff7df;
+  border-radius: .72rem;
+  background: radial-gradient(circle at 45% 24%,#ffe392,#efaa3b);
+  overflow: hidden;
+}
+.picture { object-fit: cover; object-position: 50% 20%; }
+.photo { object-fit: cover; object-position: center; }
+.copy { display: grid; gap: .08rem; min-inline-size: 0; line-height: 1.23; text-align: start; }
+.eyebrow { color: #815346; font-size: .64rem; }
+.copy strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #742d21; font-size: .94rem; font-weight: 600; }
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: .22rem;
+  justify-self: start;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  padding: .1rem .34rem;
+  border-radius: 999px;
+  background: #f4e6d6;
+  color: #6b4638;
+  font-size: .65rem;
+  font-weight: 500;
+}
+.status > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.status svg,.chevron { flex: none; }
+.chevron { color: #995239; margin-inline-start: .12rem; }
+.chip[data-tester="true"] .status { background: #ede0ff; color: #633198; }
+@media (max-width: 640px) {
+  .chip { gap: .3rem; max-inline-size: min(49vw, 12.5rem, 100%); padding-inline-end: .38rem; }
+  .avatar { inline-size: 36px; block-size: 36px; border-radius: .55rem; }
+  .eyebrow,.chevron { display: none; }
+  .copy strong { font-size: .78rem; }
+  .status { font-size: .62rem; }
+}
