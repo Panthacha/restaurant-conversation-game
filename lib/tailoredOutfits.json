@@ -1,0 +1,122 @@
+{
+  "peach-star-pig-l1": [
+    "skyflare-dragon-l5-top",
+    "moonwhisker-cat-l3-bottom",
+    "skyflare-dragon-l4-shoes",
+    "moonwhisker-cat-l5-bag",
+    "skyflare-dragon-l1-hat",
+    "moonwhisker-cat-l2-glasses"
+  ],
+  "peach-star-pig-l2": [
+    "skyflare-dragon-l3-top",
+    "moonwhisker-cat-l4-bottom",
+    "skyflare-dragon-l5-shoes",
+    "moonwhisker-cat-l1-bag",
+    "skyflare-dragon-l2-hat",
+    "moonwhisker-cat-l3-glasses"
+  ],
+  "peach-star-pig-l3": [
+    "skyflare-dragon-l4-top",
+    "moonwhisker-cat-l5-bottom",
+    "skyflare-dragon-l1-shoes",
+    "moonwhisker-cat-l2-bag",
+    "skyflare-dragon-l3-hat",
+    "moonwhisker-cat-l4-glasses"
+  ],
+  "peach-star-pig-l4": [
+    "skyflare-dragon-l5-top",
+    "moonwhisker-cat-l1-bottom",
+    "skyflare-dragon-l2-shoes",
+    "moonwhisker-cat-l3-bag",
+    "skyflare-dragon-l4-hat",
+    "moonwhisker-cat-l5-glasses"
+  ],
+  "peach-star-pig-l5": [
+    "skyflare-dragon-l1-top",
+    "moonwhisker-cat-l2-bottom",
+    "skyflare-dragon-l3-shoes",
+    "moonwhisker-cat-l4-bag",
+    "skyflare-dragon-l5-hat",
+    "moonwhisker-cat-l1-glasses"
+  ],
+  "skyflare-dragon-l1": [
+    "moonwhisker-cat-l5-top",
+    "peach-star-pig-l3-bottom",
+    "moonwhisker-cat-l4-shoes",
+    "peach-star-pig-l5-bag",
+    "moonwhisker-cat-l4-hat",
+    "peach-star-pig-l2-glasses"
+  ],
+  "skyflare-dragon-l2": [
+    "moonwhisker-cat-l3-top",
+    "peach-star-pig-l4-bottom",
+    "moonwhisker-cat-l5-shoes",
+    "peach-star-pig-l1-bag",
+    "moonwhisker-cat-l2-hat",
+    "peach-star-pig-l3-glasses"
+  ],
+  "skyflare-dragon-l3": [
+    "moonwhisker-cat-l4-top",
+    "peach-star-pig-l5-bottom",
+    "moonwhisker-cat-l1-shoes",
+    "peach-star-pig-l2-bag",
+    "moonwhisker-cat-l3-hat",
+    "peach-star-pig-l4-glasses"
+  ],
+  "skyflare-dragon-l4": [
+    "moonwhisker-cat-l5-top",
+    "peach-star-pig-l1-bottom",
+    "moonwhisker-cat-l2-shoes",
+    "peach-star-pig-l3-bag",
+    "moonwhisker-cat-l4-hat",
+    "peach-star-pig-l5-glasses"
+  ],
+  "skyflare-dragon-l5": [
+    "moonwhisker-cat-l1-top",
+    "peach-star-pig-l2-bottom",
+    "moonwhisker-cat-l3-shoes",
+    "peach-star-pig-l4-bag",
+    "moonwhisker-cat-l5-hat",
+    "peach-star-pig-l1-glasses"
+  ],
+  "moonwhisker-cat-l1": [
+    "peach-star-pig-l5-top",
+    "skyflare-dragon-l3-bottom",
+    "peach-star-pig-l4-shoes",
+    "skyflare-dragon-l5-bag",
+    "peach-star-pig-l1-hat",
+    "skyflare-dragon-l2-glasses"
+  ],
+  "moonwhisker-cat-l2": [
+    "peach-star-pig-l3-top",
+    "skyflare-dragon-l4-bottom",
+    "peach-star-pig-l5-shoes",
+    "skyflare-dragon-l1-bag",
+    "peach-star-pig-l2-hat",
+    "skyflare-dragon-l3-glasses"
+  ],
+  "moonwhisker-cat-l3": [
+    "peach-star-pig-l4-top",
+    "skyflare-dragon-l5-bottom",
+    "peach-star-pig-l1-shoes",
+    "skyflare-dragon-l2-bag",
+    "peach-star-pig-l3-hat",
+    "skyflare-dragon-l4-glasses"
+  ],
+  "moonwhisker-cat-l4": [
+    "peach-star-pig-l5-top",
+    "skyflare-dragon-l1-bottom",
+    "peach-star-pig-l2-shoes",
+    "skyflare-dragon-l3-bag",
+    "peach-star-pig-l4-hat",
+    "skyflare-dragon-l5-glasses"
+  ],
+  "moonwhisker-cat-l5": [
+    "peach-star-pig-l1-top",
+    "skyflare-dragon-l2-bottom",
+    "peach-star-pig-l3-shoes",
+    "skyflare-dragon-l4-bag",
+    "peach-star-pig-l5-hat",
+    "skyflare-dragon-l1-glasses"
+  ]
+}

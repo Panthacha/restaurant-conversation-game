@@ -1,0 +1,3949 @@
+{
+  "version": 9,
+  "canvas": {
+    "width": 512,
+    "height": 768
+  },
+  "renderOrder": [
+    "auraBack",
+    "tailBack",
+    "wingsBack",
+    "backAccessory",
+    "pet",
+    "lowerClothing",
+    "upperClothing",
+    "fullClothing",
+    "bodyForeground",
+    "bagFront",
+    "neckAccessory",
+    "footwear",
+    "eyewear",
+    "earAccessory",
+    "headwear"
+  ],
+  "levelThresholds": [
+    0,
+    80,
+    200,
+    380,
+    620
+  ],
+  "pets": [
+    {
+      "id": "peach-star-pig",
+      "nameTh": "พีชสตาร์",
+      "nameEn": "Peach Star Pig",
+      "species": "pig",
+      "descriptionTh": "หมูน้อยดาวทองใจดี เพื่อนตัวแรกของผู้เล่น",
+      "starter": true,
+      "unlockPrice": 0,
+      "incompatibleItems": [],
+      "levels": [
+        {
+          "level": 1,
+          "stage": "baby",
+          "size": "XS",
+          "petAsset": "/assets/virtual-pet/peach-star-pig/runtime/level-1/pet.webp",
+          "overlayRoot": "/assets/virtual-pet/peach-star-pig/runtime-fitted/level-1/overlays",
+          "attachmentPoints": {
+            "head": {
+              "x": 256,
+              "y": 388,
+              "scaleX": 0.46,
+              "scaleY": 0.42
+            },
+            "eyes": {
+              "x": 256,
+              "y": 495,
+              "scaleX": 0.5,
+              "scaleY": 0.55
+            },
+            "ears": {
+              "x": 256,
+              "y": 412,
+              "scaleX": 0.46,
+              "scaleY": 0.42
+            },
+            "neck": {
+              "x": 256,
+              "y": 568,
+              "scaleX": 0.48,
+              "scaleY": 0.45
+            },
+            "upperBody": {
+              "x": 256,
+              "y": 598,
+              "scaleX": 0.54,
+              "scaleY": 0.44
+            },
+            "waist": {
+              "x": 256,
+              "y": 600,
+              "scaleX": 0.52,
+              "scaleY": 0.44
+            },
+            "lowerBody": {
+              "x": 256,
+              "y": 628,
+              "scaleX": 0.52,
+              "scaleY": 0.44
+            },
+            "legs": {
+              "x": 256,
+              "y": 666,
+              "scaleX": 0.52,
+              "scaleY": 0.44
+            },
+            "feet": {
+              "x": 256,
+              "y": 680,
+              "scaleX": 0.52,
+              "scaleY": 0.48
+            },
+            "back": {
+              "x": 256,
+              "y": 555,
+              "scaleX": 0.55,
+              "scaleY": 0.52
+            },
+            "wings": {
+              "x": 256,
+              "y": 555,
+              "scaleX": 0.55,
+              "scaleY": 0.52
+            },
+            "tail": {
+              "x": 256,
+              "y": 585,
+              "scaleX": 0.55,
+              "scaleY": 0.55
+            },
+            "aura": {
+              "x": 256,
+              "y": 535,
+              "scaleX": 0.56,
+              "scaleY": 0.6
+            }
+          },
+          "foregroundAsset": "/assets/virtual-pet/peach-star-pig/runtime-fitted/level-1/foreground.png",
+          "compositeRoot": "/assets/virtual-pet/peach-star-pig/runtime-fitted/level-1/composites",
+          "aiWornRoot": "/assets/virtual-pet/peach-star-pig/ai-worn/level-1"
+        },
+        {
+          "level": 2,
+          "stage": "little",
+          "size": "S",
+          "petAsset": "/assets/virtual-pet/peach-star-pig/runtime/level-2/pet.webp",
+          "overlayRoot": "/assets/virtual-pet/peach-star-pig/runtime-fitted/level-2/overlays",
+          "attachmentPoints": {
+            "head": {
+              "x": 256,
+              "y": 325,
+              "scaleX": 0.66,
+              "scaleY": 0.68
+            },
+            "eyes": {
+              "x": 256,
+              "y": 410,
+              "scaleX": 0.6,
+              "scaleY": 0.65
+            },
+            "ears": {
+              "x": 256,
+              "y": 349,
+              "scaleX": 0.66,
+              "scaleY": 0.68
+            },
+            "neck": {
+              "x": 256,
+              "y": 500,
+              "scaleX": 0.6,
+              "scaleY": 0.58
+            },
+            "upperBody": {
+              "x": 256,
+              "y": 548,
+              "scaleX": 0.67,
+              "scaleY": 0.59
+            },
+            "waist": {
+              "x": 256,
+              "y": 586,
+              "scaleX": 0.66,
+              "scaleY": 0.6
+            },
+            "lowerBody": {
+              "x": 256,
+              "y": 614,
+              "scaleX": 0.66,
+              "scaleY": 0.6
+            },
+            "legs": {
+              "x": 256,
+              "y": 652,
+              "scaleX": 0.66,
+              "scaleY": 0.6
+            },
+            "feet": {
+              "x": 256,
+              "y": 685,
+              "scaleX": 0.64,
+              "scaleY": 0.62
+            },
+            "back": {
+              "x": 256,
+              "y": 500,
+              "scaleX": 0.68,
+              "scaleY": 0.68
+            },
+            "wings": {
+              "x": 256,
+              "y": 500,
+              "scaleX": 0.68,
+              "scaleY": 0.68
+            },
+            "tail": {
+              "x": 256,
+              "y": 545,
+              "scaleX": 0.68,
+              "scaleY": 0.68
+            },
+            "aura": {
+              "x": 256,
+              "y": 485,
+              "scaleX": 0.7,
+              "scaleY": 0.72
+            }
+          },
+          "foregroundAsset": "/assets/virtual-pet/peach-star-pig/runtime-fitted/level-2/foreground.png",
+          "compositeRoot": "/assets/virtual-pet/peach-star-pig/runtime-fitted/level-2/composites",
+          "aiWornRoot": "/assets/virtual-pet/peach-star-pig/ai-worn/level-2"
+        },
+        {
+          "level": 3,
+          "stage": "teen",
+          "size": "M",
+          "petAsset": "/assets/virtual-pet/peach-star-pig/runtime/level-3/pet.webp",
+          "overlayRoot": "/assets/virtual-pet/peach-star-pig/runtime-fitted/level-3/overlays",
+          "attachmentPoints": {
+            "head": {
+              "x": 256,
+              "y": 205,
+              "scaleX": 0.82,
+              "scaleY": 0.85
+            },
+            "eyes": {
+              "x": 256,
+              "y": 315,
+              "scaleX": 0.78,
+              "scaleY": 0.78
+            },
+            "ears": {
+              "x": 256,
+              "y": 229,
+              "scaleX": 0.82,
+              "scaleY": 0.85
+            },
+            "neck": {
+              "x": 256,
+              "y": 420,
+              "scaleX": 0.8,
+              "scaleY": 0.78
+            },
+            "upperBody": {
+              "x": 256,
+              "y": 477,
+              "scaleX": 0.84,
+              "scaleY": 0.78
+            },
+            "waist": {
+              "x": 256,
+              "y": 561,
+              "scaleX": 0.84,
+              "scaleY": 0.78
+            },
+            "lowerBody": {
+              "x": 256,
+              "y": 589,
+              "scaleX": 0.84,
+              "scaleY": 0.78
+            },
+            "legs": {
+              "x": 256,
+              "y": 627,
+              "scaleX": 0.84,
+              "scaleY": 0.78
+            },
+            "feet": {
+              "x": 256,
+              "y": 690,
+              "scaleX": 0.82,
+              "scaleY": 0.82
+            },
+            "back": {
+              "x": 256,
+              "y": 440,
+              "scaleX": 0.84,
+              "scaleY": 0.84
+            },
+            "wings": {
+              "x": 256,
+              "y": 440,
+              "scaleX": 0.84,
+              "scaleY": 0.84
+            },
+            "tail": {
+              "x": 256,
+              "y": 520,
+              "scaleX": 0.84,
+              "scaleY": 0.84
+            },
+            "aura": {
+              "x": 256,
+              "y": 415,
+              "scaleX": 0.86,
+              "scaleY": 0.86
+            }
+          },
+          "foregroundAsset": "/assets/virtual-pet/peach-star-pig/runtime-fitted/level-3/foreground.png",
+          "compositeRoot": "/assets/virtual-pet/peach-star-pig/runtime-fitted/level-3/composites",
+          "aiWornRoot": "/assets/virtual-pet/peach-star-pig/ai-worn/level-3"
+        },
+        {
+          "level": 4,
+          "stage": "adult",
+          "size": "L",
+          "petAsset": "/assets/virtual-pet/peach-star-pig/runtime/level-4/pet.webp",
+          "overlayRoot": "/assets/virtual-pet/peach-star-pig/runtime-fitted/level-4/overlays",
+          "attachmentPoints": {
+            "head": {
+              "x": 256,
+              "y": 155,
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "eyes": {
+              "x": 256,
+              "y": 277,
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "ears": {
+              "x": 256,
+              "y": 179,
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "neck": {
+              "x": 256,
+              "y": 405,
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "upperBody": {
+              "x": 256,
+              "y": 430,
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "waist": {
+              "x": 256,
+              "y": 542,
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "lowerBody": {
+              "x": 256,
+              "y": 570,
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "legs": {
+              "x": 256,
+              "y": 608,
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "feet": {
+              "x": 256,
+              "y": 690,
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "back": {
+              "x": 256,
+              "y": 435,
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "wings": {
+              "x": 256,
+              "y": 435,
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "tail": {
+              "x": 256,
+              "y": 499,
+              "scaleX": 1,
+              "scaleY": 1
+            },
+            "aura": {
+              "x": 256,
+              "y": 365,
+              "scaleX": 1,
+              "scaleY": 1
+            }
+          },
+          "foregroundAsset": "/assets/virtual-pet/peach-star-pig/runtime-fitted/level-4/foreground.png",
+          "compositeRoot": "/assets/virtual-pet/peach-star-pig/runtime-fitted/level-4/composites",
+          "aiWornRoot": "/assets/virtual-pet/peach-star-pig/ai-worn/level-4"
+        },
+        {
+          "level": 5,
+          "stage": "legendary",
+          "size": "XL",
+          "petAsset": "/assets/virtual-pet/peach-star-pig/runtime/level-5/pet.webp",
+          "overlayRoot": "/assets/virtual-pet/peach-star-pig/runtime-fitted/level-5/overlays",
+          "attachmentPoints": {
+            "head": {
+              "x": 256,
+              "y": 100,
+              "scaleX": 1.03,
+              "scaleY": 1
+            },
+            "eyes": {
+              "x": 256,
+              "y": 215,
+              "scaleX": 1.03,
+              "scaleY": 1.03
+            },
+            "ears": {
+              "x": 256,
+              "y": 124,
+              "scaleX": 1.03,
+              "scaleY": 1
+            },
+            "neck": {
+              "x": 256,
+              "y": 330,
+              "scaleX": 1.06,
+              "scaleY": 1.06
+            },
+            "upperBody": {
+              "x": 256,
+              "y": 390,
+              "scaleX": 1.08,
+              "scaleY": 1.08
+            },
+            "waist": {
+              "x": 256,
+              "y": 537,
+              "scaleX": 1.1,
+              "scaleY": 1.08
+            },
+            "lowerBody": {
+              "x": 256,
+              "y": 565,
+              "scaleX": 1.1,
+              "scaleY": 1.08
+            },
+            "legs": {
+              "x": 256,
+              "y": 603,
+              "scaleX": 1.1,
+              "scaleY": 1.08
+            },
+            "feet": {
+              "x": 256,
+              "y": 690,
+              "scaleX": 0.96,
+              "scaleY": 0.94
+            },
+            "back": {
+              "x": 256,
+              "y": 355,
+              "scaleX": 1.03,
+              "scaleY": 1.03
+            },
+            "wings": {
+              "x": 256,
+              "y": 355,
+              "scaleX": 1.03,
+              "scaleY": 1.03
+            },
+            "tail": {
+              "x": 256,
+              "y": 475,
+              "scaleX": 1.08,
+              "scaleY": 1.08
+            },
+            "aura": {
+              "x": 256,
+              "y": 340,
+              "scaleX": 1.04,
+              "scaleY": 1.04
+            }
+          },
+          "foregroundAsset": "/assets/virtual-pet/peach-star-pig/runtime-fitted/level-5/foreground.png",
+          "compositeRoot": "/assets/virtual-pet/peach-star-pig/runtime-fitted/level-5/composites",
+          "aiWornRoot": "/assets/virtual-pet/peach-star-pig/ai-worn/level-5"
+        }
+      ]
+    },
+    {
+      "id": "skyflare-dragon",
+      "nameTh": "สกายแฟลร์",
+      "nameEn": "Skyflare Dragon",
+      "species": "dragon",
+      "descriptionTh": "มังกรคอรัลปีกไพลิน ผู้รักการผจญภัยบนท้องฟ้า",
+      "starter": false,
+      "unlockPrice": 2200,
+      "incompatibleItems": [
+        "hair-bow-sky-blue",
+        "cat-ears-cream-coral",
+        "wings-fantasy-gold",
+        "tail-decorative-sky-blue"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "stage": "baby",
+          "size": "XS",
+          "petAsset": "/assets/virtual-pet/skyflare-dragon/runtime/level-1/pet.webp",
+          "overlayRoot": "/assets/virtual-pet/skyflare-dragon/runtime-fitted/level-1/overlays",
+          "attachmentPoints": {
+            "head": {
+              "x": 256,
+              "y": 388,
+              "scaleX": 0.3864,
+              "scaleY": 0.378
+            },
+            "eyes": {
+              "x": 256,
+              "y": 495,
+              "scaleX": 0.42,
+              "scaleY": 0.506
+            },
+            "ears": {
+              "x": 256,
+              "y": 412,
+              "scaleX": 0.3864,
+              "scaleY": 0.378
+            },
+            "neck": {
+              "x": 256,
+              "y": 577,
+              "scaleX": 0.408,
+              "scaleY": 0.414
+            },
+            "upperBody": {
+              "x": 256,
+              "y": 607,
+              "scaleX": 0.4536,
+              "scaleY": 0.396
+            },
+            "waist": {
+              "x": 256,
+              "y": 607,
+              "scaleX": 0.4472,
+              "scaleY": 0.4136
+            },
+            "lowerBody": {
+              "x": 256,
+              "y": 635,
+              "scaleX": 0.4472,
+              "scaleY": 0.4136
+            },
+            "legs": {
+              "x": 256,
+              "y": 673,
+              "scaleX": 0.4368,
+              "scaleY": 0.4136
+            },
+            "feet": {
+              "x": 256,
+              "y": 680,
+              "scaleX": 0.4264,
+              "scaleY": 0.4416
+            },
+            "back": {
+              "x": 256,
+              "y": 555,
+              "scaleX": 0.506,
+              "scaleY": 0.4888
+            },
+            "wings": {
+              "x": 256,
+              "y": 555,
+              "scaleX": 0.506,
+              "scaleY": 0.4888
+            },
+            "tail": {
+              "x": 256,
+              "y": 585,
+              "scaleX": 0.495,
+              "scaleY": 0.517
+            },
+            "aura": {
+              "x": 256,
+              "y": 535,
+              "scaleX": 0.532,
+              "scaleY": 0.576
+            }
+          },
+          "foregroundAsset": "/assets/virtual-pet/skyflare-dragon/runtime-fitted/level-1/foreground.png",
+          "compositeRoot": "/assets/virtual-pet/skyflare-dragon/runtime-fitted/level-1/composites",
+          "aiWornRoot": "/assets/virtual-pet/skyflare-dragon/ai-worn/level-1"
+        },
+        {
+          "level": 2,
+          "stage": "little",
+          "size": "S",
+          "petAsset": "/assets/virtual-pet/skyflare-dragon/runtime/level-2/pet.webp",
+          "overlayRoot": "/assets/virtual-pet/skyflare-dragon/runtime-fitted/level-2/overlays",
+          "attachmentPoints": {
+            "head": {
+              "x": 256,
+              "y": 325,
+              "scaleX": 0.5544,
+              "scaleY": 0.612
+            },
+            "eyes": {
+              "x": 256,
+              "y": 410,
+              "scaleX": 0.504,
+              "scaleY": 0.598
+            },
+            "ears": {
+              "x": 256,
+              "y": 349,
+              "scaleX": 0.5544,
+              "scaleY": 0.612
+            },
+            "neck": {
+              "x": 256,
+              "y": 509,
+              "scaleX": 0.51,
+              "scaleY": 0.5336
+            },
+            "upperBody": {
+              "x": 256,
+              "y": 557,
+              "scaleX": 0.5628,
+              "scaleY": 0.531
+            },
+            "waist": {
+              "x": 256,
+              "y": 593,
+              "scaleX": 0.5676,
+              "scaleY": 0.564
+            },
+            "lowerBody": {
+              "x": 256,
+              "y": 621,
+              "scaleX": 0.5676,
+              "scaleY": 0.564
+            },
+            "legs": {
+              "x": 256,
+              "y": 659,
+              "scaleX": 0.5544,
+              "scaleY": 0.564
+            },
+            "feet": {
+              "x": 256,
+              "y": 685,
+              "scaleX": 0.5248,
+              "scaleY": 0.5704
+            },
+            "back": {
+              "x": 256,
+              "y": 500,
+              "scaleX": 0.6256,
+              "scaleY": 0.6392
+            },
+            "wings": {
+              "x": 256,
+              "y": 500,
+              "scaleX": 0.6256,
+              "scaleY": 0.6392
+            },
+            "tail": {
+              "x": 256,
+              "y": 545,
+              "scaleX": 0.612,
+              "scaleY": 0.6392
+            },
+            "aura": {
+              "x": 256,
+              "y": 485,
+              "scaleX": 0.665,
+              "scaleY": 0.6912
+            }
+          },
+          "foregroundAsset": "/assets/virtual-pet/skyflare-dragon/runtime-fitted/level-2/foreground.png",
+          "compositeRoot": "/assets/virtual-pet/skyflare-dragon/runtime-fitted/level-2/composites",
+          "aiWornRoot": "/assets/virtual-pet/skyflare-dragon/ai-worn/level-2"
+        },
+        {
+          "level": 3,
+          "stage": "teen",
+          "size": "M",
+          "petAsset": "/assets/virtual-pet/skyflare-dragon/runtime/level-3/pet.webp",
+          "overlayRoot": "/assets/virtual-pet/skyflare-dragon/runtime-fitted/level-3/overlays",
+          "attachmentPoints": {
+            "head": {
+              "x": 256,
+              "y": 205,
+              "scaleX": 0.6888,
+              "scaleY": 0.765
+            },
+            "eyes": {
+              "x": 256,
+              "y": 315,
+              "scaleX": 0.6552,
+              "scaleY": 0.7176
+            },
+            "ears": {
+              "x": 256,
+              "y": 229,
+              "scaleX": 0.6888,
+              "scaleY": 0.765
+            },
+            "neck": {
+              "x": 256,
+              "y": 429,
+              "scaleX": 0.68,
+              "scaleY": 0.7176
+            },
+            "upperBody": {
+              "x": 256,
+              "y": 486,
+              "scaleX": 0.7056,
+              "scaleY": 0.702
+            },
+            "waist": {
+              "x": 256,
+              "y": 568,
+              "scaleX": 0.7224,
+              "scaleY": 0.7332
+            },
+            "lowerBody": {
+              "x": 256,
+              "y": 596,
+              "scaleX": 0.7224,
+              "scaleY": 0.7332
+            },
+            "legs": {
+              "x": 256,
+              "y": 634,
+              "scaleX": 0.7056,
+              "scaleY": 0.7332
+            },
+            "feet": {
+              "x": 256,
+              "y": 690,
+              "scaleX": 0.6724,
+              "scaleY": 0.7544
+            },
+            "back": {
+              "x": 256,
+              "y": 440,
+              "scaleX": 0.7728,
+              "scaleY": 0.7896
+            },
+            "wings": {
+              "x": 256,
+              "y": 440,
+              "scaleX": 0.7728,
+              "scaleY": 0.7896
+            },
+            "tail": {
+              "x": 256,
+              "y": 520,
+              "scaleX": 0.756,
+              "scaleY": 0.7896
+            },
+            "aura": {
+              "x": 256,
+              "y": 415,
+              "scaleX": 0.817,
+              "scaleY": 0.8256
+            }
+          },
+          "foregroundAsset": "/assets/virtual-pet/skyflare-dragon/runtime-fitted/level-3/foreground.png",
+          "compositeRoot": "/assets/virtual-pet/skyflare-dragon/runtime-fitted/level-3/composites",
+          "aiWornRoot": "/assets/virtual-pet/skyflare-dragon/ai-worn/level-3"
+        },
+        {
+          "level": 4,
+          "stage": "adult",
+          "size": "L",
+          "petAsset": "/assets/virtual-pet/skyflare-dragon/runtime/level-4/pet.webp",
+          "overlayRoot": "/assets/virtual-pet/skyflare-dragon/runtime-fitted/level-4/overlays",
+          "attachmentPoints": {
+            "head": {
+              "x": 256,
+              "y": 155,
+              "scaleX": 0.84,
+              "scaleY": 0.9
+            },
+            "eyes": {
+              "x": 256,
+              "y": 277,
+              "scaleX": 0.84,
+              "scaleY": 0.92
+            },
+            "ears": {
+              "x": 256,
+              "y": 179,
+              "scaleX": 0.84,
+              "scaleY": 0.9
+            },
+            "neck": {
+              "x": 256,
+              "y": 414,
+              "scaleX": 0.85,
+              "scaleY": 0.92
+            },
+            "upperBody": {
+              "x": 256,
+              "y": 439,
+              "scaleX": 0.84,
+              "scaleY": 0.9
+            },
+            "waist": {
+              "x": 256,
+              "y": 549,
+              "scaleX": 0.86,
+              "scaleY": 0.94
+            },
+            "lowerBody": {
+              "x": 256,
+              "y": 577,
+              "scaleX": 0.86,
+              "scaleY": 0.94
+            },
+            "legs": {
+              "x": 256,
+              "y": 615,
+              "scaleX": 0.84,
+              "scaleY": 0.94
+            },
+            "feet": {
+              "x": 256,
+              "y": 690,
+              "scaleX": 0.82,
+              "scaleY": 0.92
+            },
+            "back": {
+              "x": 256,
+              "y": 435,
+              "scaleX": 0.92,
+              "scaleY": 0.94
+            },
+            "wings": {
+              "x": 256,
+              "y": 435,
+              "scaleX": 0.92,
+              "scaleY": 0.94
+            },
+            "tail": {
+              "x": 256,
+              "y": 499,
+              "scaleX": 0.9,
+              "scaleY": 0.94
+            },
+            "aura": {
+              "x": 256,
+              "y": 365,
+              "scaleX": 0.95,
+              "scaleY": 0.96
+            }
+          },
+          "foregroundAsset": "/assets/virtual-pet/skyflare-dragon/runtime-fitted/level-4/foreground.png",
+          "compositeRoot": "/assets/virtual-pet/skyflare-dragon/runtime-fitted/level-4/composites",
+          "aiWornRoot": "/assets/virtual-pet/skyflare-dragon/ai-worn/level-4"
+        },
+        {
+          "level": 5,
+          "stage": "legendary",
+          "size": "XL",
+          "petAsset": "/assets/virtual-pet/skyflare-dragon/runtime/level-5/pet.webp",
+          "overlayRoot": "/assets/virtual-pet/skyflare-dragon/runtime-fitted/level-5/overlays",
+          "attachmentPoints": {
+            "head": {
+              "x": 256,
+              "y": 100,
+              "scaleX": 0.8652,
+              "scaleY": 0.9
+            },
+            "eyes": {
+              "x": 256,
+              "y": 215,
+              "scaleX": 0.8652,
+              "scaleY": 0.9476
+            },
+            "ears": {
+              "x": 256,
+              "y": 124,
+              "scaleX": 0.8652,
+              "scaleY": 0.9
+            },
+            "neck": {
+              "x": 256,
+              "y": 339,
+              "scaleX": 0.901,
+              "scaleY": 0.9752
+            },
+            "upperBody": {
+              "x": 256,
+              "y": 399,
+              "scaleX": 0.9072,
+              "scaleY": 0.972
+            },
+            "waist": {
+              "x": 256,
+              "y": 544,
+              "scaleX": 0.946,
+              "scaleY": 1.0152
+            },
+            "lowerBody": {
+              "x": 256,
+              "y": 572,
+              "scaleX": 0.946,
+              "scaleY": 1.0152
+            },
+            "legs": {
+              "x": 256,
+              "y": 610,
+              "scaleX": 0.924,
+              "scaleY": 1.0152
+            },
+            "feet": {
+              "x": 256,
+              "y": 690,
+              "scaleX": 0.7872,
+              "scaleY": 0.8648
+            },
+            "back": {
+              "x": 256,
+              "y": 355,
+              "scaleX": 0.9476,
+              "scaleY": 0.9682
+            },
+            "wings": {
+              "x": 256,
+              "y": 355,
+              "scaleX": 0.9476,
+              "scaleY": 0.9682
+            },
+            "tail": {
+              "x": 256,
+              "y": 475,
+              "scaleX": 0.972,
+              "scaleY": 1.0152
+            },
+            "aura": {
+              "x": 256,
+              "y": 340,
+              "scaleX": 0.988,
+              "scaleY": 0.9984
+            }
+          },
+          "foregroundAsset": "/assets/virtual-pet/skyflare-dragon/runtime-fitted/level-5/foreground.png",
+          "compositeRoot": "/assets/virtual-pet/skyflare-dragon/runtime-fitted/level-5/composites",
+          "aiWornRoot": "/assets/virtual-pet/skyflare-dragon/ai-worn/level-5"
+        }
+      ]
+    },
+    {
+      "id": "moonwhisker-cat",
+      "nameTh": "มูนวิสเกอร์",
+      "nameEn": "Moonwhisker Magic Cat",
+      "species": "magic-cat",
+      "descriptionTh": "แมวเวทมนตร์สีลาเวนเดอร์ ผู้สะสมแสงจันทร์",
+      "starter": false,
+      "unlockPrice": 1800,
+      "incompatibleItems": [
+        "cat-ears-cream-coral",
+        "tail-decorative-sky-blue"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "stage": "baby",
+          "size": "XS",
+          "petAsset": "/assets/virtual-pet/moonwhisker-cat/runtime/level-1/pet.webp",
+          "overlayRoot": "/assets/virtual-pet/moonwhisker-cat/runtime-fitted/level-1/overlays",
+          "attachmentPoints": {
+            "head": {
+              "x": 256,
+              "y": 388,
+              "scaleX": 0.4048,
+              "scaleY": 0.378
+            },
+            "eyes": {
+              "x": 256,
+              "y": 495,
+              "scaleX": 0.45,
+              "scaleY": 0.5225
+            },
+            "ears": {
+              "x": 256,
+              "y": 412,
+              "scaleX": 0.4048,
+              "scaleY": 0.378
+            },
+            "neck": {
+              "x": 256,
+              "y": 576,
+              "scaleX": 0.432,
+              "scaleY": 0.423
+            },
+            "upperBody": {
+              "x": 256,
+              "y": 607,
+              "scaleX": 0.486,
+              "scaleY": 0.4048
+            },
+            "waist": {
+              "x": 256,
+              "y": 608,
+              "scaleX": 0.4784,
+              "scaleY": 0.418
+            },
+            "lowerBody": {
+              "x": 256,
+              "y": 636,
+              "scaleX": 0.4784,
+              "scaleY": 0.418
+            },
+            "legs": {
+              "x": 256,
+              "y": 674,
+              "scaleX": 0.468,
+              "scaleY": 0.418
+            },
+            "feet": {
+              "x": 256,
+              "y": 680,
+              "scaleX": 0.4576,
+              "scaleY": 0.4512
+            },
+            "back": {
+              "x": 256,
+              "y": 555,
+              "scaleX": 0.528,
+              "scaleY": 0.4992
+            },
+            "wings": {
+              "x": 256,
+              "y": 555,
+              "scaleX": 0.528,
+              "scaleY": 0.4992
+            },
+            "tail": {
+              "x": 256,
+              "y": 585,
+              "scaleX": 0.517,
+              "scaleY": 0.528
+            },
+            "aura": {
+              "x": 256,
+              "y": 535,
+              "scaleX": 0.5376,
+              "scaleY": 0.582
+            }
+          },
+          "foregroundAsset": "/assets/virtual-pet/moonwhisker-cat/runtime-fitted/level-1/foreground.png",
+          "compositeRoot": "/assets/virtual-pet/moonwhisker-cat/runtime-fitted/level-1/composites",
+          "aiWornRoot": "/assets/virtual-pet/moonwhisker-cat/ai-worn/level-1"
+        },
+        {
+          "level": 2,
+          "stage": "little",
+          "size": "S",
+          "petAsset": "/assets/virtual-pet/moonwhisker-cat/runtime/level-2/pet.webp",
+          "overlayRoot": "/assets/virtual-pet/moonwhisker-cat/runtime-fitted/level-2/overlays",
+          "attachmentPoints": {
+            "head": {
+              "x": 256,
+              "y": 325,
+              "scaleX": 0.5808,
+              "scaleY": 0.612
+            },
+            "eyes": {
+              "x": 256,
+              "y": 410,
+              "scaleX": 0.54,
+              "scaleY": 0.6175
+            },
+            "ears": {
+              "x": 256,
+              "y": 349,
+              "scaleX": 0.5808,
+              "scaleY": 0.612
+            },
+            "neck": {
+              "x": 256,
+              "y": 508,
+              "scaleX": 0.54,
+              "scaleY": 0.5452
+            },
+            "upperBody": {
+              "x": 256,
+              "y": 557,
+              "scaleX": 0.603,
+              "scaleY": 0.5428
+            },
+            "waist": {
+              "x": 256,
+              "y": 594,
+              "scaleX": 0.6072,
+              "scaleY": 0.57
+            },
+            "lowerBody": {
+              "x": 256,
+              "y": 622,
+              "scaleX": 0.6072,
+              "scaleY": 0.57
+            },
+            "legs": {
+              "x": 256,
+              "y": 660,
+              "scaleX": 0.594,
+              "scaleY": 0.57
+            },
+            "feet": {
+              "x": 256,
+              "y": 685,
+              "scaleX": 0.5632,
+              "scaleY": 0.5828
+            },
+            "back": {
+              "x": 256,
+              "y": 500,
+              "scaleX": 0.6528,
+              "scaleY": 0.6528
+            },
+            "wings": {
+              "x": 256,
+              "y": 500,
+              "scaleX": 0.6528,
+              "scaleY": 0.6528
+            },
+            "tail": {
+              "x": 256,
+              "y": 545,
+              "scaleX": 0.6392,
+              "scaleY": 0.6528
+            },
+            "aura": {
+              "x": 256,
+              "y": 485,
+              "scaleX": 0.672,
+              "scaleY": 0.6984
+            }
+          },
+          "foregroundAsset": "/assets/virtual-pet/moonwhisker-cat/runtime-fitted/level-2/foreground.png",
+          "compositeRoot": "/assets/virtual-pet/moonwhisker-cat/runtime-fitted/level-2/composites",
+          "aiWornRoot": "/assets/virtual-pet/moonwhisker-cat/ai-worn/level-2"
+        },
+        {
+          "level": 3,
+          "stage": "teen",
+          "size": "M",
+          "petAsset": "/assets/virtual-pet/moonwhisker-cat/runtime/level-3/pet.webp",
+          "overlayRoot": "/assets/virtual-pet/moonwhisker-cat/runtime-fitted/level-3/overlays",
+          "attachmentPoints": {
+            "head": {
+              "x": 256,
+              "y": 205,
+              "scaleX": 0.7216,
+              "scaleY": 0.765
+            },
+            "eyes": {
+              "x": 256,
+              "y": 315,
+              "scaleX": 0.702,
+              "scaleY": 0.741
+            },
+            "ears": {
+              "x": 256,
+              "y": 229,
+              "scaleX": 0.7216,
+              "scaleY": 0.765
+            },
+            "neck": {
+              "x": 256,
+              "y": 428,
+              "scaleX": 0.72,
+              "scaleY": 0.7332
+            },
+            "upperBody": {
+              "x": 256,
+              "y": 486,
+              "scaleX": 0.756,
+              "scaleY": 0.7176
+            },
+            "waist": {
+              "x": 256,
+              "y": 569,
+              "scaleX": 0.7728,
+              "scaleY": 0.741
+            },
+            "lowerBody": {
+              "x": 256,
+              "y": 597,
+              "scaleX": 0.7728,
+              "scaleY": 0.741
+            },
+            "legs": {
+              "x": 256,
+              "y": 635,
+              "scaleX": 0.756,
+              "scaleY": 0.741
+            },
+            "feet": {
+              "x": 256,
+              "y": 690,
+              "scaleX": 0.7216,
+              "scaleY": 0.7708
+            },
+            "back": {
+              "x": 256,
+              "y": 440,
+              "scaleX": 0.8064,
+              "scaleY": 0.8064
+            },
+            "wings": {
+              "x": 256,
+              "y": 440,
+              "scaleX": 0.8064,
+              "scaleY": 0.8064
+            },
+            "tail": {
+              "x": 256,
+              "y": 520,
+              "scaleX": 0.7896,
+              "scaleY": 0.8064
+            },
+            "aura": {
+              "x": 256,
+              "y": 415,
+              "scaleX": 0.8256,
+              "scaleY": 0.8342
+            }
+          },
+          "foregroundAsset": "/assets/virtual-pet/moonwhisker-cat/runtime-fitted/level-3/foreground.png",
+          "compositeRoot": "/assets/virtual-pet/moonwhisker-cat/runtime-fitted/level-3/composites",
+          "aiWornRoot": "/assets/virtual-pet/moonwhisker-cat/ai-worn/level-3"
+        },
+        {
+          "level": 4,
+          "stage": "adult",
+          "size": "L",
+          "petAsset": "/assets/virtual-pet/moonwhisker-cat/runtime/level-4/pet.webp",
+          "overlayRoot": "/assets/virtual-pet/moonwhisker-cat/runtime-fitted/level-4/overlays",
+          "attachmentPoints": {
+            "head": {
+              "x": 256,
+              "y": 155,
+              "scaleX": 0.88,
+              "scaleY": 0.9
+            },
+            "eyes": {
+              "x": 256,
+              "y": 277,
+              "scaleX": 0.9,
+              "scaleY": 0.95
+            },
+            "ears": {
+              "x": 256,
+              "y": 179,
+              "scaleX": 0.88,
+              "scaleY": 0.9
+            },
+            "neck": {
+              "x": 256,
+              "y": 413,
+              "scaleX": 0.9,
+              "scaleY": 0.94
+            },
+            "upperBody": {
+              "x": 256,
+              "y": 439,
+              "scaleX": 0.9,
+              "scaleY": 0.92
+            },
+            "waist": {
+              "x": 256,
+              "y": 550,
+              "scaleX": 0.92,
+              "scaleY": 0.95
+            },
+            "lowerBody": {
+              "x": 256,
+              "y": 578,
+              "scaleX": 0.92,
+              "scaleY": 0.95
+            },
+            "legs": {
+              "x": 256,
+              "y": 616,
+              "scaleX": 0.9,
+              "scaleY": 0.95
+            },
+            "feet": {
+              "x": 256,
+              "y": 690,
+              "scaleX": 0.88,
+              "scaleY": 0.94
+            },
+            "back": {
+              "x": 256,
+              "y": 435,
+              "scaleX": 0.96,
+              "scaleY": 0.96
+            },
+            "wings": {
+              "x": 256,
+              "y": 435,
+              "scaleX": 0.96,
+              "scaleY": 0.96
+            },
+            "tail": {
+              "x": 256,
+              "y": 499,
+              "scaleX": 0.94,
+              "scaleY": 0.96
+            },
+            "aura": {
+              "x": 256,
+              "y": 365,
+              "scaleX": 0.96,
+              "scaleY": 0.97
+            }
+          },
+          "foregroundAsset": "/assets/virtual-pet/moonwhisker-cat/runtime-fitted/level-4/foreground.png",
+          "compositeRoot": "/assets/virtual-pet/moonwhisker-cat/runtime-fitted/level-4/composites",
+          "aiWornRoot": "/assets/virtual-pet/moonwhisker-cat/ai-worn/level-4"
+        },
+        {
+          "level": 5,
+          "stage": "legendary",
+          "size": "XL",
+          "petAsset": "/assets/virtual-pet/moonwhisker-cat/runtime/level-5/pet.webp",
+          "overlayRoot": "/assets/virtual-pet/moonwhisker-cat/runtime-fitted/level-5/overlays",
+          "attachmentPoints": {
+            "head": {
+              "x": 256,
+              "y": 100,
+              "scaleX": 0.9064,
+              "scaleY": 0.9
+            },
+            "eyes": {
+              "x": 256,
+              "y": 215,
+              "scaleX": 0.927,
+              "scaleY": 0.9785
+            },
+            "ears": {
+              "x": 256,
+              "y": 124,
+              "scaleX": 0.9064,
+              "scaleY": 0.9
+            },
+            "neck": {
+              "x": 256,
+              "y": 338,
+              "scaleX": 0.954,
+              "scaleY": 0.9964
+            },
+            "upperBody": {
+              "x": 256,
+              "y": 399,
+              "scaleX": 0.972,
+              "scaleY": 0.9936
+            },
+            "waist": {
+              "x": 256,
+              "y": 545,
+              "scaleX": 1.012,
+              "scaleY": 1.026
+            },
+            "lowerBody": {
+              "x": 256,
+              "y": 573,
+              "scaleX": 1.012,
+              "scaleY": 1.026
+            },
+            "legs": {
+              "x": 256,
+              "y": 611,
+              "scaleX": 0.99,
+              "scaleY": 1.026
+            },
+            "feet": {
+              "x": 256,
+              "y": 690,
+              "scaleX": 0.8448,
+              "scaleY": 0.8836
+            },
+            "back": {
+              "x": 256,
+              "y": 355,
+              "scaleX": 0.9888,
+              "scaleY": 0.9888
+            },
+            "wings": {
+              "x": 256,
+              "y": 355,
+              "scaleX": 0.9888,
+              "scaleY": 0.9888
+            },
+            "tail": {
+              "x": 256,
+              "y": 475,
+              "scaleX": 1.0152,
+              "scaleY": 1.0368
+            },
+            "aura": {
+              "x": 256,
+              "y": 340,
+              "scaleX": 0.9984,
+              "scaleY": 1.0088
+            }
+          },
+          "foregroundAsset": "/assets/virtual-pet/moonwhisker-cat/runtime-fitted/level-5/foreground.png",
+          "compositeRoot": "/assets/virtual-pet/moonwhisker-cat/runtime-fitted/level-5/composites",
+          "aiWornRoot": "/assets/virtual-pet/moonwhisker-cat/ai-worn/level-5"
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "peach-star-pig-l1-top",
+      "nameTh": "เสื้อ · สกายคอรัลแคชชวล",
+      "category": "clothing",
+      "shopCategory": "tops",
+      "fitSlot": "upper",
+      "equipSlot": "upper",
+      "attachmentPoint": "upperBody",
+      "renderLayer": "upperClothing",
+      "unlockPrice": 120,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/peach-star-pig-l1-top.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/peach-star-pig/level-1/looks/top.png?v=color-2",
+      "outfitSet": "peach-star-pig-l1",
+      "outfitPiece": "top"
+    },
+    {
+      "id": "peach-star-pig-l1-bottom",
+      "nameTh": "กางเกง/กระโปรง · สกายคอรัลแคชชวล",
+      "category": "clothing",
+      "shopCategory": "pants",
+      "fitSlot": "lower",
+      "equipSlot": "lower",
+      "attachmentPoint": "lowerBody",
+      "renderLayer": "lowerClothing",
+      "unlockPrice": 140,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/peach-star-pig-l1-bottom.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/peach-star-pig/level-1/looks/bottom.png?v=color-2",
+      "outfitSet": "peach-star-pig-l1",
+      "outfitPiece": "bottom"
+    },
+    {
+      "id": "peach-star-pig-l1-shoes",
+      "nameTh": "รองเท้า · สกายคอรัลแคชชวล",
+      "category": "clothing",
+      "shopCategory": "shoes",
+      "fitSlot": "feet",
+      "equipSlot": "footwear",
+      "attachmentPoint": "feet",
+      "renderLayer": "footwear",
+      "unlockPrice": 180,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/peach-star-pig-l1-shoes.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/peach-star-pig/level-1/looks/top-bottom-shoes.png?v=color-2",
+      "outfitSet": "peach-star-pig-l1",
+      "outfitPiece": "shoes"
+    },
+    {
+      "id": "peach-star-pig-l1-hat",
+      "nameTh": "หมวก · สกายคอรัลแคชชวล",
+      "category": "accessory",
+      "shopCategory": "hats",
+      "fitSlot": "head",
+      "equipSlot": "headwear",
+      "attachmentPoint": "head",
+      "renderLayer": "headwear",
+      "unlockPrice": 150,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/peach-star-pig-l1-hat.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/peach-star-pig/level-1/looks/top-bottom-shoes-hat.png?v=color-2",
+      "outfitSet": "peach-star-pig-l1",
+      "outfitPiece": "hat"
+    },
+    {
+      "id": "peach-star-pig-l1-glasses",
+      "nameTh": "แว่น · สกายคอรัลแคชชวล",
+      "category": "accessory",
+      "shopCategory": "glasses",
+      "fitSlot": "face",
+      "equipSlot": "eyewear",
+      "attachmentPoint": "eyes",
+      "renderLayer": "eyewear",
+      "unlockPrice": 120,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/peach-star-pig-l1-glasses.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/peach-star-pig/level-1/looks/top-bottom-shoes-hat-glasses.png?v=color-2",
+      "outfitSet": "peach-star-pig-l1",
+      "outfitPiece": "glasses"
+    },
+    {
+      "id": "peach-star-pig-l1-bag",
+      "nameTh": "กระเป๋า · สกายคอรัลแคชชวล",
+      "category": "accessory",
+      "shopCategory": "bags",
+      "fitSlot": "upper",
+      "equipSlot": "bag",
+      "attachmentPoint": "upperBody",
+      "renderLayer": "bagFront",
+      "unlockPrice": 200,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/peach-star-pig-l1-bag.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/peach-star-pig/level-1/looks/top-bottom-shoes-hat-glasses-bag.png?v=color-2",
+      "outfitSet": "peach-star-pig-l1",
+      "outfitPiece": "bag"
+    },
+    {
+      "id": "peach-star-pig-l2-top",
+      "nameTh": "เสื้อ · โรสเซเลอร์",
+      "category": "clothing",
+      "shopCategory": "tops",
+      "fitSlot": "upper",
+      "equipSlot": "upper",
+      "attachmentPoint": "upperBody",
+      "renderLayer": "upperClothing",
+      "unlockPrice": 160,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/peach-star-pig-l2-top.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/peach-star-pig/level-2/looks/top.png?v=color-2",
+      "outfitSet": "peach-star-pig-l2",
+      "outfitPiece": "top"
+    },
+    {
+      "id": "peach-star-pig-l2-bottom",
+      "nameTh": "กางเกง/กระโปรง · โรสเซเลอร์",
+      "category": "clothing",
+      "shopCategory": "pants",
+      "fitSlot": "lower",
+      "equipSlot": "lower",
+      "attachmentPoint": "lowerBody",
+      "renderLayer": "lowerClothing",
+      "unlockPrice": 180,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/peach-star-pig-l2-bottom.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/peach-star-pig/level-2/looks/bottom.png?v=color-2",
+      "outfitSet": "peach-star-pig-l2",
+      "outfitPiece": "bottom"
+    },
+    {
+      "id": "peach-star-pig-l2-shoes",
+      "nameTh": "รองเท้า · โรสเซเลอร์",
+      "category": "clothing",
+      "shopCategory": "shoes",
+      "fitSlot": "feet",
+      "equipSlot": "footwear",
+      "attachmentPoint": "feet",
+      "renderLayer": "footwear",
+      "unlockPrice": 220,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/peach-star-pig-l2-shoes.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/peach-star-pig/level-2/looks/top-bottom-shoes.png?v=color-2",
+      "outfitSet": "peach-star-pig-l2",
+      "outfitPiece": "shoes"
+    },
+    {
+      "id": "peach-star-pig-l2-hat",
+      "nameTh": "หมวก · โรสเซเลอร์",
+      "category": "accessory",
+      "shopCategory": "hats",
+      "fitSlot": "head",
+      "equipSlot": "headwear",
+      "attachmentPoint": "head",
+      "renderLayer": "headwear",
+      "unlockPrice": 190,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/peach-star-pig-l2-hat.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/peach-star-pig/level-2/looks/top-bottom-shoes-hat.png?v=color-2",
+      "outfitSet": "peach-star-pig-l2",
+      "outfitPiece": "hat"
+    },
+    {
+      "id": "peach-star-pig-l2-glasses",
+      "nameTh": "แว่น · โรสเซเลอร์",
+      "category": "accessory",
+      "shopCategory": "glasses",
+      "fitSlot": "face",
+      "equipSlot": "eyewear",
+      "attachmentPoint": "eyes",
+      "renderLayer": "eyewear",
+      "unlockPrice": 160,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/peach-star-pig-l2-glasses.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/peach-star-pig/level-2/looks/top-bottom-shoes-hat-glasses.png?v=color-2",
+      "outfitSet": "peach-star-pig-l2",
+      "outfitPiece": "glasses"
+    },
+    {
+      "id": "peach-star-pig-l2-bag",
+      "nameTh": "กระเป๋า · โรสเซเลอร์",
+      "category": "accessory",
+      "shopCategory": "bags",
+      "fitSlot": "upper",
+      "equipSlot": "bag",
+      "attachmentPoint": "upperBody",
+      "renderLayer": "bagFront",
+      "unlockPrice": 250,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/peach-star-pig-l2-bag.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/peach-star-pig/level-2/looks/top-bottom-shoes-hat-glasses-bag.png?v=color-2",
+      "outfitSet": "peach-star-pig-l2",
+      "outfitPiece": "bag"
+    },
+    {
+      "id": "peach-star-pig-l3-top",
+      "nameTh": "เสื้อ · พีชวินเทอร์เอ็กซ์พลอเรอร์",
+      "category": "clothing",
+      "shopCategory": "tops",
+      "fitSlot": "upper",
+      "equipSlot": "upper",
+      "attachmentPoint": "upperBody",
+      "renderLayer": "upperClothing",
+      "unlockPrice": 220,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/peach-star-pig-l3-top.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/peach-star-pig/level-3/looks/top.png?v=color-2",
+      "outfitSet": "peach-star-pig-l3",
+      "outfitPiece": "top"
+    },
+    {
+      "id": "peach-star-pig-l3-bottom",
+      "nameTh": "กางเกง/กระโปรง · พีชวินเทอร์เอ็กซ์พลอเรอร์",
+      "category": "clothing",
+      "shopCategory": "pants",
+      "fitSlot": "lower",
+      "equipSlot": "lower",
+      "attachmentPoint": "lowerBody",
+      "renderLayer": "lowerClothing",
+      "unlockPrice": 240,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/peach-star-pig-l3-bottom.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/peach-star-pig/level-3/looks/bottom.png?v=color-2",
+      "outfitSet": "peach-star-pig-l3",
+      "outfitPiece": "bottom"
+    },
+    {
+      "id": "peach-star-pig-l3-shoes",
+      "nameTh": "รองเท้า · พีชวินเทอร์เอ็กซ์พลอเรอร์",
+      "category": "clothing",
+      "shopCategory": "shoes",
+      "fitSlot": "feet",
+      "equipSlot": "footwear",
+      "attachmentPoint": "feet",
+      "renderLayer": "footwear",
+      "unlockPrice": 280,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/peach-star-pig-l3-shoes.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/peach-star-pig/level-3/looks/top-bottom-shoes.png?v=color-2",
+      "outfitSet": "peach-star-pig-l3",
+      "outfitPiece": "shoes"
+    },
+    {
+      "id": "peach-star-pig-l3-hat",
+      "nameTh": "หมวก · พีชวินเทอร์เอ็กซ์พลอเรอร์",
+      "category": "accessory",
+      "shopCategory": "hats",
+      "fitSlot": "head",
+      "equipSlot": "headwear",
+      "attachmentPoint": "head",
+      "renderLayer": "headwear",
+      "unlockPrice": 250,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/peach-star-pig-l3-hat.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/peach-star-pig/level-3/looks/top-bottom-shoes-hat.png?v=color-2",
+      "outfitSet": "peach-star-pig-l3",
+      "outfitPiece": "hat"
+    },
+    {
+      "id": "peach-star-pig-l3-glasses",
+      "nameTh": "แว่น · พีชวินเทอร์เอ็กซ์พลอเรอร์",
+      "category": "accessory",
+      "shopCategory": "glasses",
+      "fitSlot": "face",
+      "equipSlot": "eyewear",
+      "attachmentPoint": "eyes",
+      "renderLayer": "eyewear",
+      "unlockPrice": 210,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/peach-star-pig-l3-glasses.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/peach-star-pig/level-3/looks/top-bottom-shoes-hat-glasses.png?v=color-2",
+      "outfitSet": "peach-star-pig-l3",
+      "outfitPiece": "glasses"
+    },
+    {
+      "id": "peach-star-pig-l3-bag",
+      "nameTh": "กระเป๋า · พีชวินเทอร์เอ็กซ์พลอเรอร์",
+      "category": "accessory",
+      "shopCategory": "bags",
+      "fitSlot": "upper",
+      "equipSlot": "bag",
+      "attachmentPoint": "upperBody",
+      "renderLayer": "bagFront",
+      "unlockPrice": 320,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/peach-star-pig-l3-bag.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/peach-star-pig/level-3/looks/top-bottom-shoes-hat-glasses-bag.png?v=color-2",
+      "outfitSet": "peach-star-pig-l3",
+      "outfitPiece": "bag"
+    },
+    {
+      "id": "peach-star-pig-l4-top",
+      "nameTh": "เสื้อ · โรสโกลด์เอวิเอเตอร์",
+      "category": "clothing",
+      "shopCategory": "tops",
+      "fitSlot": "upper",
+      "equipSlot": "upper",
+      "attachmentPoint": "upperBody",
+      "renderLayer": "upperClothing",
+      "unlockPrice": 300,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/peach-star-pig-l4-top.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/peach-star-pig/level-4/looks/top.png?v=color-2",
+      "outfitSet": "peach-star-pig-l4",
+      "outfitPiece": "top"
+    },
+    {
+      "id": "peach-star-pig-l4-bottom",
+      "nameTh": "กางเกง/กระโปรง · โรสโกลด์เอวิเอเตอร์",
+      "category": "clothing",
+      "shopCategory": "pants",
+      "fitSlot": "lower",
+      "equipSlot": "lower",
+      "attachmentPoint": "lowerBody",
+      "renderLayer": "lowerClothing",
+      "unlockPrice": 320,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/peach-star-pig-l4-bottom.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/peach-star-pig/level-4/looks/bottom.png?v=color-2",
+      "outfitSet": "peach-star-pig-l4",
+      "outfitPiece": "bottom"
+    },
+    {
+      "id": "peach-star-pig-l4-shoes",
+      "nameTh": "รองเท้า · โรสโกลด์เอวิเอเตอร์",
+      "category": "clothing",
+      "shopCategory": "shoes",
+      "fitSlot": "feet",
+      "equipSlot": "footwear",
+      "attachmentPoint": "feet",
+      "renderLayer": "footwear",
+      "unlockPrice": 360,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/peach-star-pig-l4-shoes.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/peach-star-pig/level-4/looks/top-bottom-shoes.png?v=color-2",
+      "outfitSet": "peach-star-pig-l4",
+      "outfitPiece": "shoes"
+    },
+    {
+      "id": "peach-star-pig-l4-hat",
+      "nameTh": "หมวก · โรสโกลด์เอวิเอเตอร์",
+      "category": "accessory",
+      "shopCategory": "hats",
+      "fitSlot": "head",
+      "equipSlot": "headwear",
+      "attachmentPoint": "head",
+      "renderLayer": "headwear",
+      "unlockPrice": 330,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/peach-star-pig-l4-hat.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/peach-star-pig/level-4/looks/top-bottom-shoes-hat.png?v=color-2",
+      "outfitSet": "peach-star-pig-l4",
+      "outfitPiece": "hat"
+    },
+    {
+      "id": "peach-star-pig-l4-glasses",
+      "nameTh": "แว่น · โรสโกลด์เอวิเอเตอร์",
+      "category": "accessory",
+      "shopCategory": "glasses",
+      "fitSlot": "face",
+      "equipSlot": "eyewear",
+      "attachmentPoint": "eyes",
+      "renderLayer": "eyewear",
+      "unlockPrice": 280,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/peach-star-pig-l4-glasses.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/peach-star-pig/level-4/looks/top-bottom-shoes-hat-glasses.png?v=color-2",
+      "outfitSet": "peach-star-pig-l4",
+      "outfitPiece": "glasses"
+    },
+    {
+      "id": "peach-star-pig-l4-bag",
+      "nameTh": "กระเป๋า · โรสโกลด์เอวิเอเตอร์",
+      "category": "accessory",
+      "shopCategory": "bags",
+      "fitSlot": "upper",
+      "equipSlot": "bag",
+      "attachmentPoint": "upperBody",
+      "renderLayer": "bagFront",
+      "unlockPrice": 420,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/peach-star-pig-l4-bag.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/peach-star-pig/level-4/looks/top-bottom-shoes-hat-glasses-bag.png?v=color-2",
+      "outfitSet": "peach-star-pig-l4",
+      "outfitPiece": "bag"
+    },
+    {
+      "id": "peach-star-pig-l5-top",
+      "nameTh": "เสื้อ · สตาร์ไลต์พรินเซส",
+      "category": "clothing",
+      "shopCategory": "tops",
+      "fitSlot": "upper",
+      "equipSlot": "upper",
+      "attachmentPoint": "upperBody",
+      "renderLayer": "upperClothing",
+      "unlockPrice": 420,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/peach-star-pig-l5-top.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/peach-star-pig/level-5/looks/top.png?v=color-2",
+      "outfitSet": "peach-star-pig-l5",
+      "outfitPiece": "top"
+    },
+    {
+      "id": "peach-star-pig-l5-bottom",
+      "nameTh": "กางเกง/กระโปรง · สตาร์ไลต์พรินเซส",
+      "category": "clothing",
+      "shopCategory": "pants",
+      "fitSlot": "lower",
+      "equipSlot": "lower",
+      "attachmentPoint": "lowerBody",
+      "renderLayer": "lowerClothing",
+      "unlockPrice": 440,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/peach-star-pig-l5-bottom.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/peach-star-pig/level-5/looks/bottom.png?v=color-2",
+      "outfitSet": "peach-star-pig-l5",
+      "outfitPiece": "bottom"
+    },
+    {
+      "id": "peach-star-pig-l5-shoes",
+      "nameTh": "รองเท้า · สตาร์ไลต์พรินเซส",
+      "category": "clothing",
+      "shopCategory": "shoes",
+      "fitSlot": "feet",
+      "equipSlot": "footwear",
+      "attachmentPoint": "feet",
+      "renderLayer": "footwear",
+      "unlockPrice": 480,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/peach-star-pig-l5-shoes.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/peach-star-pig/level-5/looks/top-bottom-shoes.png?v=color-2",
+      "outfitSet": "peach-star-pig-l5",
+      "outfitPiece": "shoes"
+    },
+    {
+      "id": "peach-star-pig-l5-hat",
+      "nameTh": "หมวก · สตาร์ไลต์พรินเซส",
+      "category": "accessory",
+      "shopCategory": "hats",
+      "fitSlot": "head",
+      "equipSlot": "headwear",
+      "attachmentPoint": "head",
+      "renderLayer": "headwear",
+      "unlockPrice": 450,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/peach-star-pig-l5-hat.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/peach-star-pig/level-5/looks/top-bottom-shoes-hat.png?v=color-2",
+      "outfitSet": "peach-star-pig-l5",
+      "outfitPiece": "hat"
+    },
+    {
+      "id": "peach-star-pig-l5-glasses",
+      "nameTh": "แว่น · สตาร์ไลต์พรินเซส",
+      "category": "accessory",
+      "shopCategory": "glasses",
+      "fitSlot": "face",
+      "equipSlot": "eyewear",
+      "attachmentPoint": "eyes",
+      "renderLayer": "eyewear",
+      "unlockPrice": 380,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/peach-star-pig-l5-glasses.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/peach-star-pig/level-5/looks/top-bottom-shoes-hat-glasses.png?v=color-2",
+      "outfitSet": "peach-star-pig-l5",
+      "outfitPiece": "glasses"
+    },
+    {
+      "id": "peach-star-pig-l5-bag",
+      "nameTh": "กระเป๋า · สตาร์ไลต์พรินเซส",
+      "category": "accessory",
+      "shopCategory": "bags",
+      "fitSlot": "upper",
+      "equipSlot": "bag",
+      "attachmentPoint": "upperBody",
+      "renderLayer": "bagFront",
+      "unlockPrice": 560,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/peach-star-pig-l5-bag.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/peach-star-pig/level-5/looks/top-bottom-shoes-hat-glasses-bag.png?v=color-2",
+      "outfitSet": "peach-star-pig-l5",
+      "outfitPiece": "bag"
+    },
+    {
+      "id": "skyflare-dragon-l1-top",
+      "nameTh": "เสื้อ · สกายสปอร์ต",
+      "category": "clothing",
+      "shopCategory": "tops",
+      "fitSlot": "upper",
+      "equipSlot": "upper",
+      "attachmentPoint": "upperBody",
+      "renderLayer": "upperClothing",
+      "unlockPrice": 120,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/skyflare-dragon-l1-top.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/skyflare-dragon/level-1/looks/top.png?v=color-2",
+      "outfitSet": "skyflare-dragon-l1",
+      "outfitPiece": "top"
+    },
+    {
+      "id": "skyflare-dragon-l1-bottom",
+      "nameTh": "กางเกง/กระโปรง · สกายสปอร์ต",
+      "category": "clothing",
+      "shopCategory": "pants",
+      "fitSlot": "lower",
+      "equipSlot": "lower",
+      "attachmentPoint": "lowerBody",
+      "renderLayer": "lowerClothing",
+      "unlockPrice": 140,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/skyflare-dragon-l1-bottom.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/skyflare-dragon/level-1/looks/bottom.png?v=color-2",
+      "outfitSet": "skyflare-dragon-l1",
+      "outfitPiece": "bottom"
+    },
+    {
+      "id": "skyflare-dragon-l1-shoes",
+      "nameTh": "รองเท้า · สกายสปอร์ต",
+      "category": "clothing",
+      "shopCategory": "shoes",
+      "fitSlot": "feet",
+      "equipSlot": "footwear",
+      "attachmentPoint": "feet",
+      "renderLayer": "footwear",
+      "unlockPrice": 180,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/skyflare-dragon-l1-shoes.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/skyflare-dragon/level-1/looks/top-bottom-shoes.png?v=color-2",
+      "outfitSet": "skyflare-dragon-l1",
+      "outfitPiece": "shoes"
+    },
+    {
+      "id": "skyflare-dragon-l1-hat",
+      "nameTh": "หมวก · สกายสปอร์ต",
+      "category": "accessory",
+      "shopCategory": "hats",
+      "fitSlot": "head",
+      "equipSlot": "headwear",
+      "attachmentPoint": "head",
+      "renderLayer": "headwear",
+      "unlockPrice": 150,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/skyflare-dragon-l1-hat.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/skyflare-dragon/level-1/looks/top-bottom-shoes-hat.png?v=color-2",
+      "outfitSet": "skyflare-dragon-l1",
+      "outfitPiece": "hat"
+    },
+    {
+      "id": "skyflare-dragon-l1-glasses",
+      "nameTh": "แว่น · สกายสปอร์ต",
+      "category": "accessory",
+      "shopCategory": "glasses",
+      "fitSlot": "face",
+      "equipSlot": "eyewear",
+      "attachmentPoint": "eyes",
+      "renderLayer": "eyewear",
+      "unlockPrice": 120,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/skyflare-dragon-l1-glasses.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/skyflare-dragon/level-1/looks/top-bottom-shoes-hat-glasses.png?v=color-2",
+      "outfitSet": "skyflare-dragon-l1",
+      "outfitPiece": "glasses"
+    },
+    {
+      "id": "skyflare-dragon-l1-bag",
+      "nameTh": "กระเป๋า · สกายสปอร์ต",
+      "category": "accessory",
+      "shopCategory": "bags",
+      "fitSlot": "upper",
+      "equipSlot": "bag",
+      "attachmentPoint": "upperBody",
+      "renderLayer": "bagFront",
+      "unlockPrice": 200,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/skyflare-dragon-l1-bag.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/skyflare-dragon/level-1/looks/top-bottom-shoes-hat-glasses-bag.png?v=color-2",
+      "outfitSet": "skyflare-dragon-l1",
+      "outfitPiece": "bag"
+    },
+    {
+      "id": "skyflare-dragon-l2-top",
+      "nameTh": "เสื้อ · คลาวด์ไพล็อต",
+      "category": "clothing",
+      "shopCategory": "tops",
+      "fitSlot": "upper",
+      "equipSlot": "upper",
+      "attachmentPoint": "upperBody",
+      "renderLayer": "upperClothing",
+      "unlockPrice": 160,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/skyflare-dragon-l2-top.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/skyflare-dragon/level-2/looks/top.png?v=color-2",
+      "outfitSet": "skyflare-dragon-l2",
+      "outfitPiece": "top"
+    },
+    {
+      "id": "skyflare-dragon-l2-bottom",
+      "nameTh": "กางเกง/กระโปรง · คลาวด์ไพล็อต",
+      "category": "clothing",
+      "shopCategory": "pants",
+      "fitSlot": "lower",
+      "equipSlot": "lower",
+      "attachmentPoint": "lowerBody",
+      "renderLayer": "lowerClothing",
+      "unlockPrice": 180,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/skyflare-dragon-l2-bottom.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/skyflare-dragon/level-2/looks/bottom.png?v=color-2",
+      "outfitSet": "skyflare-dragon-l2",
+      "outfitPiece": "bottom"
+    },
+    {
+      "id": "skyflare-dragon-l2-shoes",
+      "nameTh": "รองเท้า · คลาวด์ไพล็อต",
+      "category": "clothing",
+      "shopCategory": "shoes",
+      "fitSlot": "feet",
+      "equipSlot": "footwear",
+      "attachmentPoint": "feet",
+      "renderLayer": "footwear",
+      "unlockPrice": 220,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/skyflare-dragon-l2-shoes.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/skyflare-dragon/level-2/looks/top-bottom-shoes.png?v=color-2",
+      "outfitSet": "skyflare-dragon-l2",
+      "outfitPiece": "shoes"
+    },
+    {
+      "id": "skyflare-dragon-l2-hat",
+      "nameTh": "หมวก · คลาวด์ไพล็อต",
+      "category": "accessory",
+      "shopCategory": "hats",
+      "fitSlot": "head",
+      "equipSlot": "headwear",
+      "attachmentPoint": "head",
+      "renderLayer": "headwear",
+      "unlockPrice": 190,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/skyflare-dragon-l2-hat.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/skyflare-dragon/level-2/looks/top-bottom-shoes-hat.png?v=color-2",
+      "outfitSet": "skyflare-dragon-l2",
+      "outfitPiece": "hat"
+    },
+    {
+      "id": "skyflare-dragon-l2-glasses",
+      "nameTh": "แว่น · คลาวด์ไพล็อต",
+      "category": "accessory",
+      "shopCategory": "glasses",
+      "fitSlot": "face",
+      "equipSlot": "eyewear",
+      "attachmentPoint": "eyes",
+      "renderLayer": "eyewear",
+      "unlockPrice": 160,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/skyflare-dragon-l2-glasses.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/skyflare-dragon/level-2/looks/top-bottom-shoes-hat-glasses.png?v=color-2",
+      "outfitSet": "skyflare-dragon-l2",
+      "outfitPiece": "glasses"
+    },
+    {
+      "id": "skyflare-dragon-l2-bag",
+      "nameTh": "กระเป๋า · คลาวด์ไพล็อต",
+      "category": "accessory",
+      "shopCategory": "bags",
+      "fitSlot": "upper",
+      "equipSlot": "bag",
+      "attachmentPoint": "upperBody",
+      "renderLayer": "bagFront",
+      "unlockPrice": 250,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/skyflare-dragon-l2-bag.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/skyflare-dragon/level-2/looks/top-bottom-shoes-hat-glasses-bag.png?v=color-2",
+      "outfitSet": "skyflare-dragon-l2",
+      "outfitPiece": "bag"
+    },
+    {
+      "id": "skyflare-dragon-l3-top",
+      "nameTh": "เสื้อ · สตาร์สตรีตฮีโร่",
+      "category": "clothing",
+      "shopCategory": "tops",
+      "fitSlot": "upper",
+      "equipSlot": "upper",
+      "attachmentPoint": "upperBody",
+      "renderLayer": "upperClothing",
+      "unlockPrice": 220,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/skyflare-dragon-l3-top.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/skyflare-dragon/level-3/looks/top.png?v=color-2",
+      "outfitSet": "skyflare-dragon-l3",
+      "outfitPiece": "top"
+    },
+    {
+      "id": "skyflare-dragon-l3-bottom",
+      "nameTh": "กางเกง/กระโปรง · สตาร์สตรีตฮีโร่",
+      "category": "clothing",
+      "shopCategory": "pants",
+      "fitSlot": "lower",
+      "equipSlot": "lower",
+      "attachmentPoint": "lowerBody",
+      "renderLayer": "lowerClothing",
+      "unlockPrice": 240,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/skyflare-dragon-l3-bottom.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/skyflare-dragon/level-3/looks/bottom.png?v=color-2",
+      "outfitSet": "skyflare-dragon-l3",
+      "outfitPiece": "bottom"
+    },
+    {
+      "id": "skyflare-dragon-l3-shoes",
+      "nameTh": "รองเท้า · สตาร์สตรีตฮีโร่",
+      "category": "clothing",
+      "shopCategory": "shoes",
+      "fitSlot": "feet",
+      "equipSlot": "footwear",
+      "attachmentPoint": "feet",
+      "renderLayer": "footwear",
+      "unlockPrice": 280,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/skyflare-dragon-l3-shoes.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/skyflare-dragon/level-3/looks/top-bottom-shoes.png?v=color-2",
+      "outfitSet": "skyflare-dragon-l3",
+      "outfitPiece": "shoes"
+    },
+    {
+      "id": "skyflare-dragon-l3-hat",
+      "nameTh": "หมวก · สตาร์สตรีตฮีโร่",
+      "category": "accessory",
+      "shopCategory": "hats",
+      "fitSlot": "head",
+      "equipSlot": "headwear",
+      "attachmentPoint": "head",
+      "renderLayer": "headwear",
+      "unlockPrice": 250,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/skyflare-dragon-l3-hat.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/skyflare-dragon/level-3/looks/top-bottom-shoes-hat.png?v=color-2",
+      "outfitSet": "skyflare-dragon-l3",
+      "outfitPiece": "hat"
+    },
+    {
+      "id": "skyflare-dragon-l3-glasses",
+      "nameTh": "แว่น · สตาร์สตรีตฮีโร่",
+      "category": "accessory",
+      "shopCategory": "glasses",
+      "fitSlot": "face",
+      "equipSlot": "eyewear",
+      "attachmentPoint": "eyes",
+      "renderLayer": "eyewear",
+      "unlockPrice": 210,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/skyflare-dragon-l3-glasses.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/skyflare-dragon/level-3/looks/top-bottom-shoes-hat-glasses.png?v=color-2",
+      "outfitSet": "skyflare-dragon-l3",
+      "outfitPiece": "glasses"
+    },
+    {
+      "id": "skyflare-dragon-l3-bag",
+      "nameTh": "กระเป๋า · สตาร์สตรีตฮีโร่",
+      "category": "accessory",
+      "shopCategory": "bags",
+      "fitSlot": "upper",
+      "equipSlot": "bag",
+      "attachmentPoint": "upperBody",
+      "renderLayer": "bagFront",
+      "unlockPrice": 320,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/skyflare-dragon-l3-bag.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/skyflare-dragon/level-3/looks/top-bottom-shoes-hat-glasses-bag.png?v=color-2",
+      "outfitSet": "skyflare-dragon-l3",
+      "outfitPiece": "bag"
+    },
+    {
+      "id": "skyflare-dragon-l4-top",
+      "nameTh": "เสื้อ · โกลเดนเอ็กซ์พลอเรอร์",
+      "category": "clothing",
+      "shopCategory": "tops",
+      "fitSlot": "upper",
+      "equipSlot": "upper",
+      "attachmentPoint": "upperBody",
+      "renderLayer": "upperClothing",
+      "unlockPrice": 300,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/skyflare-dragon-l4-top.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/skyflare-dragon/level-4/looks/top.png?v=color-2",
+      "outfitSet": "skyflare-dragon-l4",
+      "outfitPiece": "top"
+    },
+    {
+      "id": "skyflare-dragon-l4-bottom",
+      "nameTh": "กางเกง/กระโปรง · โกลเดนเอ็กซ์พลอเรอร์",
+      "category": "clothing",
+      "shopCategory": "pants",
+      "fitSlot": "lower",
+      "equipSlot": "lower",
+      "attachmentPoint": "lowerBody",
+      "renderLayer": "lowerClothing",
+      "unlockPrice": 320,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/skyflare-dragon-l4-bottom.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/skyflare-dragon/level-4/looks/bottom.png?v=color-2",
+      "outfitSet": "skyflare-dragon-l4",
+      "outfitPiece": "bottom"
+    },
+    {
+      "id": "skyflare-dragon-l4-shoes",
+      "nameTh": "รองเท้า · โกลเดนเอ็กซ์พลอเรอร์",
+      "category": "clothing",
+      "shopCategory": "shoes",
+      "fitSlot": "feet",
+      "equipSlot": "footwear",
+      "attachmentPoint": "feet",
+      "renderLayer": "footwear",
+      "unlockPrice": 360,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/skyflare-dragon-l4-shoes.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/skyflare-dragon/level-4/looks/top-bottom-shoes.png?v=color-2",
+      "outfitSet": "skyflare-dragon-l4",
+      "outfitPiece": "shoes"
+    },
+    {
+      "id": "skyflare-dragon-l4-hat",
+      "nameTh": "หมวก · โกลเดนเอ็กซ์พลอเรอร์",
+      "category": "accessory",
+      "shopCategory": "hats",
+      "fitSlot": "head",
+      "equipSlot": "headwear",
+      "attachmentPoint": "head",
+      "renderLayer": "headwear",
+      "unlockPrice": 330,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/skyflare-dragon-l4-hat.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/skyflare-dragon/level-4/looks/top-bottom-shoes-hat.png?v=color-2",
+      "outfitSet": "skyflare-dragon-l4",
+      "outfitPiece": "hat"
+    },
+    {
+      "id": "skyflare-dragon-l4-glasses",
+      "nameTh": "แว่น · โกลเดนเอ็กซ์พลอเรอร์",
+      "category": "accessory",
+      "shopCategory": "glasses",
+      "fitSlot": "face",
+      "equipSlot": "eyewear",
+      "attachmentPoint": "eyes",
+      "renderLayer": "eyewear",
+      "unlockPrice": 280,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/skyflare-dragon-l4-glasses.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/skyflare-dragon/level-4/looks/top-bottom-shoes-hat-glasses.png?v=color-2",
+      "outfitSet": "skyflare-dragon-l4",
+      "outfitPiece": "glasses"
+    },
+    {
+      "id": "skyflare-dragon-l4-bag",
+      "nameTh": "กระเป๋า · โกลเดนเอ็กซ์พลอเรอร์",
+      "category": "accessory",
+      "shopCategory": "bags",
+      "fitSlot": "upper",
+      "equipSlot": "bag",
+      "attachmentPoint": "upperBody",
+      "renderLayer": "bagFront",
+      "unlockPrice": 420,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/skyflare-dragon-l4-bag.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/skyflare-dragon/level-4/looks/top-bottom-shoes-hat-glasses-bag.png?v=color-2",
+      "outfitSet": "skyflare-dragon-l4",
+      "outfitPiece": "bag"
+    },
+    {
+      "id": "skyflare-dragon-l5-top",
+      "nameTh": "เสื้อ · แอสทรัลการ์เดียน",
+      "category": "clothing",
+      "shopCategory": "tops",
+      "fitSlot": "upper",
+      "equipSlot": "upper",
+      "attachmentPoint": "upperBody",
+      "renderLayer": "upperClothing",
+      "unlockPrice": 420,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/skyflare-dragon-l5-top.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/skyflare-dragon/level-5/looks/top.png?v=color-2",
+      "outfitSet": "skyflare-dragon-l5",
+      "outfitPiece": "top"
+    },
+    {
+      "id": "skyflare-dragon-l5-bottom",
+      "nameTh": "กางเกง/กระโปรง · แอสทรัลการ์เดียน",
+      "category": "clothing",
+      "shopCategory": "pants",
+      "fitSlot": "lower",
+      "equipSlot": "lower",
+      "attachmentPoint": "lowerBody",
+      "renderLayer": "lowerClothing",
+      "unlockPrice": 440,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/skyflare-dragon-l5-bottom.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/skyflare-dragon/level-5/looks/bottom.png?v=color-2",
+      "outfitSet": "skyflare-dragon-l5",
+      "outfitPiece": "bottom"
+    },
+    {
+      "id": "skyflare-dragon-l5-shoes",
+      "nameTh": "รองเท้า · แอสทรัลการ์เดียน",
+      "category": "clothing",
+      "shopCategory": "shoes",
+      "fitSlot": "feet",
+      "equipSlot": "footwear",
+      "attachmentPoint": "feet",
+      "renderLayer": "footwear",
+      "unlockPrice": 480,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/skyflare-dragon-l5-shoes.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/skyflare-dragon/level-5/looks/top-bottom-shoes.png?v=color-2",
+      "outfitSet": "skyflare-dragon-l5",
+      "outfitPiece": "shoes"
+    },
+    {
+      "id": "skyflare-dragon-l5-hat",
+      "nameTh": "หมวก · แอสทรัลการ์เดียน",
+      "category": "accessory",
+      "shopCategory": "hats",
+      "fitSlot": "head",
+      "equipSlot": "headwear",
+      "attachmentPoint": "head",
+      "renderLayer": "headwear",
+      "unlockPrice": 450,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/skyflare-dragon-l5-hat.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/skyflare-dragon/level-5/looks/top-bottom-shoes-hat.png?v=color-2",
+      "outfitSet": "skyflare-dragon-l5",
+      "outfitPiece": "hat"
+    },
+    {
+      "id": "skyflare-dragon-l5-glasses",
+      "nameTh": "แว่น · แอสทรัลการ์เดียน",
+      "category": "accessory",
+      "shopCategory": "glasses",
+      "fitSlot": "face",
+      "equipSlot": "eyewear",
+      "attachmentPoint": "eyes",
+      "renderLayer": "eyewear",
+      "unlockPrice": 380,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/skyflare-dragon-l5-glasses.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/skyflare-dragon/level-5/looks/top-bottom-shoes-hat-glasses.png?v=color-2",
+      "outfitSet": "skyflare-dragon-l5",
+      "outfitPiece": "glasses"
+    },
+    {
+      "id": "skyflare-dragon-l5-bag",
+      "nameTh": "กระเป๋า · แอสทรัลการ์เดียน",
+      "category": "accessory",
+      "shopCategory": "bags",
+      "fitSlot": "upper",
+      "equipSlot": "bag",
+      "attachmentPoint": "upperBody",
+      "renderLayer": "bagFront",
+      "unlockPrice": 560,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/skyflare-dragon-l5-bag.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/skyflare-dragon/level-5/looks/top-bottom-shoes-hat-glasses-bag.png?v=color-2",
+      "outfitSet": "skyflare-dragon-l5",
+      "outfitPiece": "bag"
+    },
+    {
+      "id": "moonwhisker-cat-l1-top",
+      "nameTh": "เสื้อ · มูนแคชชวล",
+      "category": "clothing",
+      "shopCategory": "tops",
+      "fitSlot": "upper",
+      "equipSlot": "upper",
+      "attachmentPoint": "upperBody",
+      "renderLayer": "upperClothing",
+      "unlockPrice": 120,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/moonwhisker-cat-l1-top.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/moonwhisker-cat/level-1/looks/top.png?v=color-2",
+      "outfitSet": "moonwhisker-cat-l1",
+      "outfitPiece": "top"
+    },
+    {
+      "id": "moonwhisker-cat-l1-bottom",
+      "nameTh": "กางเกง/กระโปรง · มูนแคชชวล",
+      "category": "clothing",
+      "shopCategory": "pants",
+      "fitSlot": "lower",
+      "equipSlot": "lower",
+      "attachmentPoint": "lowerBody",
+      "renderLayer": "lowerClothing",
+      "unlockPrice": 140,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/moonwhisker-cat-l1-bottom.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/moonwhisker-cat/level-1/looks/bottom.png?v=color-2",
+      "outfitSet": "moonwhisker-cat-l1",
+      "outfitPiece": "bottom"
+    },
+    {
+      "id": "moonwhisker-cat-l1-shoes",
+      "nameTh": "รองเท้า · มูนแคชชวล",
+      "category": "clothing",
+      "shopCategory": "shoes",
+      "fitSlot": "feet",
+      "equipSlot": "footwear",
+      "attachmentPoint": "feet",
+      "renderLayer": "footwear",
+      "unlockPrice": 180,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/moonwhisker-cat-l1-shoes.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/moonwhisker-cat/level-1/looks/top-bottom-shoes.png?v=color-2",
+      "outfitSet": "moonwhisker-cat-l1",
+      "outfitPiece": "shoes"
+    },
+    {
+      "id": "moonwhisker-cat-l1-hat",
+      "nameTh": "หมวก · มูนแคชชวล",
+      "category": "accessory",
+      "shopCategory": "hats",
+      "fitSlot": "head",
+      "equipSlot": "headwear",
+      "attachmentPoint": "head",
+      "renderLayer": "headwear",
+      "unlockPrice": 150,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/moonwhisker-cat-l1-hat.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/moonwhisker-cat/level-1/looks/top-bottom-shoes-hat.png?v=color-2",
+      "outfitSet": "moonwhisker-cat-l1",
+      "outfitPiece": "hat"
+    },
+    {
+      "id": "moonwhisker-cat-l1-glasses",
+      "nameTh": "แว่น · มูนแคชชวล",
+      "category": "accessory",
+      "shopCategory": "glasses",
+      "fitSlot": "face",
+      "equipSlot": "eyewear",
+      "attachmentPoint": "eyes",
+      "renderLayer": "eyewear",
+      "unlockPrice": 120,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/moonwhisker-cat-l1-glasses.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/moonwhisker-cat/level-1/looks/top-bottom-shoes-hat-glasses.png?v=color-2",
+      "outfitSet": "moonwhisker-cat-l1",
+      "outfitPiece": "glasses"
+    },
+    {
+      "id": "moonwhisker-cat-l1-bag",
+      "nameTh": "กระเป๋า · มูนแคชชวล",
+      "category": "accessory",
+      "shopCategory": "bags",
+      "fitSlot": "upper",
+      "equipSlot": "bag",
+      "attachmentPoint": "upperBody",
+      "renderLayer": "bagFront",
+      "unlockPrice": 200,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/moonwhisker-cat-l1-bag.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/moonwhisker-cat/level-1/looks/top-bottom-shoes-hat-glasses-bag.png?v=color-2",
+      "outfitSet": "moonwhisker-cat-l1",
+      "outfitPiece": "bag"
+    },
+    {
+      "id": "moonwhisker-cat-l2-top",
+      "nameTh": "เสื้อ · ลาเวนเดอร์วินเทอร์",
+      "category": "clothing",
+      "shopCategory": "tops",
+      "fitSlot": "upper",
+      "equipSlot": "upper",
+      "attachmentPoint": "upperBody",
+      "renderLayer": "upperClothing",
+      "unlockPrice": 160,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/moonwhisker-cat-l2-top.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/moonwhisker-cat/level-2/looks/top.png?v=color-2",
+      "outfitSet": "moonwhisker-cat-l2",
+      "outfitPiece": "top"
+    },
+    {
+      "id": "moonwhisker-cat-l2-bottom",
+      "nameTh": "กางเกง/กระโปรง · ลาเวนเดอร์วินเทอร์",
+      "category": "clothing",
+      "shopCategory": "pants",
+      "fitSlot": "lower",
+      "equipSlot": "lower",
+      "attachmentPoint": "lowerBody",
+      "renderLayer": "lowerClothing",
+      "unlockPrice": 180,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/moonwhisker-cat-l2-bottom.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/moonwhisker-cat/level-2/looks/bottom.png?v=color-2",
+      "outfitSet": "moonwhisker-cat-l2",
+      "outfitPiece": "bottom"
+    },
+    {
+      "id": "moonwhisker-cat-l2-shoes",
+      "nameTh": "รองเท้า · ลาเวนเดอร์วินเทอร์",
+      "category": "clothing",
+      "shopCategory": "shoes",
+      "fitSlot": "feet",
+      "equipSlot": "footwear",
+      "attachmentPoint": "feet",
+      "renderLayer": "footwear",
+      "unlockPrice": 220,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/moonwhisker-cat-l2-shoes.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/moonwhisker-cat/level-2/looks/top-bottom-shoes.png?v=color-2",
+      "outfitSet": "moonwhisker-cat-l2",
+      "outfitPiece": "shoes"
+    },
+    {
+      "id": "moonwhisker-cat-l2-hat",
+      "nameTh": "หมวก · ลาเวนเดอร์วินเทอร์",
+      "category": "accessory",
+      "shopCategory": "hats",
+      "fitSlot": "head",
+      "equipSlot": "headwear",
+      "attachmentPoint": "head",
+      "renderLayer": "headwear",
+      "unlockPrice": 190,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/moonwhisker-cat-l2-hat.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/moonwhisker-cat/level-2/looks/top-bottom-shoes-hat.png?v=color-2",
+      "outfitSet": "moonwhisker-cat-l2",
+      "outfitPiece": "hat"
+    },
+    {
+      "id": "moonwhisker-cat-l2-glasses",
+      "nameTh": "แว่น · ลาเวนเดอร์วินเทอร์",
+      "category": "accessory",
+      "shopCategory": "glasses",
+      "fitSlot": "face",
+      "equipSlot": "eyewear",
+      "attachmentPoint": "eyes",
+      "renderLayer": "eyewear",
+      "unlockPrice": 160,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/moonwhisker-cat-l2-glasses.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/moonwhisker-cat/level-2/looks/top-bottom-shoes-hat-glasses.png?v=color-2",
+      "outfitSet": "moonwhisker-cat-l2",
+      "outfitPiece": "glasses"
+    },
+    {
+      "id": "moonwhisker-cat-l2-bag",
+      "nameTh": "กระเป๋า · ลาเวนเดอร์วินเทอร์",
+      "category": "accessory",
+      "shopCategory": "bags",
+      "fitSlot": "upper",
+      "equipSlot": "bag",
+      "attachmentPoint": "upperBody",
+      "renderLayer": "bagFront",
+      "unlockPrice": 250,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/moonwhisker-cat-l2-bag.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/moonwhisker-cat/level-2/looks/top-bottom-shoes-hat-glasses-bag.png?v=color-2",
+      "outfitSet": "moonwhisker-cat-l2",
+      "outfitPiece": "bag"
+    },
+    {
+      "id": "moonwhisker-cat-l3-top",
+      "nameTh": "เสื้อ · ลูนาร์อะคาเดมี",
+      "category": "clothing",
+      "shopCategory": "tops",
+      "fitSlot": "upper",
+      "equipSlot": "upper",
+      "attachmentPoint": "upperBody",
+      "renderLayer": "upperClothing",
+      "unlockPrice": 220,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/moonwhisker-cat-l3-top.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/moonwhisker-cat/level-3/looks/top.png?v=color-2",
+      "outfitSet": "moonwhisker-cat-l3",
+      "outfitPiece": "top"
+    },
+    {
+      "id": "moonwhisker-cat-l3-bottom",
+      "nameTh": "กางเกง/กระโปรง · ลูนาร์อะคาเดมี",
+      "category": "clothing",
+      "shopCategory": "pants",
+      "fitSlot": "lower",
+      "equipSlot": "lower",
+      "attachmentPoint": "lowerBody",
+      "renderLayer": "lowerClothing",
+      "unlockPrice": 240,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/moonwhisker-cat-l3-bottom.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/moonwhisker-cat/level-3/looks/bottom.png?v=color-2",
+      "outfitSet": "moonwhisker-cat-l3",
+      "outfitPiece": "bottom"
+    },
+    {
+      "id": "moonwhisker-cat-l3-shoes",
+      "nameTh": "รองเท้า · ลูนาร์อะคาเดมี",
+      "category": "clothing",
+      "shopCategory": "shoes",
+      "fitSlot": "feet",
+      "equipSlot": "footwear",
+      "attachmentPoint": "feet",
+      "renderLayer": "footwear",
+      "unlockPrice": 280,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/moonwhisker-cat-l3-shoes.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/moonwhisker-cat/level-3/looks/top-bottom-shoes.png?v=color-2",
+      "outfitSet": "moonwhisker-cat-l3",
+      "outfitPiece": "shoes"
+    },
+    {
+      "id": "moonwhisker-cat-l3-hat",
+      "nameTh": "หมวก · ลูนาร์อะคาเดมี",
+      "category": "accessory",
+      "shopCategory": "hats",
+      "fitSlot": "head",
+      "equipSlot": "headwear",
+      "attachmentPoint": "head",
+      "renderLayer": "headwear",
+      "unlockPrice": 250,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/moonwhisker-cat-l3-hat.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/moonwhisker-cat/level-3/looks/top-bottom-shoes-hat.png?v=color-2",
+      "outfitSet": "moonwhisker-cat-l3",
+      "outfitPiece": "hat"
+    },
+    {
+      "id": "moonwhisker-cat-l3-glasses",
+      "nameTh": "แว่น · ลูนาร์อะคาเดมี",
+      "category": "accessory",
+      "shopCategory": "glasses",
+      "fitSlot": "face",
+      "equipSlot": "eyewear",
+      "attachmentPoint": "eyes",
+      "renderLayer": "eyewear",
+      "unlockPrice": 210,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/moonwhisker-cat-l3-glasses.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/moonwhisker-cat/level-3/looks/top-bottom-shoes-hat-glasses.png?v=color-2",
+      "outfitSet": "moonwhisker-cat-l3",
+      "outfitPiece": "glasses"
+    },
+    {
+      "id": "moonwhisker-cat-l3-bag",
+      "nameTh": "กระเป๋า · ลูนาร์อะคาเดมี",
+      "category": "accessory",
+      "shopCategory": "bags",
+      "fitSlot": "upper",
+      "equipSlot": "bag",
+      "attachmentPoint": "upperBody",
+      "renderLayer": "bagFront",
+      "unlockPrice": 320,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/moonwhisker-cat-l3-bag.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/moonwhisker-cat/level-3/looks/top-bottom-shoes-hat-glasses-bag.png?v=color-2",
+      "outfitSet": "moonwhisker-cat-l3",
+      "outfitPiece": "bag"
+    },
+    {
+      "id": "moonwhisker-cat-l4-top",
+      "nameTh": "เสื้อ · มูนวิซาร์ด",
+      "category": "clothing",
+      "shopCategory": "tops",
+      "fitSlot": "upper",
+      "equipSlot": "upper",
+      "attachmentPoint": "upperBody",
+      "renderLayer": "upperClothing",
+      "unlockPrice": 300,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/moonwhisker-cat-l4-top.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/moonwhisker-cat/level-4/looks/top.png?v=color-2",
+      "outfitSet": "moonwhisker-cat-l4",
+      "outfitPiece": "top"
+    },
+    {
+      "id": "moonwhisker-cat-l4-bottom",
+      "nameTh": "กางเกง/กระโปรง · มูนวิซาร์ด",
+      "category": "clothing",
+      "shopCategory": "pants",
+      "fitSlot": "lower",
+      "equipSlot": "lower",
+      "attachmentPoint": "lowerBody",
+      "renderLayer": "lowerClothing",
+      "unlockPrice": 320,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/moonwhisker-cat-l4-bottom.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/moonwhisker-cat/level-4/looks/bottom.png?v=color-2",
+      "outfitSet": "moonwhisker-cat-l4",
+      "outfitPiece": "bottom"
+    },
+    {
+      "id": "moonwhisker-cat-l4-shoes",
+      "nameTh": "รองเท้า · มูนวิซาร์ด",
+      "category": "clothing",
+      "shopCategory": "shoes",
+      "fitSlot": "feet",
+      "equipSlot": "footwear",
+      "attachmentPoint": "feet",
+      "renderLayer": "footwear",
+      "unlockPrice": 360,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/moonwhisker-cat-l4-shoes.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/moonwhisker-cat/level-4/looks/top-bottom-shoes.png?v=color-2",
+      "outfitSet": "moonwhisker-cat-l4",
+      "outfitPiece": "shoes"
+    },
+    {
+      "id": "moonwhisker-cat-l4-hat",
+      "nameTh": "หมวก · มูนวิซาร์ด",
+      "category": "accessory",
+      "shopCategory": "hats",
+      "fitSlot": "head",
+      "equipSlot": "headwear",
+      "attachmentPoint": "head",
+      "renderLayer": "headwear",
+      "unlockPrice": 330,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/moonwhisker-cat-l4-hat.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/moonwhisker-cat/level-4/looks/top-bottom-shoes-hat.png?v=color-2",
+      "outfitSet": "moonwhisker-cat-l4",
+      "outfitPiece": "hat"
+    },
+    {
+      "id": "moonwhisker-cat-l4-glasses",
+      "nameTh": "แว่น · มูนวิซาร์ด",
+      "category": "accessory",
+      "shopCategory": "glasses",
+      "fitSlot": "face",
+      "equipSlot": "eyewear",
+      "attachmentPoint": "eyes",
+      "renderLayer": "eyewear",
+      "unlockPrice": 280,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/moonwhisker-cat-l4-glasses.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/moonwhisker-cat/level-4/looks/top-bottom-shoes-hat-glasses.png?v=color-2",
+      "outfitSet": "moonwhisker-cat-l4",
+      "outfitPiece": "glasses"
+    },
+    {
+      "id": "moonwhisker-cat-l4-bag",
+      "nameTh": "กระเป๋า · มูนวิซาร์ด",
+      "category": "accessory",
+      "shopCategory": "bags",
+      "fitSlot": "upper",
+      "equipSlot": "bag",
+      "attachmentPoint": "upperBody",
+      "renderLayer": "bagFront",
+      "unlockPrice": 420,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/moonwhisker-cat-l4-bag.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/moonwhisker-cat/level-4/looks/top-bottom-shoes-hat-glasses-bag.png?v=color-2",
+      "outfitSet": "moonwhisker-cat-l4",
+      "outfitPiece": "bag"
+    },
+    {
+      "id": "moonwhisker-cat-l5-top",
+      "nameTh": "เสื้อ · เซเลสเชียลพรินเซส",
+      "category": "clothing",
+      "shopCategory": "tops",
+      "fitSlot": "upper",
+      "equipSlot": "upper",
+      "attachmentPoint": "upperBody",
+      "renderLayer": "upperClothing",
+      "unlockPrice": 420,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/moonwhisker-cat-l5-top.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/moonwhisker-cat/level-5/looks/top.png?v=color-2",
+      "outfitSet": "moonwhisker-cat-l5",
+      "outfitPiece": "top"
+    },
+    {
+      "id": "moonwhisker-cat-l5-bottom",
+      "nameTh": "กางเกง/กระโปรง · เซเลสเชียลพรินเซส",
+      "category": "clothing",
+      "shopCategory": "pants",
+      "fitSlot": "lower",
+      "equipSlot": "lower",
+      "attachmentPoint": "lowerBody",
+      "renderLayer": "lowerClothing",
+      "unlockPrice": 440,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/moonwhisker-cat-l5-bottom.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/moonwhisker-cat/level-5/looks/bottom.png?v=color-2",
+      "outfitSet": "moonwhisker-cat-l5",
+      "outfitPiece": "bottom"
+    },
+    {
+      "id": "moonwhisker-cat-l5-shoes",
+      "nameTh": "รองเท้า · เซเลสเชียลพรินเซส",
+      "category": "clothing",
+      "shopCategory": "shoes",
+      "fitSlot": "feet",
+      "equipSlot": "footwear",
+      "attachmentPoint": "feet",
+      "renderLayer": "footwear",
+      "unlockPrice": 480,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/moonwhisker-cat-l5-shoes.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/moonwhisker-cat/level-5/looks/top-bottom-shoes.png?v=color-2",
+      "outfitSet": "moonwhisker-cat-l5",
+      "outfitPiece": "shoes"
+    },
+    {
+      "id": "moonwhisker-cat-l5-hat",
+      "nameTh": "หมวก · เซเลสเชียลพรินเซส",
+      "category": "accessory",
+      "shopCategory": "hats",
+      "fitSlot": "head",
+      "equipSlot": "headwear",
+      "attachmentPoint": "head",
+      "renderLayer": "headwear",
+      "unlockPrice": 450,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/moonwhisker-cat-l5-hat.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/moonwhisker-cat/level-5/looks/top-bottom-shoes-hat.png?v=color-2",
+      "outfitSet": "moonwhisker-cat-l5",
+      "outfitPiece": "hat"
+    },
+    {
+      "id": "moonwhisker-cat-l5-glasses",
+      "nameTh": "แว่น · เซเลสเชียลพรินเซส",
+      "category": "accessory",
+      "shopCategory": "glasses",
+      "fitSlot": "face",
+      "equipSlot": "eyewear",
+      "attachmentPoint": "eyes",
+      "renderLayer": "eyewear",
+      "unlockPrice": 380,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/moonwhisker-cat-l5-glasses.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/moonwhisker-cat/level-5/looks/top-bottom-shoes-hat-glasses.png?v=color-2",
+      "outfitSet": "moonwhisker-cat-l5",
+      "outfitPiece": "glasses"
+    },
+    {
+      "id": "moonwhisker-cat-l5-bag",
+      "nameTh": "กระเป๋า · เซเลสเชียลพรินเซส",
+      "category": "accessory",
+      "shopCategory": "bags",
+      "fitSlot": "upper",
+      "equipSlot": "bag",
+      "attachmentPoint": "upperBody",
+      "renderLayer": "bagFront",
+      "unlockPrice": 560,
+      "icon": "/assets/virtual-pet/catalog-cards-v2/moonwhisker-cat-l5-bag.webp",
+      "supportedPets": [
+        "peach-star-pig",
+        "skyflare-dragon",
+        "moonwhisker-cat"
+      ],
+      "supportedLevels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conflictsWithSlots": [],
+      "assetPattern": "/assets/virtual-pet/new-wardrobe/moonwhisker-cat/level-5/looks/top-bottom-shoes-hat-glasses-bag.png?v=color-2",
+      "outfitSet": "moonwhisker-cat-l5",
+      "outfitPiece": "bag"
+    }
+  ]
+}

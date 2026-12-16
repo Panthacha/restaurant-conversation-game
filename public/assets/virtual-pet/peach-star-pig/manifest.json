@@ -1,0 +1,90 @@
+{
+  "id": "peach-star-pig",
+  "displayName": "Peach Star Pig",
+  "version": 1,
+  "style": "3D cute cartoon / kawaii",
+  "identity": {
+    "species": "pig",
+    "bodyColor": "peach pink",
+    "features": [
+      "ivory snout and belly",
+      "coral inner ears",
+      "sky-blue eyes",
+      "spiral tail",
+      "dark-brown hooves",
+      "golden star marking on left cheek"
+    ]
+  },
+  "canvas": {
+    "pet": [512, 768],
+    "catalogItem": [512, 512],
+    "overlay": [512, 768],
+    "overlayAnchor": [256, 691],
+    "overlayTransformOrigin": "50% 90%"
+  },
+  "renderOrder": [
+    "aura",
+    "back",
+    "tail",
+    "pet",
+    "lower",
+    "upper",
+    "full",
+    "neck",
+    "face",
+    "head",
+    "feet"
+  ],
+  "levels": [
+    { "level": 1, "stage": "baby", "file": "pets/level-1-baby.png", "outfitScale": 0.62 },
+    { "level": 2, "stage": "toddler", "file": "pets/level-2-toddler.png", "outfitScale": 0.74 },
+    { "level": 3, "stage": "teen", "file": "pets/level-3-teen.png", "outfitScale": 0.87 },
+    { "level": 4, "stage": "adult", "file": "pets/level-4-adult.png", "outfitScale": 1 },
+    { "level": 5, "stage": "super", "file": "pets/level-5-super.png", "outfitScale": 1.08 }
+  ],
+  "items": [
+    { "id": "tshirt-sky-blue", "nameTh": "เสื้อยืดสีฟ้า", "category": "clothing", "slot": "upper", "icon": "items/clothing/01-tshirt-sky-blue.png", "overlay": "overlays/clothing/01-tshirt-sky-blue.png" },
+    { "id": "long-sleeve-coral-stripe", "nameTh": "เสื้อแขนยาวลายคอรัล", "category": "clothing", "slot": "upper", "icon": "items/clothing/02-long-sleeve-coral-stripe.png", "overlay": "overlays/clothing/02-long-sleeve-coral-stripe.png" },
+    { "id": "shirt-white-navy", "nameTh": "เสื้อเชิ้ตขาวกรมท่า", "category": "clothing", "slot": "upper", "icon": "items/clothing/03-shirt-white-navy.png", "overlay": "overlays/clothing/03-shirt-white-navy.png" },
+    { "id": "hoodie-lavender", "nameTh": "เสื้อฮู้ดลาเวนเดอร์", "category": "clothing", "slot": "upper", "icon": "items/clothing/04-hoodie-lavender.png", "overlay": "overlays/clothing/04-hoodie-lavender.png" },
+    { "id": "winter-jacket-icy-blue", "nameTh": "เสื้อกันหนาวสีฟ้า", "category": "clothing", "slot": "upper", "icon": "items/clothing/05-winter-jacket-icy-blue.png", "overlay": "overlays/clothing/05-winter-jacket-icy-blue.png" },
+    { "id": "varsity-jacket-navy-coral", "nameTh": "แจ็กเก็ตสตรีท", "category": "clothing", "slot": "upper", "icon": "items/clothing/06-varsity-jacket-navy-coral.png", "overlay": "overlays/clothing/06-varsity-jacket-navy-coral.png" },
+    { "id": "dress-sunny-yellow", "nameTh": "ชุดเดรสสีเหลือง", "category": "clothing", "slot": "full", "icon": "items/clothing/07-dress-sunny-yellow.png", "overlay": "overlays/clothing/07-dress-sunny-yellow.png" },
+    { "id": "luxury-coat-black-gold", "nameTh": "โค้ตหรูดำทอง", "category": "clothing", "slot": "full", "icon": "items/clothing/08-luxury-coat-black-gold.png", "overlay": "overlays/clothing/08-luxury-coat-black-gold.png" },
+    { "id": "skirt-short-coral", "nameTh": "กระโปรงสั้นสีคอรัล", "category": "clothing", "slot": "lower", "icon": "items/clothing/09-skirt-short-coral.png", "overlay": "overlays/clothing/09-skirt-short-coral.png" },
+    { "id": "skirt-long-lilac", "nameTh": "กระโปรงยาวสีไลแลค", "category": "clothing", "slot": "lower", "icon": "items/clothing/10-skirt-long-lilac.png", "overlay": "overlays/clothing/10-skirt-long-lilac.png" },
+    { "id": "shorts-denim", "nameTh": "กางเกงขาสั้นเดนิม", "category": "clothing", "slot": "lower", "icon": "items/clothing/11-shorts-denim.png", "overlay": "overlays/clothing/11-shorts-denim.png" },
+    { "id": "trousers-charcoal", "nameTh": "กางเกงขายาวสีชาร์โคล", "category": "clothing", "slot": "lower", "icon": "items/clothing/12-trousers-charcoal.png", "overlay": "overlays/clothing/12-trousers-charcoal.png" },
+    { "id": "overalls-denim", "nameTh": "ชุดเอี๊ยมเดนิม", "category": "clothing", "slot": "full", "icon": "items/clothing/13-overalls-denim.png", "overlay": "overlays/clothing/13-overalls-denim.png" },
+    { "id": "tunic-fantasy-star", "nameTh": "ชุดแฟนตาซีดาว", "category": "clothing", "slot": "full", "icon": "items/clothing/14-tunic-fantasy-star.png", "overlay": "overlays/clothing/14-tunic-fantasy-star.png" },
+    { "id": "jersey-sport-red-white", "nameTh": "เสื้อกีฬาสีแดงขาว", "category": "clothing", "slot": "upper", "icon": "items/clothing/15-jersey-sport-red-white.png", "overlay": "overlays/clothing/15-jersey-sport-red-white.png" },
+    { "id": "blazer-school-navy", "nameTh": "เสื้อเบลเซอร์นักเรียน", "category": "clothing", "slot": "upper", "icon": "items/clothing/16-blazer-school-navy.png", "overlay": "overlays/clothing/16-blazer-school-navy.png" },
+    { "id": "cap-coral", "nameTh": "หมวกแก๊ปสีคอรัล", "category": "accessory", "slot": "head", "icon": "items/accessories/01-cap-coral.png", "overlay": "overlays/accessories/01-cap-coral.png" },
+    { "id": "beanie-icy-blue", "nameTh": "หมวกไหมพรมสีฟ้า", "category": "accessory", "slot": "head", "icon": "items/accessories/02-beanie-icy-blue.png", "overlay": "overlays/accessories/02-beanie-icy-blue.png" },
+    { "id": "bucket-hat-yellow", "nameTh": "หมวกบักเก็ตสีเหลือง", "category": "accessory", "slot": "head", "icon": "items/accessories/03-bucket-hat-yellow.png", "overlay": "overlays/accessories/03-bucket-hat-yellow.png" },
+    { "id": "crown-gold", "nameTh": "มงกุฎสีทอง", "category": "accessory", "slot": "head", "icon": "items/accessories/04-crown-gold.png", "overlay": "overlays/accessories/04-crown-gold.png" },
+    { "id": "headband-lavender-star", "nameTh": "ที่คาดผมดาว", "category": "accessory", "slot": "head", "icon": "items/accessories/05-headband-lavender-star.png", "overlay": "overlays/accessories/05-headband-lavender-star.png" },
+    { "id": "hair-bow-sky-blue", "nameTh": "โบว์ติดผมสีฟ้า", "category": "accessory", "slot": "head", "icon": "items/accessories/06-hair-bow-sky-blue.png", "overlay": "overlays/accessories/06-hair-bow-sky-blue.png" },
+    { "id": "cat-ears-cream-coral", "nameTh": "หูแมวแฟนซี", "category": "accessory", "slot": "head", "icon": "items/accessories/07-cat-ears-cream-coral.png", "overlay": "overlays/accessories/07-cat-ears-cream-coral.png" },
+    { "id": "glasses-round-gold", "nameTh": "แว่นตากลมสีทอง", "category": "accessory", "slot": "face", "icon": "items/accessories/08-glasses-round-gold.png", "overlay": "overlays/accessories/08-glasses-round-gold.png" },
+    { "id": "sunglasses-black", "nameTh": "แว่นกันแดดสีดำ", "category": "accessory", "slot": "face", "icon": "items/accessories/09-sunglasses-black.png", "overlay": "overlays/accessories/09-sunglasses-black.png" },
+    { "id": "glasses-heart-red", "nameTh": "แว่นรูปหัวใจ", "category": "accessory", "slot": "face", "icon": "items/accessories/10-glasses-heart-red.png", "overlay": "overlays/accessories/10-glasses-heart-red.png" },
+    { "id": "glasses-fashion-lavender", "nameTh": "แว่นแฟชั่นลาเวนเดอร์", "category": "accessory", "slot": "face", "icon": "items/accessories/11-glasses-fashion-lavender.png", "overlay": "overlays/accessories/11-glasses-fashion-lavender.png" },
+    { "id": "necklace-star-gold", "nameTh": "สร้อยคอดาวทอง", "category": "accessory", "slot": "neck", "icon": "items/accessories/12-necklace-star-gold.png", "overlay": "overlays/accessories/12-necklace-star-gold.png" },
+    { "id": "neck-bow-navy-coral", "nameTh": "โบว์ผูกคอ", "category": "accessory", "slot": "neck", "icon": "items/accessories/13-neck-bow-navy-coral.png", "overlay": "overlays/accessories/13-neck-bow-navy-coral.png" },
+    { "id": "scarf-winter-cream-blue", "nameTh": "ผ้าพันคอฤดูหนาว", "category": "accessory", "slot": "neck", "icon": "items/accessories/14-scarf-winter-cream-blue.png", "overlay": "overlays/accessories/14-scarf-winter-cream-blue.png" },
+    { "id": "bag-crossbody-sky-blue", "nameTh": "กระเป๋าสะพายสีฟ้า", "category": "accessory", "slot": "neck", "icon": "items/accessories/15-bag-crossbody-sky-blue.png", "overlay": "overlays/accessories/15-bag-crossbody-sky-blue.png" },
+    { "id": "wings-fantasy-gold", "nameTh": "ปีกแฟนตาซีสีทอง", "category": "accessory", "slot": "back", "icon": "items/accessories/16-wings-fantasy-gold.png", "overlay": "overlays/accessories/16-wings-fantasy-gold.png" },
+    { "id": "tail-decorative-sky-blue", "nameTh": "หางตกแต่งสีฟ้า", "category": "accessory", "slot": "tail", "icon": "items/accessories/17-tail-decorative-sky-blue.png", "overlay": "overlays/accessories/17-tail-decorative-sky-blue.png" },
+    { "id": "aura-star-gold", "nameTh": "ออร่าดาวสีทอง", "category": "accessory", "slot": "aura", "icon": "items/accessories/18-aura-star-gold.png", "overlay": "overlays/accessories/18-aura-star-gold.png" },
+    { "id": "sneakers-coral-white", "nameTh": "รองเท้าผ้าใบ", "category": "accessory", "slot": "feet", "icon": "items/accessories/19-sneakers-coral-white.png", "overlay": "overlays/accessories/19-sneakers-coral-white.png" },
+    { "id": "boots-winter-navy", "nameTh": "รองเท้าบูทฤดูหนาว", "category": "accessory", "slot": "feet", "icon": "items/accessories/20-boots-winter-navy.png", "overlay": "overlays/accessories/20-boots-winter-navy.png" }
+  ],
+  "previews": [
+    "previews/mix-and-match-board.png",
+    "previews/street.png",
+    "previews/fantasy.png",
+    "previews/winter.png",
+    "previews/school.png"
+  ]
+}

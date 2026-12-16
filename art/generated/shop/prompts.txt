@@ -1,0 +1,55 @@
+Generated via Codex CLI (`/Applications/ChatGPT.app/Contents/Resources/codex exec`), tool `image_gen.imagegen`.
+Every prompt after pet-porky.png attached pet-porky.png as a style reference image (`-i`) for consistency.
+
+STYLE (appended to every prompt):
+cute flat 2D mascot icon, soft cel-shaded rendering, thick clean dark-brown outline (~3-4px at 512px),
+glossy round eyes with a bright white highlight dot, centered composition occupying about 80% of a
+square canvas with even padding, plain front-facing pose, transparent background (PNG with alpha
+channel). Match the exact outline weight, cel-shading style and overall finish of the attached
+reference image so this becomes part of the same character/item family.
+
+AVOID (appended to every prompt):
+background color or scenery, cast shadow on the ground, outer glow, text, watermark, multiple
+objects, cropped edges, photorealistic or 3D-render look, extra unrelated accessories.
+
+---
+
+## pet-porky.png (first generated — became the style reference for all others)
+cute round orange baby chick mascot, polished 2D icon style, centered with a clean silhouette and
+transparent background.
+
+## pet-mochi.png
+A cute round mascot cat named Mochi, plump circular body shape, light grey-white fur (#e5e7eb), two
+small triangular ears on top of the head, simple whiskers, a short fluffy tail peeking from one side,
+friendly smile, same proportions and pose as the reference chick.
+
+## pet-dumpling.png
+A cute round mascot puppy named Dumpling, plump circular body shape, warm tan/light-brown fur
+(#d6b98c), two small floppy rounded ears hanging on the sides of the head, small dark nose, short
+stubby tail, friendly smile, same proportions and pose as the reference chick.
+
+## acc-bandana.png
+A small triangular pet bandana / neckerchief, solid orange color (#F97316), tied with a simple
+rounded knot, gently curved as if wrapped around a small round neck. Standalone wearable item icon
+only, no character, no body.
+
+## acc-chef-hat.png
+A classic poofy white chef's toque hat with a short fitted brim band, soft rounded pleats at the top,
+pure white color. Standalone wearable item icon only, no character, no head.
+
+## acc-bow-tie.png
+A red bow tie (#DC2626) with a small dark red pinched center knot, symmetric butterfly shape.
+Standalone wearable item icon only, no character.
+
+## acc-apron.png
+A small blue pet apron / bib (#2563EB), simple rounded rectangle bib shape with two thin tie straps
+at the top corners, a scattering of small white five-point stars printed across the front. Standalone
+wearable item icon only, no character, no body.
+
+## acc-sunglasses.png
+A pair of round dark sunglasses, dark slate lenses (#334155), thin black frame, slightly curved as if
+sitting on a small round face. Standalone wearable item icon only, no character, no face.
+
+## acc-crown.png
+A small gold crown (#F59E0B), five triangular points, each tip topped with a small round red or blue
+jewel, a thin jewel band around the base. Standalone wearable item icon only, no character, no head.
